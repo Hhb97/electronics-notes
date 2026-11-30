@@ -1,0 +1,90 @@
+---
+level: 核心
+summary: 组合逻辑电路的分析与设计流程，从逻辑图到表达式、真值表再回到电路。
+tags: [组合逻辑, 分析设计, 电路图]
+---
+
+# 组合逻辑电路分析
+
+> [!ABSTRACT]
+> - 组合逻辑的输出只由当前输入决定。
+> - 分析流程：逻辑图 → 逐级写表达式 → 化简 → 真值表 → 说明功能。
+> - 设计流程反过来：需求 → 真值表 → 表达式 → 化简 → 逻辑图。
+
+## 一、分析流程
+
+```svg
+caption: 组合逻辑分析的四步流程
+<svg viewBox="0 0 360 140" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="45" width="70" height="40" rx="8" stroke="var(--accent)"/>
+<text x="47" y="70" text-anchor="middle" font-size="11">逻辑图</text>
+<path d="M82 65 H102"/>
+<rect x="102" y="45" width="70" height="40" rx="8" stroke="var(--accent)"/>
+<text x="137" y="70" text-anchor="middle" font-size="11">写表达式</text>
+<path d="M172 65 H192"/>
+<rect x="192" y="45" width="70" height="40" rx="8" stroke="var(--teal)"/>
+<text x="227" y="70" text-anchor="middle" font-size="11">化简</text>
+<path d="M262 65 H282"/>
+<rect x="282" y="45" width="66" height="40" rx="8" stroke="var(--teal)"/>
+<text x="315" y="70" text-anchor="middle" font-size="11">真值表</text>
+</svg>
+```
+
+```defs
+方法 | 逐级标记 | 在逻辑图每个门的输出端写中间变量
+方法 | 代入消元 | 把中间变量逐级代入，得到最终输出的表达式
+注意 | 化简目标 | 减少门数和输入端数，便于实际实现
+```
+
+```math
+label: 分析示例的表达式链
+Y_1=\overline{AB},\quad Y_2=\overline{Y_1},\quad Y=Y_2\oplus C
+```
+
+```example
+title: 分析一个两级电路
+step: 第一级是与非门，$Y_1=\overline{AB}$
+step: 第二级把 $Y_1$ 接非门，$Y_2=AB$
+step: 输出 $Y=Y_2+BC=AB+BC$
+answer: 该电路实现 $Y=AB+BC$
+```
+
+## 二、设计流程
+
+```defs
+方法 | 列真值表 | 根据需求列出所有输入组合和期望输出
+方法 | 写最小项 | 输出为 1 的每一行对应一个最小项
+方法 | 卡诺图化简 | 用相邻项合并，得到最简与或式
+注意 | 无关项 | 不可能出现的输入组合可当作 0 或 1，帮助化简
+```
+
+```math
+label: 最小项表达式
+Y=\sum m_i=\overline A\overline B C+\overline A B\overline C+\cdots
+```
+
+```example
+title: 设计一个判奇电路
+step: 三个输入 A、B、C，输出为 1 当输入中 1 的个数为奇数
+step: 真值表中输出为 1 的行为 001、010、100、111
+step: 写表达式 $Y=\overline A\overline B C+\overline A B\overline C+A\overline B\overline C+ABC$
+answer: 化简后 $Y=A\oplus B\oplus C$
+```
+
+## 三、竞争冒险
+
+```defs
+定义 | 竞争 | 同一信号经不同路径到达，延迟不同
+定义 | 冒险 | 竞争导致输出出现短暂错误毛刺
+注意 | 发现方法 | 表达式中出现 $A+\overline A$ 或 $A\cdot\overline A$ 时可能有冒险
+注意 | 消除方法 | 加冗余项、加滤波电容或改用同步设计
+```
+
+> [!CAUTION] 真值表正确不代表实际电路无毛刺
+> 组合逻辑的稳态输出对，但切换瞬间可能有窄脉冲。时序电路要特别小心。
+
+```quiz
+choice | 组合逻辑电路分析的第一步是 | 列真值表 ;; 从逻辑图逐级写表达式 ;; 画波形 ;; 化简 | B | 先写表达式，再化简成真值表。
+blank | 三个输入判奇电路的表达式为 | $A\\oplus B\\oplus C$ ;; A⊕B⊕C | 奇数个 1 时输出 1。
+self | 说出组合逻辑设计与分析的流程差异 | 分析从电路到表达式到功能；设计从功能到真值表到电路 | 两者互为逆过程。
+```

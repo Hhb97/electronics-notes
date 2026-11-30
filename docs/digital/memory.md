@@ -1,0 +1,86 @@
+---
+level: 进阶
+summary: ROM、RAM 与存储阵列的组织方式，理解地址、数据线与容量计算。
+tags: [存储器, ROM, RAM]
+---
+
+# 存储器基础
+
+> [!ABSTRACT]
+> - 存储器按地址存取数据，容量由地址线和数据线决定。
+> - ROM 断电不丢失数据，RAM 断电丢失。
+> - 容量计算是这类题的核心。
+
+## 一、存储容量
+
+```svg
+caption: 存储器的地址与数据接口
+<svg viewBox="0 0 360 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="120" y="40" width="120" height="80" rx="10" stroke="var(--accent)"/>
+<text x="180" y="88" text-anchor="middle" font-size="13" fill="var(--accent)">存储阵列</text>
+<path d="M30 60 H120 M30 80 H120 M30 100 H120" stroke="var(--teal)"/>
+<text x="75" y="54" font-size="11" fill="var(--teal)">地址线 n 根</text>
+<path d="M240 60 H330 M240 80 H330 M240 100 H330" stroke="var(--muted)"/>
+<text x="285" y="54" font-size="11" fill="var(--muted)">数据线 m 根</text>
+<path d="M160 120 V145" stroke="var(--muted)"/>
+<text x="168" y="142" font-size="11" fill="var(--muted)">读写控制</text>
+</svg>
+```
+
+```defs
+定义 | 地址线 | n 根地址线可寻址 $2^n$ 个单元
+定义 | 数据线 | m 根数据线表示每个单元存 m 位
+注意 | 容量公式 | 容量 $=2^n\times m$ 位
+注意 | 字节组织 | 8 位为一个字节，常用 KB、MB 表示
+```
+
+```math
+label: 存储器容量
+N=2^{n}\times m\ \text{位},\qquad \text{字节数}=2^n\times\frac{m}{8}
+```
+
+```example
+title: 计算存储器容量
+step: 地址线 12 根，数据线 8 根
+step: 单元数 $2^{12}=4096$
+step: 容量 $4096\times8=32768$ 位 $=4096$ 字节 $=4$KB
+answer: 容量为 4 KB
+```
+
+## 二、ROM 与 RAM
+
+```defs
+定义 | ROM | 只读存储器，断电后数据保留，用于固化程序
+定义 | RAM | 随机存取存储器，读写快但断电丢失
+定义 | SRAM | 静态 RAM，靠触发器保存数据，不需要刷新
+定义 | DRAM | 动态 RAM，靠电容电荷，需要定期刷新
+```
+
+```math
+label: 地址译码的关系
+\text{n 根地址线}\Rightarrow 2^n\text{ 个字线},\qquad \text{每次选中一个单元}
+```
+
+```example
+title: 用 2-4 译码器构成 4 字存储
+step: 地址输入 2 位，译码得到 4 条字线
+step: 每个字线选中一个存储单元
+answer: 构成 $4\times m$ 位的小容量存储器
+```
+
+## 三、容量扩展
+
+```defs
+方法 | 字长扩展 | 数据线并联，地址线共用，扩展位数
+方法 | 字数扩展 | 地址线增加，用高位地址做片选
+注意 | 片选信号 | 由高位地址译码产生，决定哪片芯片工作
+```
+
+> [!CAUTION] 别把地址线和数据线搞混
+> 地址线决定「有多少个单元」，数据线决定「每个单元多少位」。容量是两者相乘。
+
+```quiz
+choice | 10 根地址线、8 根数据线的存储容量是（按字节计） | 1KB ;; 8KB ;; 10KB ;; 80KB | A | $2^{10}=1024$ 个单元，每单元 8 位即 1 字节，共 1KB。
+blank | ROM 断电后数据 | 保留 ;; 不丢失 | 非易失性存储器。
+self | 说出 SRAM 与 DRAM 的区别 | SRAM 用触发器不需刷新，DRAM 用电容需定期刷新 | SRAM 快但密度低。
+```

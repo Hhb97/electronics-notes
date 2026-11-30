@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>电子技术笔记 · 模电与数电</title>
+<meta name="description" content="面向电子信息类初学者的模电与数电学习站：二极管、三极管、运放、逻辑门、触发器与计数器。定义、电路图、例题步骤、易错点和练习。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Ctext x='16' y='23' font-size='19' font-family='serif' font-style='italic' fill='white' text-anchor='middle'%3Ef%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script>
+(function () {
+  var t = 'light';
+  try { t = localStorage.getItem('ee-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</head>
+<body>
+<div id="progress" class="progress"></div>
+
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="打开目录">
+    <svg viewBox="0 0 24 24" width="19" height="19"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="#/index">
+    <span class="logo">V</span>
+    <span class="brand-text"><b>EE Notes</b><small>模电与数电 · 从电路出发</small></span>
+  </a>
+  <nav id="tabs" class="tabs" aria-label="分类"></nav>
+  <div class="top-actions">
+    <button id="searchBtn" class="search-trigger" aria-label="搜索">
+      <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>搜概念、公式、题型</span><kbd>Ctrl K</kbd>
+    </button>
+    <button id="themeBtn" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题">
+      <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="目录">
+    <div id="sideHead" class="side-head"></div>
+    <nav id="nav" class="nav"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="main" class="main">
+    <div id="crumbs" class="crumbs"></div>
+    <header id="docHead" class="doc-head"></header>
+    <article id="content" class="prose"><p class="loading">加载中…</p></article>
+    <section id="practice" class="practice" aria-label="练习"></section>
+    <div id="pager" class="pager"></div>
+    <footer class="footer">EE Notes · 从器件到电路，把每一步想明白</footer>
+  </main>
+
+  <aside id="toc" class="toc" aria-label="本页目录"></aside>
+</div>
+
+<div id="palette" class="palette" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="palette-input">
+      <svg viewBox="0 0 24 24" width="19" height="19"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="搜概念或电路，例如 共射放大、反馈、触发器、计数器…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <div id="results" class="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/nav.js?v=1"></script>
+<script defer src="assets/app.js?v=1"></script>
+</body>
+</html>

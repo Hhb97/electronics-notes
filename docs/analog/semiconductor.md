@@ -1,0 +1,90 @@
+---
+level: 衔接
+summary: PN 结的形成、单向导电性与二极管的伏安特性，理解所有半导体器件的基础。
+tags: [半导体, PN结, 二极管]
+---
+
+# 半导体与 PN 结
+
+> [!ABSTRACT]
+> - 本征半导体中电子与空穴成对出现；掺杂后形成 N 型或 P 型半导体。
+> - PN 结的核心是耗尽层与内建电场，决定单向导电性。
+> - 二极管就是 PN 结加封装和引线。
+
+## 一、半导体基础
+
+```defs
+定义 | 本征半导体 | 纯净的硅或锗，电子-空穴对由热激发产生
+定义 | N 型半导体 | 掺入五价元素，多数载流子是电子
+定义 | P 型半导体 | 掺入三价元素，多数载流子是空穴
+注意 | 多子与少子 | N 型多子为电子，P 型多子为空穴
+```
+
+```math
+label: 载流子浓度关系（热平衡）
+np=n_i^2,\qquad n_i\ \text{为本征载流子浓度}
+```
+
+```example
+title: 判断导电类型
+step: 硅中掺入磷（五价元素）
+step: 每个磷原子多出一个电子，成为自由电子
+answer: 形成 N 型半导体，多子是电子
+```
+
+## 二、PN 结
+
+```svg
+caption: PN 结与耗尽层示意
+<svg viewBox="0 0 360 170" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="30" y="45" width="140" height="80" fill="var(--accent-soft)" stroke="var(--accent)"/>
+<rect x="190" y="45" width="140" height="80" fill="var(--teal-soft)" stroke="var(--teal)"/>
+<text x="100" y="35" text-anchor="middle" font-size="12">P 型</text>
+<text x="260" y="35" text-anchor="middle" font-size="12">N 型</text>
+<rect x="158" y="45" width="44" height="80" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>
+<text x="180" y="145" text-anchor="middle" font-size="11" fill="var(--muted)">耗尽层</text>
+<path d="M175 70 H185" stroke="var(--accent)"/>
+<path d="M175 95 H185" stroke="var(--teal)"/>
+<text x="60" y="90" font-size="12" fill="var(--accent)">空穴 →</text>
+<text x="240" y="90" font-size="12" fill="var(--teal)">← 电子</text>
+</svg>
+```
+
+```defs
+定义 | 耗尽层 | P 与 N 交界面处多子扩散复合后留下的空间电荷区
+定义 | 内建电场 | 由空间电荷区产生，方向从 N 指向 P
+性质 | 单向导电 | 正偏时势垒降低导通，反偏时势垒升高截止
+注意 | 正偏 | P 端电位高于 N 端，称为正向偏置
+```
+
+```math
+label: 二极管伏安特性（肖克莱方程）
+I=I_S\left(e^{V_D/(\eta V_T)}-1\right),\qquad V_T\approx26\,\text{mV}\ (\text{室温})
+```
+
+```example
+title: 判断偏置状态
+step: 二极管阳极接 +3V，阴极接 +1V
+step: 阳极电位高于阴极，差值为 2V
+answer: 正向偏置，硅二极管导通后压降约 0.7V
+```
+
+> [!TIP] 硅管与锗管
+> 硅二极管导通压降约 0.7V，锗管约 0.3V。题目没特别说明时按硅管处理。
+
+## 三、二极管主要参数
+
+```defs
+定义 | 最大整流电流 | 长期工作时允许通过的最大正向平均电流
+定义 | 反向击穿电压 | 反向电压超过此值会击穿
+注意 | 反向饱和电流 | 反偏时仍有很小的电流，随温度升高明显增大
+```
+
+> [!CAUTION] 理想模型 vs 恒压降模型
+> 粗略分析可用理想模型（导通压降为 0）；精确一点用恒压降模型（硅管 0.7V）。考试要看题目指定哪种。
+
+```quiz
+choice | PN 结正偏时 | 势垒升高 ;; 势垒降低导通 ;; 耗尽层变宽 ;; 无电流 | B | 正偏使内建电场被削弱，势垒降低。
+blank | 室温下热电压 $V_T$ 约为 | 26 mV ;; 26毫伏 | 由 $kT/q$ 得到。
+self | 说出硅管和锗管的典型导通压降 | 硅约 0.7V，锗约 0.3V | 常温下的经验值。
+```
