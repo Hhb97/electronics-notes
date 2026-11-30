@@ -97,6 +97,35 @@ answer: $Y=A+B$，门电路数量显著减少
 > [!CAUTION] 别把 $A+\overline A$ 写成 $A$
 > $A+\overline A=1$，不是 $A$。互补相加恒为 1，这是最容易写错的一条。
 
+## 四、用与非门实现任意逻辑
+
+实际芯片里与非门最便宜，所以「化简到与非形式」是标准收尾动作。方法只有一条：表达式两次取反，再用德摩根把外面的反号压到每一项上。
+
+```defs
+定理 | 与非门完备性 | 只用与非门可以搭出与、或、非，因此能搭出任何组合逻辑
+方法 | 两次取反 | $Y=\overline{\overline{Y}}$，把内层反号用德摩根展开成与非
+定理 | 德摩根 | 反号进括号，与或互换
+```
+
+```math
+label: 德摩根两条
+\overline{A+B}=\bar A\cdot\bar B,\qquad \overline{A\cdot B}=\bar A+\bar B
+```
+
+```example
+title: 把 $Y=AB+\bar C$ 变成与非门电路
+step: 两次取反：$Y=\overline{\overline{AB+\bar C}}=\overline{\overline{AB}\cdot\overline{\bar C}}$
+step: $\overline{AB}$ 是一个与非门输出；$\overline{\bar C}$ 把 $C$ 同时接两个输入即可
+step: 最后一级再把两者与非
+answer: 共 3 个与非门；若用与或式实现，需要 1 个非门 + 2 个与门 + 1 个或门，共 4 个
+```
+
+## 五、自测清单
+
+- [ ] 能把一个与或式改写成纯与非形式，并数出门的数量
+- [ ] 能默写德摩根两条并说明「反号进括号」的规则
+- [ ] 能解释为什么只用与非门就能实现任意逻辑
+
 ```quiz
 choice | 异或门在两输入相同时输出 | 0 ;; 1 ;; 不确定 ;; 高阻 | A | 相同输入异或结果为 0。
 blank | 德摩根律 $\\overline{A+B}=$ | $\\overline A\\cdot\\overline B$ ;; 非A乘非B | 或的非等于非的与。

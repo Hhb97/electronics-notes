@@ -5,8 +5,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var content = $('content'), navEl = $('nav'), tocEl = $('toc'), docHead = $('docHead'), practiceEl = $('practice');
   var SITE = '电子技术笔记 · 模电与数电';
-  var CAT_EN = { analog: 'ANALOG', digital: 'DIGITAL' };
-  var CAT_ICON = { analog: '~', digital: '0/1' };
+  var CAT_EN = { analog: 'ANALOG', digital: 'DIGITAL', mixed: 'MIXED' };
+  var CAT_ICON = { analog: '~', digital: '0/1', mixed: '⇄' };
 
   var cache = {}, pages = [], byPath = {}, current = { path: null }, spy = null;
   var quizIndex = null, quizReady = null, quizById = null;
@@ -58,7 +58,7 @@
     if (navCat === cat) return;
     navCat = cat;
     if (!cat) {
-      $('sideHead').innerHTML = '<div class="kicker">Math Notes</div><h2>全部分类</h2><p>' + pages.length + ' 篇，从高中衔接大学数学。</p>';
+      $('sideHead').innerHTML = '<div class="kicker">Electronics Notes</div><h2>全部分类</h2><p>' + pages.length + ' 篇：模电、数电，以及把两科连起来的实作部分。</p>';
       navEl.innerHTML = NAV.map(function (c) {
         return '<a class="nav-cat" href="#/' + c.pages[0].path + '"><b>' + esc(CAT_ICON[c.id]) + ' ' + esc(c.title) + '</b><small>' + esc(c.desc) + ' · ' + c.pages.length + ' 篇</small></a>';
       }).join('');
@@ -103,11 +103,19 @@
     return { meta: meta, body: md.slice(m[0].length) };
   }
 
+  // 行内公式里的 < 会破坏 HTML 结构，统一替换成 \lt
+  function guardMath(md) {
+    return md.replace(/\$[^$\n]{1,200}\$/g, function (m) {
+      return m.replace(/</g, '\\lt ');
+    });
+  }
+
   var BLOCK = {
     math: function (code) {
       var lines = code.split(/\r?\n/), label = '';
       if (/^label\s*:/.test(lines[0])) { label = lines.shift().replace(/^label\s*:\s*/, ''); }
-      var body = lines.join('\n').trim();
+      // 裸 < 会被浏览器当成标签开头，公式里的 < 一律写成 \lt
+      var body = lines.join('\n').trim().replace(/</g, '\\lt ');
       if (!/^\$\$/.test(body)) body = '$$\n' + body + '\n$$';
       return '<div class="math-block">' + (label ? '<span class="math-label">' + esc(label) + '</span>' : '') + body + '</div>';
     },
@@ -486,7 +494,7 @@
     fetchDoc(path).then(function (md) {
       if (current.path !== path) return;
       var fm = parseFront(md);
-      content.innerHTML = marked.parse(fm.body);
+      content.innerHTML = marked.parse(guardMath(fm.body));
       enhance(path);
       buildCrumbs(p);
       if (p) {
@@ -680,7 +688,7 @@
   $('themeBtn').addEventListener('click', function () {
     var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('math-theme', next); } catch (e) {}
+    try { localStorage.setItem('ee-theme', next); } catch (e) {}
   });
   $('menuBtn').addEventListener('click', function () { document.body.classList.toggle('nav-open'); });
   $('scrim').addEventListener('click', function () { document.body.classList.remove('nav-open'); });

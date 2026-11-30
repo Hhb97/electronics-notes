@@ -307,6 +307,17 @@ def _bbox(els):
 def wrap(w, h, els, pad=10, target=560):
     """Crop to content, then pad sideways to a common width so that the type
     scale is the same on every page."""
+    flat = []
+
+    def push(item):
+        if isinstance(item, (list, tuple)):
+            for sub in item:
+                push(sub)
+        else:
+            flat.append(item)
+
+    push(els)
+    els = flat
     x1, y1, x2, y2 = _bbox(els)
     cw, ch = x2 - x1, y2 - y1
     W = max(cw + pad * 2, target)
@@ -796,6 +807,310 @@ def d_timing():
     return wrap(640, 320, e)
 
 
+def poly_arrow(pts, color=CUR, size=7, dash=None, w=None):
+    els = [wire(pts, color, w, dash)]
+    (x1, y1), (x2, y2) = pts[-2], pts[-1]
+    els.append(head(x2, y2, math.degrees(math.atan2(y2 - y1, x2 - x1)), color, size))
+    return els
+
+
+def pmos(x, y, color=TEA):
+    """P-channel MOSFET drawn as a mirrored n-channel symbol."""
+    els, p = nmos(x, y, color)
+    return (['<g transform="translate(0,%s) scale(1,-1)">%s</g>' % (n(2 * y), ''.join(els))],
+            {'g': p['g'], 'd': (p['d'][0], 2 * y - p['d'][1]), 's': (p['s'][0], 2 * y - p['s'][1])})
+
+
+def d_diff_amp():
+    e = []
+    e.append(wire([(221, 88), (441, 88)]))
+    e += [line(221, 88, 221, 95), line(441, 88, 441, 95),
+          text(451, 93, 'V_CC', 12, MUT)]
+    e += [res_v(221, 115, h=40, color=ACC), res_v(441, 115, h=40, color=ACC)]
+    e += [text(236, 118, 'R_C', 11.5, ACC), text(456, 118, 'R_C', 11.5, ACC)]
+    e1, p1 = npn(200, 165)
+    e2, p2 = npn(420, 165)
+    e += e1 + e2
+    e += arrow(48, 165, 170, 165, TEA, size=7) + [text(52, 154, 'v_i1', 12, TEA)]
+    e += arrow(522, 165, 400, 165, TEA, size=7) + [text(468, 154, 'v_i2', 12, TEA)]
+    e.append(wire([(221, 196), (221, 222), (441, 222), (441, 196)], CUR))
+    e += [dot(221, 196), dot(441, 196), dot(331, 222)]
+    e.append('<circle cx="331" cy="243" r="18" stroke="%s" fill="%s"/>' % (TEA, SURF))
+    e += arrow(331, 259, 331, 231, TEA, size=7)
+    e.append(line(331, 222, 331, 225, CUR))
+    e += gnd(331, 261)
+    e += [text(354, 248, 'I_EE', 12, TEA), text(246, 120, '', 10, MUT)]
+    e.append(text(48, 305, '两管对称，尾电流各分一半；输出取两集电极之差，共模部分抵消', 12, MUT))
+    return wrap(600, 320, e)
+
+
+def d_bode():
+    e = []
+    e += [wire([(70, 44), (70, 258)], MUT), wire([(70, 258), (560, 258)], MUT)]
+    e += [text(62, 48, '|A|', 11.5, MUT, 'end'), text(62, 206, 'φ', 11.5, MUT, 'end'),
+          text(566, 263, 'f', 11.5, MUT)]
+    e.append(wire([(70, 74), (310, 74), (520, 146)], ACC, 2.4))
+    e.append(wire([(70, 208), (310, 208), (520, 248)], TEA, 2.2))
+    e.append(line(310, 74, 310, 258, MUT, dash='4 4'))
+    e += [dot(310, 74, ACC), text(310, 276, 'f_H', 12, MUT, 'middle')]
+    e += [text(76, 60, '中频增益', 11, MUT), text(330, 150, '-20 dB / 十倍频', 11.5, ACC),
+          text(516, 244, '-90°', 11, TEA, 'end')]
+    e.append(text(70, 306, '过 f_H 后增益按 -20 dB/十倍频 下降，相位同时向 -90° 过渡', 12, MUT))
+    return wrap(600, 320, e)
+
+
+def d_timer555():
+    e = []
+    e.append(wire([(120, 40), (120, 58)]))
+    e += [text(132, 45, 'V_CC', 12, MUT)]
+    for y in (76, 116, 156):
+        e.append(res_v(120, y, h=32, color=ACC))
+        e += [text(102, y + 4, '5k', 10.5, MUT, 'end')]
+    e.append(line(120, 172, 120, 186))
+    e += gnd(120, 186)
+    e.append(wire([(128, 92), (176, 92), (176, 84), (206, 84)], MUT))
+    e += [text(170, 76, '2/3 Vcc', 10.5, MUT, 'middle')]
+    e.append(wire([(128, 132), (176, 132), (176, 144), (206, 144)], MUT))
+    e += [text(170, 156, '1/3 Vcc', 10.5, MUT, 'middle')]
+    e += block(210, 64, 116, 40, '上比较器', TEA)
+    e += block(210, 124, 116, 40, '下比较器', TEA)
+    e += arrow(266, 26, 266, 60, CUR, size=6) + [text(276, 30, 'TH (6)', 11, MUT)]
+    e += arrow(266, 204, 266, 168, CUR, size=6) + [text(276, 202, 'TR (2)', 11, MUT)]
+    e += block(376, 84, 92, 60, 'RS 触发器', ACC)
+    e += arrow(330, 84, 372, 96, CUR, size=6)
+    e += arrow(330, 144, 372, 132, CUR, size=6)
+    e += block(504, 92, 66, 44, '输出', ACC)
+    e += arrow(472, 114, 500, 114, CUR, size=6) + [text(510, 84, 'OUT (3)', 10.5, MUT)]
+    e += block(376, 176, 92, 44, '放电管', ACC)
+    e += arrow(422, 146, 422, 172, MUT, size=6)
+    e += arrow(472, 198, 504, 198, CUR, size=6) + [text(508, 202, 'DIS (7)', 10.5, MUT)]
+    e.append(text(120, 268, '三只 5 k 电阻分压出两个阈值，比较器去置位、复位 RS 触发器', 12, MUT))
+    return wrap(600, 285, e)
+
+
+def d_regulator():
+    e = []
+    e += block(40, 52, 84, 46, '基准', TEA)
+    e += block(160, 52, 100, 46, '误差放大', ACC)
+    e += block(296, 52, 92, 46, '调整管', ACC)
+    e += block(424, 52, 84, 46, 'V_o', TEA)
+    e += arrow(128, 75, 156, 75, CUR, size=6)
+    e += arrow(264, 75, 292, 75, CUR, size=6)
+    e += arrow(392, 75, 420, 75, CUR, size=6)
+    e += block(296, 136, 92, 42, '取样', TEA)
+    e += [line(466, 98, 466, 157, MUT), arrow(466, 157, 392, 157, MUT, size=6),
+          line(342, 136, 342, 118, MUT), arrow(342, 118, 210, 118, MUT, size=6),
+          line(210, 118, 210, 102, MUT)]
+    e += [text(46, 200, '线性稳压：调整管吃掉全部压差，效率约 Vo/Vin', 12, MUT)]
+    e += block(40, 216, 74, 44, 'V_in', TEA)
+    e += block(140, 216, 84, 44, '开关管', ACC)
+    e += block(252, 216, 66, 44, 'L', ACC)
+    e += block(346, 216, 80, 44, 'V_out', TEA)
+    e += arrow(118, 238, 136, 238, CUR, size=6)
+    e += arrow(228, 238, 248, 238, CUR, size=6)
+    e += arrow(322, 238, 342, 238, CUR, size=6)
+    e += [dot(232, 238), line(232, 238, 232, 262), diode(232, 274, angle=90, size=20), line(232, 284, 232, 296)]
+    e += gnd(232, 296)
+    e += cap_v(322, 268, plate=22)
+    e += [line(322, 238, 322, 257), line(322, 279, 322, 296)]
+    e += gnd(322, 296)
+    e += block(112, 306, 96, 40, 'PWM 控制', MUT)
+    e += arrow(160, 302, 160, 264, MUT, size=6)
+    e += [text(46, 366, '开关稳压：开关管只饱和或截止，靠占空比 D=Vo/Vin 稳压', 12, MUT)]
+    return wrap(560, 366, e)
+
+
+def mos_sym(x, y, pmos=False, color=ACC):
+    """Clean MOSFET symbol: vertical gate plate, three channel bars, S/D on the right."""
+    c = TEA if pmos else color
+    els = [line(x - 22, y, x - 12, y, c),
+           line(x - 12, y - 26, x - 12, y + 26, c, 2.6)]
+    for a, b in ((-26, -11), (-5, 5), (11, 26)):
+        els.append(line(x, y + a, x, y + b, c, 3.0))
+    els += [line(x, y - 18, x + 26, y - 18, c), line(x + 26, y - 18, x + 26, y - 38, c),
+            line(x, y + 18, x + 26, y + 18, c), line(x + 26, y + 18, x + 26, y + 38, c),
+            line(x, y, x + 26, y, c)]
+    if pmos:
+        els.append(head(x + 26, y, 0, c, 7))
+        els += [line(x + 26, y, x + 26, y + 18, c)]
+    else:
+        els.append(head(x, y, 180, c, 7))
+        els += [line(x + 26, y, x + 26, y + 18, c)]
+    return els, {'g': (x - 22, y), 'top': (x + 26, y - 38), 'bot': (x + 26, y + 38)}
+
+
+def d_cmos():
+    e = []
+    e.append(wire([(240, 42), (320, 42)]))
+    e += [text(326, 47, 'V_DD', 12, MUT)]
+    pe, pp = mos_sym(200, 90, pmos=True, color=ACC)
+    ne, np_ = mos_sym(200, 172, pmos=False, color=TEA)
+    e += pe + ne
+    e += [text(234, 62, 'PMOS', 11.5, ACC), text(234, 210, 'NMOS', 11.5, TEA)]
+    e.append(wire([(226, 52), (226, 42), (240, 42)], CUR))
+    e.append(wire([(226, 128), (226, 210)], CUR))
+    e += [dot(226, 142), wire([(226, 142), (296, 142)])]
+    e += [text(302, 147, 'V_out', 11.5, MUT)]
+    e += gnd(226, 210)
+    e.append(wire([(178, 90), (178, 172)], CUR))
+    e += [dot(178, 142), arrow(104, 142, 174, 142, CUR, size=6),
+          text(108, 130, 'V_in', 11.5, MUT)]
+    # TTL push-pull stage
+    e.append(wire([(452, 46), (520, 46)]))
+    e += [text(526, 51, 'V_CC', 11.5, MUT), line(486, 46, 486, 54)]
+    e += block(448, 54, 76, 40, '上管', ACC)
+    e += block(448, 154, 76, 40, '下管', ACC)
+    e += [wire([(486, 94), (486, 154)]), dot(486, 128)]
+    e += arrow(486, 128, 546, 128, MUT, size=6) + [text(552, 133, '输出', 11.5, MUT)]
+    e += gnd(486, 194)
+    e += block(348, 108, 72, 40, '倒相', TEA)
+    e += arrow(420, 128, 482, 128, CUR, size=6)
+    e += [text(348, 92, 'TTL 推拉输出', 11.5, MUT)]
+    e.append(text(56, 262, 'CMOS 靠互补对省电，TTL 靠推拉输出带载；两者输入悬空行为相反', 12, MUT))
+    return wrap(610, 280, e)
+
+
+def d_fsm():
+    e = []
+    states = [('S0', 80, 108), ('S1', 208, 108), ('S2', 336, 108), ('S3', 456, 108)]
+    r = 30
+    for lab, x, y in states:
+        e.append('<circle cx="%s" cy="%s" r="%s" stroke="%s" fill="%s"/>' % (n(x), n(y), r, ACC, SURF))
+        e.append(text(x, y + 5, lab, 13, ACC, 'middle'))
+    e += poly_arrow([(112, 108), (174, 108)], MUT, 7) + [text(143, 100, '1', 11.5, MUT, 'middle')]
+    e += poly_arrow([(240, 108), (302, 108)], MUT, 7) + [text(271, 100, '1', 11.5, MUT, 'middle')]
+    e += poly_arrow([(368, 108), (422, 108)], MUT, 7) + [text(395, 100, '0', 11.5, MUT, 'middle')]
+    e.append('<path d="M318 80 A 16 16 0 1 1 350 80" stroke="%s" fill="none"/>' % MUT)
+    e += [head(350, 80, -70, MUT, 6), text(356, 74, '1', 11.5, MUT)]
+    e += poly_arrow([(456, 78), (456, 32), (208, 32), (208, 74)], TEA, 7)
+    e += [text(330, 24, '1 / y = 1', 11.5, TEA, 'middle')]
+    e += poly_arrow([(208, 138), (208, 178), (80, 178), (80, 142)], TEA, 7)
+    e += [text(144, 194, '0', 11.5, TEA, 'middle')]
+    e += poly_arrow([(456, 138), (456, 216), (80, 216), (80, 142)], MUT, 7)
+    e += [text(268, 232, '0', 11.5, MUT, 'middle')]
+    e.append(text(80, 268, '四个状态记住已收到 110 的哪一段；命中后回 S1 以支持重叠检测', 12, MUT))
+    return wrap(600, 285, e)
+
+
+def d_system():
+    e = []
+    e += block(40, 60, 88, 50, '输入输出', TEA)
+    e += block(172, 60, 100, 50, '控制器', ACC)
+    e += block(316, 60, 110, 50, '数据通路', ACC)
+    e += block(316, 156, 110, 46, '存储器', TEA)
+    e += block(172, 156, 100, 46, '时钟与复位', MUT)
+    e += arrow(132, 78, 168, 78, CUR, size=6)
+    e += arrow(168, 94, 132, 94, CUR, size=6)
+    e += arrow(276, 85, 312, 85, CUR, size=6) + [text(292, 76, '使能', 10.5, MUT)]
+    e += arrow(371, 114, 371, 152, CUR, size=6)
+    e += arrow(357, 152, 357, 114, CUR, size=6)
+    e += [text(380, 140, '数据', 10.5, MUT)]
+    e += arrow(240, 152, 240, 114, MUT, size=6) + [text(248, 140, 'clk/rst', 10.5, MUT)]
+    e.append(wire([(84, 244), (470, 244)], TEA, dash='5 4'))
+    for x in (84, 222, 371):
+        e.append(line(x, 244, x, 202 if x != 84 else 236, TEA, None, '4 4'))
+    e += [line(84, 244, 84, 112, TEA), dot(84, 244), dot(371, 244), dot(222, 244)]
+    e += [text(76, 260, '总线', 11, TEA)]
+    e.append(text(40, 292, '控制器给使能，数据通路干活，存储放中间结果，全部听同一个时钟', 12, MUT))
+    return wrap(600, 306, e)
+
+
+def d_adc():
+    e = []
+    pts = []
+    for i in range(0, 121):
+        x = 80 + i * 2.0
+        y = 78 - 26 * math.sin(i / 120 * 2.4 * math.pi)
+        pts.append((x, y))
+    e.append(wire(pts, TEA, 2.0))
+    e.append(line(80, 78, 320, 78, MUT, dash='3 3'))
+    for i in range(0, 121, 12):
+        x, y = pts[i]
+        e.append(dot(x, y, ACC, 2.6))
+    e += [text(80, 40, '模拟输入与采样点', 11.5, MUT), text(330, 78, 't', 11, MUT)]
+    e += [text(80, 132, '每个采样点被量化到最近的刻度，误差不超过半格', 12, MUT)]
+    # R-2R ladder
+    e.append(wire([(112, 178), (400, 178)], MUT))
+    e += [text(104, 172, 'V_REF', 11, MUT, 'end')]
+    nodes = [140, 220, 300, 380]
+    for i, x in enumerate(nodes):
+        e.append(wire([(x, 178), (x, 188)], CUR))
+        e.append(line(x - 8, 188, x + 8, 188, CUR, 2.4))
+        e.append(line(x - 5, 196, x + 5, 196, CUR, 2.4))
+        e.append(wire([(x, 196), (x, 206)], CUR))
+        e += [text(x, 172 - 14, 'd%d' % (3 - i), 10.5, MUT, 'middle')]
+    for i, x in enumerate(nodes[:-1]):
+        mid = (nodes[i] + nodes[i + 1]) / 2
+        e.append(res_h(mid, 214, w=38, h=13, color=ACC))
+        e.append(wire([(x, 206), (x, 214), (mid - 19, 214)], CUR))
+        e.append(wire([(mid + 19, 214), (nodes[i + 1], 214), (nodes[i + 1], 206)], CUR))
+    for x in nodes:
+        e.append(res_v(x, 240, h=30, color=TEA))
+        e.append(wire([(x, 255), (x, 268)], CUR))
+    e.append(wire([(130, 268), (390, 268)], CUR))
+    e += [dot(130, 268), dot(390, 268)]
+    e += gnd(260, 268)
+    els, op = opamp(430, 238, w=70, h=70, color=ACC)
+    e += els
+    e.append(wire([(380, 214), (400, 214), (400, 221), (428, 221)], CUR))
+    e.append(wire([(430, 256), (410, 256), (410, 268)], CUR))
+    e += [dot(410, 268), wire([(500, 238), (546, 238)]), text(552, 243, 'V_o', 11.5, MUT)]
+    e += [text(112, 300, 'R-2R 梯形网络只用 R 与 2R 两种阻值，每节电流减半即二进制权重', 12, MUT)]
+    return wrap(600, 300, e)
+
+
+def d_build():
+    e = []
+    labels = ['原理图', '布局布线', '打样', '焊接', '上电检查']
+    subs = ['网表与封装', '走线与铺地', 'PCB 或洞洞板', '去耦与极性', '通断与电压']
+    cols = [ACC, ACC, TEA, TEA, MUT]
+    w, gap, x0 = 96, 14, 18
+    for i, (lab, sub, col) in enumerate(zip(labels, subs, cols)):
+        x = x0 + i * (w + gap)
+        e += block(x, 70, w, 58, lab, col, sub=sub, size=11.5)
+        if i:
+            e += arrow(x - gap + 2, 99, x - 4, 99, CUR, size=6)
+    e.append(text(18, 168, '每一步都要有可检查的输出，否则错误会一路带到最后', 12, MUT))
+    return wrap(600, 186, e)
+
+
+def d_lab():
+    e = []
+    e += block(50, 92, 110, 66, '被测电路', TEA)
+    e += [dot(160, 112), wire([(160, 112), (300, 112)])]
+    e += [text(196, 104, '探头 10×', 11, ACC)]
+    e.append(rect(300, 62, 176, 132, ACC, rx=8))
+    wv = []
+    for i in range(0, 61):
+        x = 318 + i * 2.3
+        y = 128 - 26 * math.sin(i / 60 * 2 * math.pi)
+        wv.append((x, y))
+    e.append(wire(wv, ACC, 2.0))
+    e += [text(312, 84, 'CH1', 11, ACC), text(392, 186, '示波器', 11, MUT, 'middle')]
+    e += [dot(160, 140), line(160, 140, 160, 214, TEA, None, '4 4')]
+    e += [wire([(160, 214), (300, 214)], TEA, None, '4 4'), text(196, 206, '地夹', 11, TEA)]
+    e += gnd(300, 214)
+    e.append(text(50, 254, '地夹只能接电路的地；测高侧信号要用差分探头', 12, MUT))
+    return wrap(600, 272, e)
+
+
+def d_debug():
+    e = []
+    rows = [('一级 电源', 'V_CC 到位？'), ('二级 静态', 'Q 点在放大区？'),
+            ('三级 动态', '逐级波形对吗？'), ('四级 负载', '接载后还正常？')]
+    cols = [ACC, ACC, TEA, TEA]
+    for i, ((lab, ask), col) in enumerate(zip(rows, cols)):
+        y = 50 + i * 62
+        e += block(150, y, 150, 46, lab, col, size=11.5)
+        e += [text(140, y + 28, ask, 11, MUT, 'end')]
+        if i:
+            e += arrow(225, y - 16, 225, y - 2, CUR, size=6)
+        e += arrow(302, y + 23, 360, y + 23, MUT, size=5, dash='4 3')
+    e += [line(368, 50, 368, 268, MUT, None, '4 3'), text(376, 44, '不通过就停在此级定位', 11, MUT)]
+    e.append(text(60, 306, '顺序不能颠倒：电源不对，后面所有测量都没有意义', 12, MUT))
+    return wrap(600, 320, e)
+
+
 DIAGRAMS = {
     'analog/amp-small.md': [d_amp_small],
     'analog/bjt-bias.md': [d_bjt_bias],
@@ -820,6 +1135,17 @@ DIAGRAMS = {
     'digital/memory.md': [d_memory],
     'digital/pld.md': [d_pld],
     'digital/register.md': [d_register],
+    'analog/diff-amp.md': [d_diff_amp],
+    'analog/freq-response.md': [d_bode],
+    'analog/timer.md': [d_timer555],
+    'analog/regulator.md': [d_regulator],
+    'digital/gate-internal.md': [d_cmos],
+    'digital/fsm.md': [d_fsm],
+    'digital/system.md': [d_system],
+    'mixed/adc-dac.md': [d_adc],
+    'mixed/build.md': [d_build],
+    'mixed/lab.md': [d_lab],
+    'mixed/debug.md': [d_debug],
     'digital/sequential.md': [d_sequential],
     'digital/timing.md': [d_timing],
 }

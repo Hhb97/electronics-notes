@@ -94,6 +94,45 @@ always @(posedge clk) q <= d;
 > [!CAUTION] 组合逻辑别用非阻塞赋值
 > 组合逻辑通常用 assign 或 always @(*) 加阻塞赋值 `=`。混用会导致仿真与综合不一致。
 
+## 四、状态机的三段式写法
+
+用 HDL 写状态机，最容易出问题的是「一个 always 块里既写次态又写输出」。三段式把状态寄存、次态逻辑、输出逻辑拆开，可读性和可综合性都最好。
+
+```verilog
+// 第一段：状态寄存器（时序）
+always @(posedge clk or negedge rst_n)
+  if (!rst_n) state <= S0; else state <= next;
+
+// 第二段：次态逻辑（组合）
+always @(*) begin
+  next = state;                      // 默认保持，避免锁存器
+  case (state)
+    S0: next = start ? S1 : S0;
+    S1: next = done  ? S2 : S1;
+    S2: next = S0;
+    default: next = S0;
+  endcase
+end
+
+// 第三段：输出逻辑（组合或时序）
+assign busy = (state == S1);
+```
+
+```defs
+方法 | 三段式 | 状态寄存器 + 次态组合 + 输出逻辑，各写一个 always
+注意 | 组合块必须给默认值 | 否则综合出锁存器，仿真与硬件不一致
+注意 | 输出最好寄存一拍 | 组合输出带毛刺，跨模块传递会误触发
+```
+
+> [!TIP] 先画状态图再写代码
+> 状态图的每条箭头对应 case 里的一个分支。图画不全，代码一定漏分支；`default` 分支就是给漏掉的状态兜底。
+
+## 五、自测清单
+
+- [ ] 能说出三段式各段分别描述什么，为什么不能合并成一段
+- [ ] 能解释组合逻辑块不给默认值会综合出什么
+- [ ] 能说明状态机输出寄存一拍的好处
+
 ```quiz
 choice | Verilog 中描述组合逻辑常用 | always @(posedge clk) ;; assign ;; 非阻塞赋值 ;; 状态机 | B | assign 用于连续赋值，描述组合逻辑。
 blank | 时序逻辑中推荐使用的赋值符号是 | `<=` ;; 非阻塞赋值 | 避免仿真竞争。

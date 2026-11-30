@@ -149,6 +149,10 @@ kbd { font:500 11px/1 var(--mono,monospace); padding:3px 5px; border-radius:5px;
 .prose p, .prose ul, .prose ol { margin:.9em 0; }
 .prose ul, .prose ol { padding-left:1.5em; }
 .prose li { margin:.35em 0; }
+/* 自测清单：把 markdown 任务列表排成悬挂缩进的勾选清单 */
+.prose ul:has(> li > input[type="checkbox"]) { list-style:none; padding-left:.1em; }
+.prose ul:has(> li > input[type="checkbox"]) > li { padding-left:1.55em; text-indent:-1.55em; color:var(--text-2); }
+.prose li > input[type="checkbox"] { width:13px; height:13px; margin:0 .6em 0 0; vertical-align:-1px; accent-color:var(--accent); }
 .prose strong { font-weight:680; color:var(--text); }
 .prose blockquote { margin:1.3em 0; padding:.7em 1.1em; border-left:3px solid var(--border-strong); background:var(--surface-2); border-radius:0 10px 10px 0; color:var(--text-2); }
 .prose blockquote > :first-child { margin-top:0; }
