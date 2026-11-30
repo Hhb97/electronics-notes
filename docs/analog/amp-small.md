@@ -15,19 +15,30 @@ tags: [小信号模型, 放大电路, 电路图]
 
 ```svg
 caption: BJT 简化小信号（h 参数）模型
-<svg viewBox="0 0 340 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-<path d="M40 60 H300" stroke="var(--muted)"/>
-<path d="M90 60 V110 M90 110 H130" stroke="var(--accent)"/>
-<rect x="130" y="100" width="80" height="20" rx="4" stroke="var(--accent)"/>
-<text x="170" y="94" text-anchor="middle" font-size="11" fill="var(--accent)">r_be</text>
-<path d="M210 110 H300" stroke="var(--accent)"/>
-<path d="M90 60 V30 M90 30 H300" stroke="var(--teal)"/>
-<circle cx="240" cy="30" r="0"/>
-<path d="M180 30 L200 20 L200 40 Z" fill="var(--teal-soft)" stroke="var(--teal)"/>
-<text x="215" y="14" font-size="11" fill="var(--teal)">β i_b</text>
-<text x="60" y="55" font-size="11" fill="var(--muted)">b</text>
-<text x="60" y="115" font-size="11" fill="var(--muted)">e</text>
-<text x="305" y="55" font-size="11" fill="var(--muted)">c</text>
+<svg viewBox="29 55.6 560 197.4" width="560" height="197.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M70 80 L210 80" stroke="currentColor"/>
+<circle cx="210" cy="80" r="3.4" fill="currentColor" stroke="none"/>
+<path d="M210 80 L210 100" stroke="currentColor"/>
+<text x="58" y="86" font-size="13" fill="currentColor" stroke="none" text-anchor="end">b</text>
+<text x="196" y="214" font-size="13" fill="currentColor" stroke="none" text-anchor="middle">e</text>
+<rect x="202" y="100" width="16" height="56" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="236" y="134" font-size="12" fill="var(--accent)" stroke="none">rbe</text>
+<path d="M210 156 L210 190" stroke="currentColor"/>
+<path d="M160 190 L470 190" stroke="var(--muted)"/>
+<path d="M470 190 L470 199" stroke="var(--muted)"/>
+<path d="M457 199 L483 199" stroke="var(--muted)"/>
+<path d="M462 205 L478 205" stroke="var(--muted)"/>
+<path d="M467 211 L473 211" stroke="var(--muted)"/>
+<path d="M400 110 L560 110" stroke="var(--teal)"/>
+<circle cx="400" cy="110" r="3.4" fill="currentColor" stroke="none"/>
+<text x="566" y="116" font-size="13" fill="var(--teal)" stroke="none">c</text>
+<path d="M400 110 L400 134" stroke="var(--teal)"/>
+<circle cx="400" cy="160" r="26" stroke="var(--teal)" fill="var(--surface)"/>
+<path d="M400 186 L400 190" stroke="var(--teal)"/>
+<path d="M400 178 L400 143" stroke="var(--teal)"/>
+<path d="M400 143 L403.9 150 L396.1 150 Z" fill="var(--teal)" stroke="none"/>
+<text x="434" y="146" font-size="12.5" fill="var(--teal)" stroke="none">βib</text>
+<text x="70" y="240" font-size="12" fill="var(--muted)" stroke="none">输入端一个电阻，输出端一个受 i_b 控制的电流源</text>
 </svg>
 ```
 

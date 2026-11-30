@@ -15,16 +15,26 @@ tags: [PLD, Verilog, 进阶]
 
 ```svg
 caption: PLD 的与阵列、或阵列结构
-<svg viewBox="0 0 360 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-<path d="M40 40 H120 M40 65 H120 M40 90 H120" stroke="var(--teal)"/>
-<text x="70" y="28" font-size="11" fill="var(--teal)">输入</text>
-<rect x="120" y="25" width="80" height="95" rx="6" stroke="var(--accent)"/>
-<text x="160" y="78" text-anchor="middle" font-size="11" fill="var(--accent)">与阵列</text>
-<path d="M200 50 H250 M200 90 H250" stroke="var(--accent)"/>
-<rect x="250" y="25" width="70" height="95" rx="6" stroke="var(--teal)"/>
-<text x="285" y="78" text-anchor="middle" font-size="11" fill="var(--teal)">或阵列</text>
-<path d="M320 70 H350" stroke="var(--muted)"/>
-<text x="340" y="60" font-size="11" fill="var(--muted)">输出</text>
+<svg viewBox="64.4 45.8 560 191.2" width="560" height="191.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="200" y="66" width="120" height="120" rx="6" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="260" y="132" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">与阵列</text>
+<rect x="380" y="66" width="120" height="120" rx="6" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="440" y="132" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle">或阵列</text>
+<path d="M110 92 L196 92" stroke="var(--teal)"/>
+<path d="M196 92 L189 95.8 L189 88.2 Z" fill="var(--teal)" stroke="none"/>
+<path d="M110 112 L196 112" stroke="var(--teal)"/>
+<path d="M196 112 L189 115.8 L189 108.2 Z" fill="var(--teal)" stroke="none"/>
+<path d="M110 132 L196 132" stroke="var(--teal)"/>
+<path d="M196 132 L189 135.8 L189 128.2 Z" fill="var(--teal)" stroke="none"/>
+<text x="110" y="78" font-size="11.5" fill="var(--teal)" stroke="none">输入</text>
+<path d="M320 92 L376 92" stroke="var(--accent)"/>
+<path d="M376 92 L369 95.8 L369 88.2 Z" fill="var(--accent)" stroke="none"/>
+<path d="M320 124 L376 124" stroke="var(--accent)"/>
+<path d="M376 124 L369 127.8 L369 120.2 Z" fill="var(--accent)" stroke="none"/>
+<path d="M500 124 L560 124" stroke="var(--muted)"/>
+<path d="M560 124 L553 127.8 L553 120.2 Z" fill="var(--muted)" stroke="none"/>
+<text x="566" y="129" font-size="11.5" fill="var(--muted)" stroke="none">输出</text>
+<text x="320" y="224" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">与阵列出乘积项，或阵列求和</text>
 </svg>
 ```
 

@@ -15,15 +15,33 @@ tags: [BJT, 晶体管, 放大]
 
 ```svg
 caption: NPN 三极管符号与电流方向
-<svg viewBox="0 0 340 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-<path d="M120 30 V62 M120 62 L80 92 M120 62 L160 92" stroke="var(--accent)"/>
-<path d="M80 92 V130 M160 92 V130" stroke="var(--teal)"/>
-<path d="M92 100 L80 92 L80 108" fill="var(--teal-soft)" stroke="var(--teal)"/>
-<text x="62" y="140" font-size="12">发射极 E</text>
-<text x="150" y="140" font-size="12">集电极 C</text>
-<text x="132" y="28" font-size="12">基极 B</text>
-<path d="M124 40 H210" stroke="var(--muted)" stroke-dasharray="4 3"/>
-<text x="216" y="44" font-size="12" fill="var(--muted)">I_B 控制 I_C</text>
+<svg viewBox="32.8 50.5 560 240.4" width="560" height="240.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<circle cx="309.3" cy="150" r="49.6" stroke="var(--accent)" fill="none"/>
+<path d="M259.7 150 L300 150" stroke="var(--accent)"/>
+<path d="M300 122.1 L300 177.9" stroke="var(--accent)" stroke-width="5.6"/>
+<path d="M300 136.1 L332.6 101.9" stroke="var(--accent)"/>
+<path d="M300 163.9 L332.6 198.1" stroke="var(--accent)"/>
+<path d="M332.6 198.1 L332.6 198.1" stroke="var(--accent)"/>
+<path d="M332.6 198.1 L332.6 198.1 L332.6 198.1 Z" fill="var(--accent)" stroke="none"/>
+<path d="M324.7 186.5 L312.1 180.1 L323.4 172.4 Z" fill="var(--accent)" stroke="none"/>
+<path d="M150 150 L260 150" stroke="currentColor"/>
+<path d="M150 136 L236 136" stroke="var(--accent)"/>
+<path d="M236 136 L229 139.8 L229 132.2 Z" fill="var(--accent)" stroke="none"/>
+<text x="196" y="126" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">IB</text>
+<text x="140" y="138" font-size="13" fill="currentColor" stroke="none" text-anchor="end">B 基极</text>
+<path d="M332.6 101.9 L332.6 70" stroke="var(--teal)"/>
+<path d="M332.6 70 L470 70" stroke="var(--teal)"/>
+<path d="M332.6 104 L332.6 76" stroke="var(--teal)"/>
+<path d="M332.6 76 L336.4 83 L328.7 83 Z" fill="var(--teal)" stroke="none"/>
+<text x="350.6" y="92" font-size="12" fill="var(--teal)" stroke="none">IC</text>
+<text x="476" y="75" font-size="13" fill="var(--teal)" stroke="none">C 集电极</text>
+<path d="M332.6 198.1 L332.6 230" stroke="var(--teal)"/>
+<path d="M332.6 230 L470 230" stroke="var(--teal)"/>
+<path d="M332.6 196 L332.6 224" stroke="var(--teal)"/>
+<path d="M332.6 224 L328.7 217 L336.4 217 Z" fill="var(--teal)" stroke="none"/>
+<text x="350.6" y="216" font-size="12" fill="var(--teal)" stroke="none">IE</text>
+<text x="476" y="235" font-size="13" fill="var(--teal)" stroke="none">E 发射极</text>
+<text x="300" y="278" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">IE = IB + IC，箭头朝外表示 NPN</text>
 </svg>
 ```
 

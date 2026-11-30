@@ -15,17 +15,28 @@ tags: [反馈, 负反馈, 电路图]
 
 ```svg
 caption: 负反馈框图
-<svg viewBox="0 0 360 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<rect x="40" y="50" width="80" height="40" rx="8" stroke="var(--accent)"/>
-<text x="80" y="75" text-anchor="middle" font-size="12">基本放大 A</text>
-<rect x="170" y="50" width="80" height="40" rx="8" stroke="var(--teal)"/>
-<text x="210" y="75" text-anchor="middle" font-size="12">反馈网络 F</text>
-<path d="M120 70 H170"/>
-<path d="M250 70 H320 V120 H80 V90" stroke="var(--muted)"/>
-<path d="M40 70 H10 V120" stroke="var(--muted)"/>
-<text x="150" y="60" font-size="11" fill="var(--muted)">净输入</text>
-<text x="300" y="62" font-size="11" fill="var(--muted)">输出</text>
-<text x="180" y="140" font-size="11" fill="var(--muted)">反馈信号与输入相减</text>
+<svg viewBox="-22.4 50 560 183.4" width="560" height="183.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<circle cx="96" cy="110" r="19" stroke="currentColor" fill="var(--surface)"/>
+<text x="84" y="105" font-size="13" fill="currentColor" stroke="none" text-anchor="middle">+</text>
+<text x="106" y="125" font-size="13" fill="currentColor" stroke="none" text-anchor="middle">−</text>
+<path d="M24 110 L74 110" stroke="currentColor"/>
+<path d="M74 110 L67 113.8 L67 106.2 Z" fill="currentColor" stroke="none"/>
+<text x="24" y="100" font-size="12" fill="var(--muted)" stroke="none">xi</text>
+<rect x="152" y="80" width="140" height="60" rx="8" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="222" y="114.5" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">基本放大 A</text>
+<path d="M115 110 L148 110" stroke="currentColor"/>
+<path d="M148 110 L141 113.8 L141 106.2 Z" fill="currentColor" stroke="none"/>
+<text x="146" y="74" font-size="11.5" fill="var(--muted)" stroke="none">xi′</text>
+<path d="M292 110 L470 110" stroke="var(--teal)"/>
+<circle cx="470" cy="110" r="3.4" fill="currentColor" stroke="none"/>
+<text x="482" y="104" font-size="12" fill="var(--teal)" stroke="none">xo</text>
+<rect x="330" y="168" width="124" height="52" rx="8" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="392" y="198.5" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle">反馈网络 F</text>
+<path d="M470 110 L470 194 L458 194" stroke="var(--teal)"/>
+<path d="M330 194 L96 194 L96 129" stroke="var(--teal)"/>
+<path d="M96 150 L96 131" stroke="var(--teal)"/>
+<path d="M96 131 L99.8 138 L92.2 138 Z" fill="var(--teal)" stroke="none"/>
+<text x="246" y="216" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle">xf  反馈信号</text>
 </svg>
 ```
 

@@ -15,17 +15,18 @@ tags: [运放, 虚短虚断, 电路图]
 
 ```svg
 caption: 运算放大器符号
-<svg viewBox="0 0 340 170" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M110 30 L110 140 L240 85 Z" stroke="var(--accent)" fill="var(--accent-soft)"/>
-<path d="M40 55 H110" stroke="currentColor"/>
-<path d="M40 115 H110" stroke="currentColor"/>
-<path d="M240 85 H310" stroke="var(--teal)"/>
-<text x="90" y="50" font-size="12">−</text>
-<text x="90" y="122" font-size="12">+</text>
-<text x="150" y="88" font-size="12" fill="var(--accent)">A→∞</text>
-<text x="270" y="75" font-size="12" fill="var(--teal)">v_o</text>
-<text x="45" y="45" font-size="11" fill="var(--muted)">反相输入</text>
-<text x="45" y="138" font-size="11" fill="var(--muted)">同相输入</text>
+<svg viewBox="21.9 54.6 560 178.4" width="560" height="178.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M250 68 L250 172 L350 120 Z" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="262" y="99" font-size="15" fill="var(--accent)" stroke="none">−</text>
+<text x="262" y="151" font-size="15" fill="var(--accent)" stroke="none">+</text>
+<path d="M140 94 L250 94" stroke="currentColor"/>
+<path d="M140 146 L250 146" stroke="currentColor"/>
+<text x="134" y="99" font-size="12" fill="var(--muted)" stroke="none" text-anchor="end">u₋</text>
+<text x="134" y="151" font-size="12" fill="var(--muted)" stroke="none" text-anchor="end">u₊</text>
+<path d="M350 120 L470 120" stroke="var(--teal)"/>
+<text x="476" y="114" font-size="12" fill="var(--teal)" stroke="none">uo</text>
+<text x="310" y="126" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">A → ∞</text>
+<text x="320" y="220" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">虚短：u₊ = u₋　虚断：i₊ = i₋ = 0</text>
 </svg>
 ```
 

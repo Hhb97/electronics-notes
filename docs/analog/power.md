@@ -15,18 +15,42 @@ tags: [功率放大, 稳压电源, 电路图]
 
 ```svg
 caption: 甲乙类互补对称输出级
-<svg viewBox="0 0 350 170" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M40 40 H150 V60" stroke="var(--muted)"/>
-<text x="60" y="32" font-size="11" fill="var(--muted)">+Vcc</text>
-<path d="M150 85 L185 60 L185 110 Z" stroke="var(--accent)" fill="var(--accent-soft)"/>
-<text x="185" y="52" font-size="11" fill="var(--accent)">NPN</text>
-<path d="M150 85 L115 60 L115 110 Z" stroke="var(--teal)" fill="var(--teal-soft)"/>
-<text x="105" y="52" font-size="11" fill="var(--teal)">PNP</text>
-<path d="M150 85 V130 M185 85 V130 M115 85 V130" stroke="currentColor"/>
-<path d="M150 130 H240" stroke="var(--accent)"/>
-<text x="250" y="135" font-size="11" fill="var(--accent)">输出</text>
-<path d="M40 140 H150 V130" stroke="var(--muted)"/>
-<text x="60" y="158" font-size="11" fill="var(--muted)">-Vcc</text>
+<svg viewBox="20 1 560 312.9" width="560" height="312.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M100 50 L500 50" stroke="var(--muted)"/>
+<text x="104" y="41" font-size="12" fill="var(--muted)" stroke="none">+Vcc</text>
+<path d="M100 258 L500 258" stroke="var(--muted)"/>
+<text x="104" y="282" font-size="12" fill="var(--muted)" stroke="none">−Vcc</text>
+<circle cx="306" cy="104" r="32" stroke="var(--accent)" fill="none"/>
+<path d="M274 104 L300 104" stroke="var(--accent)"/>
+<path d="M300 86 L300 122" stroke="var(--accent)" stroke-width="3.6"/>
+<path d="M300 95 L321 73" stroke="var(--accent)"/>
+<path d="M300 113 L321 135" stroke="var(--accent)"/>
+<path d="M321 135 L321 135" stroke="var(--accent)"/>
+<path d="M321 135 L321 135 L321 135 Z" fill="var(--accent)" stroke="none"/>
+<path d="M316 127.5 L307.8 123.4 L315.1 118.5 Z" fill="var(--accent)" stroke="none"/>
+<path d="M321 73 L321 50" stroke="var(--accent)"/>
+<circle cx="321" cy="50" r="3.4" fill="var(--accent)" stroke="none"/>
+<circle cx="306" cy="196" r="32" stroke="var(--teal)" fill="none"/>
+<path d="M274 196 L300 196" stroke="var(--teal)"/>
+<path d="M300 178 L300 214" stroke="var(--teal)" stroke-width="3.6"/>
+<path d="M300 187 L321 165" stroke="var(--teal)"/>
+<path d="M300 205 L321 227" stroke="var(--teal)"/>
+<path d="M304 211 L295.9 206.8 L303.2 201.9 Z" fill="var(--teal)" stroke="none"/>
+<path d="M321 165 L321 258" stroke="var(--teal)"/>
+<circle cx="321" cy="258" r="3.4" fill="var(--teal)" stroke="none"/>
+<path d="M321 135 L321 150" stroke="var(--accent)"/>
+<path d="M321 227 L321 150" stroke="var(--teal)"/>
+<circle cx="321" cy="150" r="3.4" fill="var(--accent)" stroke="none"/>
+<path d="M274 104 L250 104 L250 196 L274 196" stroke="var(--accent)"/>
+<path d="M150 150 L246 150" stroke="currentColor"/>
+<path d="M246 150 L239 153.8 L239 146.2 Z" fill="currentColor" stroke="none"/>
+<text x="150" y="140" font-size="12" fill="var(--muted)" stroke="none">vi</text>
+<circle cx="250" cy="150" r="3.4" fill="var(--accent)" stroke="none"/>
+<text x="352" y="96" font-size="12" fill="var(--accent)" stroke="none">VT1 (NPN)</text>
+<text x="352" y="218" font-size="12" fill="var(--teal)" stroke="none">VT2 (PNP)</text>
+<path d="M321 150 L470 150" stroke="var(--teal)"/>
+<text x="476" y="144" font-size="12" fill="var(--teal)" stroke="none">vo</text>
+<text x="320" y="300" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">NPN 管正半周，PNP 管负半周</text>
 </svg>
 ```
 

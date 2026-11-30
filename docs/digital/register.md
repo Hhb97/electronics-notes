@@ -15,19 +15,53 @@ tags: [寄存器, 移位寄存器, 电路图]
 
 ```svg
 caption: 四位并行寄存器
-<svg viewBox="0 0 360 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M30 45 H90 M30 65 H90 M30 85 H90 M30 105 H90" stroke="var(--teal)"/>
-<rect x="90" y="30" width="44" height="28" rx="5" stroke="var(--accent)"/>
-<rect x="90" y="60" width="44" height="28" rx="5" stroke="var(--accent)"/>
-<rect x="90" y="90" width="44" height="28" rx="5" stroke="var(--accent)"/>
-<rect x="90" y="120" width="44" height="28" rx="5" stroke="var(--accent)"/>
-<text x="112" y="48" text-anchor="middle" font-size="10">D FF</text>
-<text x="112" y="78" text-anchor="middle" font-size="10">D FF</text>
-<text x="112" y="108" text-anchor="middle" font-size="10">D FF</text>
-<text x="112" y="138" text-anchor="middle" font-size="10">D FF</text>
-<path d="M134 44 H200 M134 74 H200 M134 104 H200 M134 134 H200" stroke="var(--muted)"/>
-<path d="M200 30 V134" stroke="var(--muted)" stroke-dasharray="4 3"/>
-<text x="205" y="90" font-size="11" fill="var(--muted)">共用时钟</text>
+<svg viewBox="-7 57.4 610.9 191.6" width="610.9" height="191.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="70" y="92" width="84" height="86" rx="4" stroke="var(--accent)" fill="var(--surface)"/>
+<path d="M70 145.3 L82 153.9" stroke="var(--accent)"/>
+<path d="M82 153.9 L70 162.5" stroke="var(--accent)"/>
+<text x="116" y="140" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">D FF</text>
+<path d="M26 112 L66 112" stroke="var(--teal)"/>
+<path d="M66 112 L60 115.3 L60 108.7 Z" fill="var(--teal)" stroke="none"/>
+<text x="26" y="100" font-size="11.5" fill="var(--teal)" stroke="none">D0</text>
+<path d="M158 112 L192 112" stroke="var(--muted)"/>
+<path d="M192 112 L186 115.3 L186 108.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="162" y="98" font-size="12.5" fill="var(--muted)" stroke="none">Q0</text>
+<rect x="202" y="92" width="84" height="86" rx="4" stroke="var(--accent)" fill="var(--surface)"/>
+<path d="M202 145.3 L214 153.9" stroke="var(--accent)"/>
+<path d="M214 153.9 L202 162.5" stroke="var(--accent)"/>
+<text x="248" y="140" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">D FF</text>
+<path d="M158 112 L198 112" stroke="var(--teal)"/>
+<path d="M198 112 L192 115.3 L192 108.7 Z" fill="var(--teal)" stroke="none"/>
+<text x="158" y="100" font-size="11.5" fill="var(--teal)" stroke="none">D1</text>
+<path d="M290 112 L324 112" stroke="var(--muted)"/>
+<path d="M324 112 L318 115.3 L318 108.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="294" y="98" font-size="12.5" fill="var(--muted)" stroke="none">Q1</text>
+<rect x="334" y="92" width="84" height="86" rx="4" stroke="var(--accent)" fill="var(--surface)"/>
+<path d="M334 145.3 L346 153.9" stroke="var(--accent)"/>
+<path d="M346 153.9 L334 162.5" stroke="var(--accent)"/>
+<text x="380" y="140" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">D FF</text>
+<path d="M290 112 L330 112" stroke="var(--teal)"/>
+<path d="M330 112 L324 115.3 L324 108.7 Z" fill="var(--teal)" stroke="none"/>
+<text x="290" y="100" font-size="11.5" fill="var(--teal)" stroke="none">D2</text>
+<path d="M422 112 L456 112" stroke="var(--muted)"/>
+<path d="M456 112 L450 115.3 L450 108.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="426" y="98" font-size="12.5" fill="var(--muted)" stroke="none">Q2</text>
+<rect x="466" y="92" width="84" height="86" rx="4" stroke="var(--accent)" fill="var(--surface)"/>
+<path d="M466 145.3 L478 153.9" stroke="var(--accent)"/>
+<path d="M478 153.9 L466 162.5" stroke="var(--accent)"/>
+<text x="512" y="140" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">D FF</text>
+<path d="M422 112 L462 112" stroke="var(--teal)"/>
+<path d="M462 112 L456 115.3 L456 108.7 Z" fill="var(--teal)" stroke="none"/>
+<text x="422" y="100" font-size="11.5" fill="var(--teal)" stroke="none">D3</text>
+<path d="M554 112 L588 112" stroke="var(--muted)"/>
+<path d="M588 112 L582 115.3 L582 108.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="558" y="98" font-size="12.5" fill="var(--muted)" stroke="none">Q3</text>
+<path d="M60 210 L540 210" stroke="var(--teal)" stroke-dasharray="4 4"/>
+<path d="M76 210 L76 154" stroke="var(--teal)"/>
+<path d="M208 210 L208 154" stroke="var(--teal)"/>
+<path d="M340 210 L340 154" stroke="var(--teal)"/>
+<path d="M472 210 L472 154" stroke="var(--teal)"/>
+<text x="60" y="236" font-size="12" fill="var(--teal)" stroke="none">同一时钟沿更新四位数据</text>
 </svg>
 ```
 

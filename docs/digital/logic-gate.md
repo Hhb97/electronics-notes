@@ -15,20 +15,31 @@ tags: [逻辑门, 布尔代数, 电路图]
 
 ```svg
 caption: 与门、或门、非门符号
-<svg viewBox="0 0 360 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<text x="70" y="20" text-anchor="middle" font-size="12" fill="var(--accent)">与门 &amp;</text>
-<path d="M20 50 H45 Q75 50 75 80 Q75 110 45 110 H20 Z" stroke="var(--accent)"/>
-<path d="M20 60 H40 M20 100 H40" stroke="var(--accent)"/>
-<path d="M75 80 H110" stroke="var(--accent)"/>
-<text x="180" y="20" text-anchor="middle" font-size="12" fill="var(--teal)">或门 ≥1</text>
-<path d="M130 50 Q160 50 175 80 Q160 110 130 110 Q150 80 130 50 Z" stroke="var(--teal)"/>
-<path d="M130 60 H150 M130 100 H150" stroke="var(--teal)"/>
-<path d="M175 80 H210" stroke="var(--teal)"/>
-<text x="290" y="20" text-anchor="middle" font-size="12">非门</text>
-<path d="M250 50 L250 110 L290 80 Z" stroke="currentColor"/>
-<circle cx="298" cy="80" r="6" stroke="currentColor"/>
-<path d="M304 80 H335" stroke="currentColor"/>
-<path d="M225 80 H250" stroke="currentColor"/>
+<svg viewBox="-10.2 13.9 599.9 199.1" width="599.9" height="199.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="73" y="46" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">与门  Y = A·B</text>
+<path d="M14 94 L46 94" stroke="var(--accent)"/>
+<path d="M14 126 L46 126" stroke="var(--accent)"/>
+<text x="10" y="88" font-size="11.5" fill="var(--muted)" stroke="none">A</text>
+<text x="10" y="140" font-size="11.5" fill="var(--muted)" stroke="none">B</text>
+<path d="M46 78 H68 A32 32 0 0 1 68 142 H46 Z" stroke="var(--accent)" fill="var(--surface)"/>
+<path d="M104 110 L148 110" stroke="var(--accent)"/>
+<path d="M148 110 L142 113.3 L142 106.7 Z" fill="var(--accent)" stroke="none"/>
+<text x="300" y="46" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">或门  Y = A + B</text>
+<path d="M236 94 L272 94" stroke="var(--teal)"/>
+<path d="M236 126 L272 126" stroke="var(--teal)"/>
+<text x="232" y="88" font-size="11.5" fill="var(--muted)" stroke="none">A</text>
+<text x="232" y="140" font-size="11.5" fill="var(--muted)" stroke="none">B</text>
+<path d="M268 78 C298.6 82.8 322.4 95.6 336 110 C322.4 124.4 298.6 137.2 268 142 C288.4 122.2 288.4 97.8 268 78 Z" stroke="var(--teal)" fill="var(--surface)"/>
+<path d="M340 110 L382 110" stroke="var(--teal)"/>
+<path d="M382 110 L376 113.3 L376 106.7 Z" fill="var(--teal)" stroke="none"/>
+<text x="517" y="46" font-size="12" fill="currentColor" stroke="none" text-anchor="middle">非门  Y = A̅</text>
+<path d="M458 110 L490 110" stroke="currentColor"/>
+<text x="454" y="100" font-size="11.5" fill="var(--muted)" stroke="none">A</text>
+<path d="M490 78 L490 142 L530 110 Z" stroke="currentColor" fill="var(--surface)"/>
+<circle cx="537" cy="110" r="7" stroke="currentColor" fill="var(--surface)"/>
+<path d="M545 110 L578 110" stroke="currentColor"/>
+<path d="M578 110 L572 113.3 L572 106.7 Z" fill="currentColor" stroke="none"/>
+<text x="294" y="200" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">同一逻辑功能可以用不同门实现</text>
 </svg>
 ```
 

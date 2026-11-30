@@ -15,18 +15,22 @@ tags: [时序逻辑, 状态机, 分析流程]
 
 ```svg
 caption: 时序电路分析的四步
-<svg viewBox="0 0 360 140" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<rect x="10" y="45" width="76" height="40" rx="8" stroke="var(--accent)"/>
-<text x="48" y="70" text-anchor="middle" font-size="11">驱动方程</text>
-<path d="M86 65 H102"/>
-<rect x="102" y="45" width="76" height="40" rx="8" stroke="var(--accent)"/>
-<text x="140" y="70" text-anchor="middle" font-size="11">状态方程</text>
-<path d="M178 65 H194"/>
-<rect x="194" y="45" width="76" height="40" rx="8" stroke="var(--teal)"/>
-<text x="232" y="70" text-anchor="middle" font-size="11">状态表</text>
-<path d="M270 65 H286"/>
-<rect x="286" y="45" width="64" height="40" rx="8" stroke="var(--teal)"/>
-<text x="318" y="70" text-anchor="middle" font-size="11">状态图</text>
+<svg viewBox="4.9 46.9 656.8 128.1" width="656.8" height="128.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="20" y="62" width="132" height="58" rx="8" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="86" y="95.5" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">驱动方程</text>
+<rect x="186" y="62" width="132" height="58" rx="8" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="252" y="95.5" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">状态方程</text>
+<path d="M158 91 L180 91" stroke="currentColor"/>
+<path d="M180 91 L173 94.8 L173 87.2 Z" fill="currentColor" stroke="none"/>
+<rect x="352" y="62" width="132" height="58" rx="8" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="418" y="95.5" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle">状态表</text>
+<path d="M324 91 L346 91" stroke="currentColor"/>
+<path d="M346 91 L339 94.8 L339 87.2 Z" fill="currentColor" stroke="none"/>
+<rect x="518" y="62" width="132" height="58" rx="8" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="584" y="95.5" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle">状态图</text>
+<path d="M490 91 L512 91" stroke="currentColor"/>
+<path d="M512 91 L505 94.8 L505 87.2 Z" fill="currentColor" stroke="none"/>
+<text x="20" y="162" font-size="12" fill="var(--muted)" stroke="none">把触发器输入写成现态的函数</text>
 </svg>
 ```
 

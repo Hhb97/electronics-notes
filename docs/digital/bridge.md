@@ -15,12 +15,21 @@ tags: [衔接, 数字信号, 学习方法]
 
 ```svg
 caption: 模拟信号与数字信号的波形对比
-<svg viewBox="0 0 360 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-<text x="90" y="18" text-anchor="middle" font-size="12" fill="var(--teal)">模拟信号</text>
-<path d="M20 100 Q50 40 80 90 T140 70 T200 100 T260 60 T330 90" stroke="var(--teal)"/>
-<text x="270" y="18" text-anchor="middle" font-size="12" fill="var(--accent)">数字信号</text>
-<path d="M200 110 H230 V60 H260 V110 H290 V60 H320 V110 H340" stroke="var(--accent)"/>
-<path d="M20 130 H340" stroke="var(--muted)" stroke-dasharray="4 3"/>
+<svg viewBox="49.9 13.8 574.2 281.2" width="574.2" height="281.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="80" y="40" font-size="12.5" fill="var(--teal)" stroke="none">模拟信号：连续取值</text>
+<path d="M80 110 L600 110" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<path d="M80 70 L83.2 68.7 L86.5 67.4 L89.8 66.1 L93 64.8 L96.2 63.6 L99.5 62.3 L102.8 61.1 L106 59.8 L109.2 58.6 L112.5 57.4 L115.8 56.3 L119 55.1 L122.2 54 L125.5 52.9 L128.8 51.9 L132 50.9 L135.2 49.9 L138.5 49 L141.8 48.1 L145 47.2 L148.2 46.4 L151.5 45.6 L154.8 44.9 L158 44.2 L161.2 43.5 L164.5 43 L167.8 42.4 L171 41.9 L174.2 41.5 L177.5 41.1 L180.8 40.8 L184 40.5 L187.2 40.3 L190.5 40.2 L193.8 40.1 L197 40 L200.2 40 L203.5 40.1 L206.8 40.2 L210 40.4 L213.2 40.6 L216.5 40.9 L219.8 41.2 L223 41.6 L226.2 42.1 L229.5 42.6 L232.8 43.1 L236 43.7 L239.2 44.4 L242.5 45.1 L245.8 45.8 L249 46.6 L252.2 47.4 L255.5 48.3 L258.8 49.2 L262 50.2 L265.2 51.2 L268.5 52.2 L271.8 53.2 L275 54.3 L278.2 55.4 L281.5 56.6 L284.8 57.8 L288 59 L291.2 60.2 L294.5 61.4 L297.8 62.7 L301 63.9 L304.2 65.2 L307.5 66.5 L310.8 67.8 L314 69.1 L317.2 70.4 L320.5 71.6 L323.8 72.9 L327 74.2 L330.2 75.5 L333.5 76.8 L336.8 78 L340 79.3 L343.2 80.5 L346.5 81.7 L349.8 82.9 L353 84 L356.2 85.2 L359.5 86.3 L362.8 87.3 L366 88.4 L369.2 89.4 L372.5 90.4 L375.8 91.3 L379 92.2 L382.2 93 L385.5 93.8 L388.8 94.6 L392 95.3 L395.2 96 L398.5 96.6 L401.8 97.2 L405 97.7 L408.2 98.2 L411.5 98.6 L414.8 99 L418 99.3 L421.2 99.5 L424.5 99.7 L427.8 99.9 L431 100 L434.2 100 L437.5 100 L440.8 99.9 L444 99.8 L447.2 99.6 L450.5 99.3 L453.8 99 L457 98.7 L460.2 98.3 L463.5 97.8 L466.8 97.3 L470 96.7 L473.2 96.1 L476.5 95.5 L479.8 94.7 L483 94 L486.2 93.2 L489.5 92.3 L492.8 91.5 L496 90.5 L499.2 89.6 L502.5 88.6 L505.8 87.5 L509 86.5 L512.2 85.4 L515.5 84.2 L518.8 83.1 L522 81.9 L525.2 80.7 L528.5 79.5 L531.8 78.3 L535 77 L538.2 75.7 L541.5 74.5 L544.8 73.2 L548 71.9 L551.2 70.6 L554.5 69.3 L557.8 68 L561 66.7 L564.2 65.4 L567.5 64.1 L570.8 62.9 L574 61.6 L577.2 60.4 L580.5 59.2 L583.8 58 L587 56.8 L590.2 55.7 L593.5 54.5 L596.8 53.4 L600 52.4" stroke="var(--teal)" stroke-width="2.2"/>
+<text x="70" y="74" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="end">u</text>
+<text x="604" y="114" font-size="11.5" fill="var(--muted)" stroke="none">t</text>
+<text x="80" y="170" font-size="12.5" fill="var(--accent)" stroke="none">数字信号：只有高、低两个电平</text>
+<path d="M80 250 L600 250" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<path d="M80 250 L80 195" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<path d="M80 250 L80 250" stroke="var(--accent)"/>
+<path d="M80 250 L140 250 L140 195 L230 195 L230 250 L320 250 L320 195 L400 195 L400 250 L470 250 L470 195 L560 195 L560 250" stroke="var(--accent)" stroke-width="2.2" fill="none"/>
+<text x="70" y="202" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="end">1</text>
+<text x="70" y="256" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="end">0</text>
+<text x="604" y="254" font-size="11.5" fill="var(--muted)" stroke="none">t</text>
+<text x="80" y="282" font-size="12" fill="var(--muted)" stroke="none">只关心电平高低，不关心中间值</text>
 </svg>
 ```
 

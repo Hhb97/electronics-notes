@@ -15,15 +15,28 @@ tags: [存储器, ROM, RAM]
 
 ```svg
 caption: 存储器的地址与数据接口
-<svg viewBox="0 0 360 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<rect x="120" y="40" width="120" height="80" rx="10" stroke="var(--accent)"/>
-<text x="180" y="88" text-anchor="middle" font-size="13" fill="var(--accent)">存储阵列</text>
-<path d="M30 60 H120 M30 80 H120 M30 100 H120" stroke="var(--teal)"/>
-<text x="75" y="54" font-size="11" fill="var(--teal)">地址线 n 根</text>
-<path d="M240 60 H330 M240 80 H330 M240 100 H330" stroke="var(--muted)"/>
-<text x="285" y="54" font-size="11" fill="var(--muted)">数据线 m 根</text>
-<path d="M160 120 V145" stroke="var(--muted)"/>
-<text x="168" y="142" font-size="11" fill="var(--muted)">读写控制</text>
+<svg viewBox="79.2 50.1 560 224.8" width="560" height="224.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="255" y="72" width="140" height="124" rx="6" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="325" y="128" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">存储阵列</text>
+<text x="325" y="150" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">2ⁿ × m</text>
+<path d="M120 96 L251 96" stroke="var(--teal)"/>
+<path d="M251 96 L244 99.8 L244 92.2 Z" fill="var(--teal)" stroke="none"/>
+<path d="M120 120 L251 120" stroke="var(--teal)"/>
+<path d="M251 120 L244 123.8 L244 116.2 Z" fill="var(--teal)" stroke="none"/>
+<path d="M120 144 L251 144" stroke="var(--teal)"/>
+<path d="M251 144 L244 147.8 L244 140.2 Z" fill="var(--teal)" stroke="none"/>
+<text x="120" y="82" font-size="11.5" fill="var(--teal)" stroke="none">地址线 n 根</text>
+<path d="M409 96 L530 96" stroke="var(--muted)"/>
+<path d="M530 96 L523 99.8 L523 92.2 Z" fill="var(--muted)" stroke="none"/>
+<path d="M409 120 L530 120" stroke="var(--muted)"/>
+<path d="M530 120 L523 123.8 L523 116.2 Z" fill="var(--muted)" stroke="none"/>
+<path d="M409 144 L530 144" stroke="var(--muted)"/>
+<path d="M530 144 L523 147.8 L523 140.2 Z" fill="var(--muted)" stroke="none"/>
+<path d="M325 236 L325 200" stroke="var(--muted)"/>
+<path d="M325 200 L328.9 207 L321.1 207 Z" fill="var(--muted)" stroke="none"/>
+<text x="338" y="226" font-size="11.5" fill="var(--muted)" stroke="none">读写控制</text>
+<text x="545" y="82" font-size="11.5" fill="var(--muted)" stroke="none">数据线 m 根</text>
+<text x="325" y="262" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">n 根地址线给出 2ⁿ 个单元，每个单元 m 位宽</text>
 </svg>
 ```
 

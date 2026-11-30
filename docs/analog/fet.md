@@ -15,16 +15,24 @@ tags: [FET, 场效应管, 放大电路]
 
 ```svg
 caption: N 沟道增强型 MOSFET 符号
-<svg viewBox="0 0 320 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-<path d="M60 40 H110 M60 60 H110 M60 80 H110" stroke="var(--teal)"/>
-<path d="M110 25 V95" stroke="var(--teal)"/>
-<path d="M140 20 V100 M140 60 H240" stroke="var(--accent)"/>
-<path d="M240 20 V100" stroke="var(--muted)"/>
-<path d="M240 20 H290 M240 100 H290" stroke="var(--muted)"/>
-<text x="30" y="65" font-size="12">G</text>
-<text x="292" y="24" font-size="12">D</text>
-<text x="292" y="105" font-size="12">S</text>
-<text x="150" y="14" font-size="11" fill="var(--muted)">绝缘层</text>
+<svg viewBox="31.8 80.9 560 190.1" width="560" height="190.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M254 150 L284 150" stroke="var(--teal)"/>
+<path d="M284 118 L284 182" stroke="var(--teal)" stroke-width="2.6"/>
+<path d="M300 118 L300 138" stroke="var(--teal)" stroke-width="3"/>
+<path d="M300 144 L300 156" stroke="var(--teal)" stroke-width="3"/>
+<path d="M300 162 L300 182" stroke="var(--teal)" stroke-width="3"/>
+<path d="M300 128 L330 128" stroke="var(--teal)"/>
+<path d="M330 128 L330 96" stroke="var(--teal)"/>
+<path d="M300 172 L330 172" stroke="var(--teal)"/>
+<path d="M330 172 L330 204" stroke="var(--teal)"/>
+<path d="M300 150 L330 150" stroke="var(--teal)"/>
+<path d="M330 150 L330 172" stroke="var(--teal)"/>
+<path d="M303 150 L310 146.2 L310 153.8 Z" fill="var(--teal)" stroke="none"/>
+<text x="250" y="156" font-size="13" fill="currentColor" stroke="none" text-anchor="end">G 栅极</text>
+<text x="342" y="104" font-size="13" fill="var(--teal)" stroke="none">D 漏极</text>
+<text x="342" y="208" font-size="13" fill="var(--teal)" stroke="none">S 源极</text>
+<text x="250" y="106" font-size="11" fill="var(--muted)" stroke="none" text-anchor="end">绝缘层</text>
+<text x="320" y="258" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">栅极加正压，感应出 N 沟道后导通</text>
 </svg>
 ```
 

@@ -15,21 +15,31 @@ tags: [运算电路, 运放, 电路图]
 
 ```svg
 caption: 反相比例运算电路
-<svg viewBox="0 0 340 170" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M30 60 H90" stroke="currentColor"/>
-<path d="M90 60 H110" stroke="var(--muted)"/>
-<rect x="70" y="50" width="26" height="20" stroke="var(--muted)"/>
-<text x="60" y="46" font-size="11" fill="var(--muted)">R1</text>
-<path d="M110 30 L110 140 L240 85 Z" stroke="var(--accent)" fill="var(--accent-soft)"/>
-<text x="85" y="66" font-size="12">−</text>
-<text x="85" y="126" font-size="12">+</text>
-<path d="M110 115 V140 H240" stroke="var(--muted)"/>
-<path d="M240 85 H300" stroke="var(--teal)"/>
-<path d="M175 85 V40 H240 V85" stroke="var(--teal)"/>
-<rect x="196" y="30" width="26" height="20" stroke="var(--teal)"/>
-<text x="205" y="26" font-size="11" fill="var(--teal)">Rf</text>
-<text x="258" y="75" font-size="11" fill="var(--teal)">vo</text>
-<text x="15" y="55" font-size="11">vi</text>
+<svg viewBox="-50.8 24.1 560 168.3" width="560" height="168.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M20 110 L52 110" stroke="currentColor"/>
+<path d="M52 110 L45 113.8 L45 106.2 Z" fill="currentColor" stroke="none"/>
+<text x="20" y="100" font-size="12" fill="var(--muted)" stroke="none">vi</text>
+<rect x="60" y="102" width="40" height="16" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="80" y="96" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">R1</text>
+<path d="M100 110 L136 110" stroke="var(--muted)"/>
+<circle cx="136" cy="110" r="3.4" fill="currentColor" stroke="none"/>
+<path d="M136 110 L168 110 L168 86 L200 86" stroke="var(--muted)"/>
+<text x="124" y="100" font-size="12" fill="var(--muted)" stroke="none" text-anchor="end">A</text>
+<path d="M200 62 L200 158 L292 110 Z" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="212" y="91" font-size="15" fill="var(--accent)" stroke="none">−</text>
+<text x="212" y="139" font-size="15" fill="var(--accent)" stroke="none">+</text>
+<path d="M168 134 L168 160" stroke="var(--muted)"/>
+<path d="M168 158 L168 167" stroke="var(--muted)"/>
+<path d="M155 167 L181 167" stroke="var(--muted)"/>
+<path d="M160 173 L176 173" stroke="var(--muted)"/>
+<path d="M165 179 L171 179" stroke="var(--muted)"/>
+<path d="M136 110 L136 62 L196 62" stroke="var(--teal)"/>
+<rect x="196" y="54" width="40" height="16" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="216" y="46" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">Rf</text>
+<path d="M236 62 L302 62 L302 110" stroke="var(--teal)"/>
+<path d="M292 110 L430 110" stroke="var(--teal)"/>
+<circle cx="302" cy="110" r="3.4" fill="currentColor" stroke="none"/>
+<text x="436" y="104" font-size="12" fill="var(--teal)" stroke="none">vo</text>
 </svg>
 ```
 

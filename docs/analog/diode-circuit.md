@@ -36,24 +36,52 @@ answer: 负半周被削去，输出最低约为 -0.7V
 
 ```svg
 caption: 半波整流与全波桥式整流
-<svg viewBox="0 0 360 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<text x="90" y="18" text-anchor="middle" font-size="12" fill="var(--accent)">半波整流</text>
-<circle cx="40" cy="85" r="14"/>
-<path d="M34 85 Q40 76 46 85 Q52 94 58 85" stroke="var(--accent)"/>
-<path d="M54 85 H92"/>
-<path d="M92 70 L112 85 L92 100 Z" fill="var(--accent-soft)" stroke="var(--accent)"/>
-<path d="M112 85 H160"/>
-<path d="M160 70 V100" stroke="var(--muted)"/>
-<text x="160" y="120" text-anchor="middle" font-size="11" fill="var(--muted)">R</text>
-<path d="M40 99 V130 M160 100 V130" stroke="var(--muted)"/>
-<path d="M40 130 H160" stroke="var(--muted)"/>
-<text x="270" y="18" text-anchor="middle" font-size="12" fill="var(--teal)">桥式整流</text>
-<rect x="218" y="52" width="104" height="72" rx="6" stroke="var(--teal)"/>
-<path d="M236 68 L252 82 L236 96 Z" fill="var(--teal-soft)" stroke="var(--teal)"/>
-<path d="M304 68 L288 82 L304 96 Z" fill="var(--teal-soft)" stroke="var(--teal)"/>
-<path d="M252 82 H288" stroke="var(--teal)"/>
-<path d="M236 96 L304 96" stroke="var(--teal)"/>
-<text x="270" y="145" text-anchor="middle" font-size="11" fill="var(--muted)">四只二极管组成电桥</text>
+<svg viewBox="7.6 4.1 632.1 294.9" width="632.1" height="294.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="150" y="46" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">半波整流</text>
+<circle cx="78" cy="150" r="23" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="78" y="157" font-size="17" fill="var(--teal)" stroke="none" text-anchor="middle">~</text>
+<path d="M78 127 L78 95 L137 95" stroke="var(--teal)"/>
+<g transform="rotate(0 160 95)"><path d="M149 84 L149 106 L171 95 Z" stroke="var(--accent)" fill="var(--surface)"/><path d="M171 84 L171 106" stroke="var(--accent)"/></g>
+<path d="M183 95 L268 95 L268 116" stroke="var(--teal)"/>
+<rect x="260" y="120" width="16" height="54" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="284" y="156" font-size="12" fill="var(--teal)" stroke="none">R 负载</text>
+<path d="M268 174 L268 215 L78 215 L78 173" stroke="var(--teal)"/>
+<text x="160" y="82" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">D</text>
+<text x="48" y="156" font-size="12" fill="var(--muted)" stroke="none" text-anchor="end">ui</text>
+<text x="480" y="46" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle">桥式整流</text>
+<path d="M397.4 150.2 L426.2 128.6" stroke="var(--teal)"/>
+<path d="M443.8 115.4 L472.6 93.8" stroke="var(--teal)"/>
+<path d="M477.4 93.8 L506.2 115.4" stroke="var(--teal)"/>
+<path d="M523.8 128.6 L552.6 150.2" stroke="var(--teal)"/>
+<path d="M472.6 210.2 L443.8 188.6" stroke="var(--teal)"/>
+<path d="M426.2 175.4 L397.4 153.8" stroke="var(--teal)"/>
+<path d="M477.4 210.2 L506.2 188.6" stroke="var(--teal)"/>
+<path d="M523.8 175.4 L552.6 153.8" stroke="var(--teal)"/>
+<g transform="rotate(-36.9 435 122)"><path d="M424 111 L424 133 L446 122 Z" stroke="var(--teal)" fill="var(--surface)"/><path d="M446 111 L446 133" stroke="var(--teal)"/></g>
+<g transform="rotate(-143.1 515 122)"><path d="M504 111 L504 133 L526 122 Z" stroke="var(--teal)" fill="var(--surface)"/><path d="M526 111 L526 133" stroke="var(--teal)"/></g>
+<g transform="rotate(-143.1 435 182)"><path d="M424 171 L424 193 L446 182 Z" stroke="var(--teal)" fill="var(--surface)"/><path d="M446 171 L446 193" stroke="var(--teal)"/></g>
+<g transform="rotate(-36.9 515 182)"><path d="M504 171 L504 193 L526 182 Z" stroke="var(--teal)" fill="var(--surface)"/><path d="M526 171 L526 193" stroke="var(--teal)"/></g>
+<text x="416" y="138" font-size="11" fill="var(--muted)" stroke="none" text-anchor="end">D1</text>
+<text x="536" y="138" font-size="11" fill="var(--muted)" stroke="none">D2</text>
+<text x="416" y="200" font-size="11" fill="var(--muted)" stroke="none" text-anchor="end">D3</text>
+<text x="536" y="200" font-size="11" fill="var(--muted)" stroke="none">D4</text>
+<circle cx="395" cy="152" r="3.4" fill="var(--teal)" stroke="none"/>
+<circle cx="475" cy="92" r="3.4" fill="var(--teal)" stroke="none"/>
+<circle cx="555" cy="152" r="3.4" fill="var(--teal)" stroke="none"/>
+<circle cx="475" cy="212" r="3.4" fill="var(--teal)" stroke="none"/>
+<path d="M475 92 L475 66 L620 66 L620 118" stroke="var(--teal)"/>
+<path d="M475 212 L475 238 L620 238 L620 182" stroke="var(--teal)"/>
+<rect x="612" y="118" width="16" height="64" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="592" y="60" font-size="14" fill="var(--accent)" stroke="none">+</text>
+<text x="592" y="246" font-size="14" fill="var(--accent)" stroke="none">−</text>
+<circle cx="353" cy="152" r="15" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="353" y="158" font-size="14" fill="var(--teal)" stroke="none" text-anchor="middle">~</text>
+<path d="M368 152 L389 152" stroke="var(--teal)"/>
+<text x="353" y="186" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">AC 输入</text>
+<path d="M561 152 L581 152" stroke="var(--teal)"/>
+<circle cx="584" cy="152" r="3.4" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="620" y="110" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">RL</text>
+<text x="480" y="286" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">正半周 D1、D4 导通，负半周 D2、D3 导通</text>
 </svg>
 ```
 

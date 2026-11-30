@@ -15,16 +15,27 @@ tags: [加法器, 算术电路, 电路图]
 
 ```svg
 caption: 全加器的输入与输出
-<svg viewBox="0 0 340 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<rect x="120" y="35" width="100" height="80" rx="10" stroke="var(--accent)"/>
-<text x="170" y="82" text-anchor="middle" font-size="13" fill="var(--accent)">FA</text>
-<path d="M30 50 H120 M30 75 H120 M30 100 H120" stroke="var(--teal)"/>
-<text x="90" y="44" font-size="11" fill="var(--teal)">A</text>
-<text x="90" y="69" font-size="11" fill="var(--teal)">B</text>
-<text x="90" y="94" font-size="11" fill="var(--teal)">Ci</text>
-<path d="M220 55 H310 M220 100 H310" stroke="var(--muted)"/>
-<text x="270" y="48" font-size="11" fill="var(--muted)">S</text>
-<text x="270" y="94" font-size="11" fill="var(--muted)">Co</text>
+<svg viewBox="37.5 51.5 560 211.7" width="560" height="211.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="250" y="70" width="140" height="120" rx="6" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="320" y="124" font-size="20" fill="var(--accent)" stroke="none" text-anchor="middle">FA</text>
+<text x="320" y="146" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">全加器</text>
+<path d="M140 100 L246 100" stroke="var(--teal)"/>
+<path d="M246 100 L239 103.8 L239 96.2 Z" fill="var(--teal)" stroke="none"/>
+<text x="200" y="92" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">A</text>
+<path d="M140 128 L246 128" stroke="var(--teal)"/>
+<path d="M246 128 L239 131.8 L239 124.2 Z" fill="var(--teal)" stroke="none"/>
+<text x="200" y="120" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">B</text>
+<path d="M140 156 L246 156" stroke="var(--teal)"/>
+<path d="M246 156 L239 159.8 L239 152.2 Z" fill="var(--teal)" stroke="none"/>
+<text x="200" y="148" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">Ci</text>
+<path d="M394 100 L500 100" stroke="var(--muted)"/>
+<path d="M500 100 L493 103.8 L493 96.2 Z" fill="var(--muted)" stroke="none"/>
+<text x="430" y="92" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">S 本位和</text>
+<path d="M394 156 L500 156" stroke="var(--muted)"/>
+<path d="M500 156 L493 159.8 L493 152.2 Z" fill="var(--muted)" stroke="none"/>
+<text x="430" y="148" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">C_o 进位</text>
+<text x="320" y="226" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">S = A ⊕ B ⊕ Ci</text>
+<text x="320" y="250" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle">Co = AB + (A ⊕ B)·Ci</text>
 </svg>
 ```
 

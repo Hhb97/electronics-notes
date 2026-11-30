@@ -15,17 +15,26 @@ tags: [锁存器, 触发器, 电路图]
 
 ```svg
 caption: 门控 SR 锁存器
-<svg viewBox="0 0 340 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M40 50 H90 M40 100 H90" stroke="var(--teal)"/>
-<text x="70" y="44" font-size="11" fill="var(--teal)">S</text>
-<text x="70" y="94" font-size="11" fill="var(--teal)">R</text>
-<path d="M90 35 V115 H180 V35 Z" stroke="var(--accent)"/>
-<text x="135" y="80" text-anchor="middle" font-size="11" fill="var(--accent)">门控</text>
-<path d="M180 55 H250 M180 95 H250" stroke="var(--muted)"/>
-<text x="255" y="59" font-size="11">Q</text>
-<text x="255" y="99" font-size="11">Q̄</text>
-<path d="M115 130 V115" stroke="var(--muted)"/>
-<text x="125" y="143" font-size="11" fill="var(--muted)">EN</text>
+<svg viewBox="42.5 65.5 560 209.4" width="560" height="209.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="255" y="84" width="140" height="96" rx="6" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="325" y="126" font-size="15" fill="var(--accent)" stroke="none" text-anchor="middle">SR</text>
+<text x="325" y="146" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">锁存器</text>
+<path d="M140 110 L251 110" stroke="var(--teal)"/>
+<path d="M251 110 L244 113.8 L244 106.2 Z" fill="var(--teal)" stroke="none"/>
+<text x="196" y="102" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">S</text>
+<path d="M140 154 L251 154" stroke="var(--teal)"/>
+<path d="M251 154 L244 157.8 L244 150.2 Z" fill="var(--teal)" stroke="none"/>
+<text x="196" y="146" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">R</text>
+<path d="M325 232 L325 184" stroke="var(--muted)"/>
+<path d="M325 184 L328.9 191 L321.1 191 Z" fill="var(--muted)" stroke="none"/>
+<text x="340" y="214" font-size="12" fill="var(--muted)" stroke="none">EN</text>
+<path d="M409 110 L510 110" stroke="var(--muted)"/>
+<path d="M510 110 L503 113.8 L503 106.2 Z" fill="var(--muted)" stroke="none"/>
+<text x="440" y="102" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">Q</text>
+<path d="M409 154 L510 154" stroke="var(--muted)"/>
+<path d="M510 154 L503 157.8 L503 150.2 Z" fill="var(--muted)" stroke="none"/>
+<text x="440" y="146" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">Q̅</text>
+<text x="320" y="262" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">EN = 1 时按 S、R 置位或复位；EN = 0 时保持原状态</text>
 </svg>
 ```
 

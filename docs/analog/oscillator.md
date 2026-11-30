@@ -15,13 +15,24 @@ tags: [振荡器, 正反馈, 电路图]
 
 ```svg
 caption: 正反馈振荡环路
-<svg viewBox="0 0 360 140" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<rect x="120" y="42" width="110" height="44" rx="8" stroke="var(--accent)"/>
-<text x="175" y="69" text-anchor="middle" font-size="12">放大器 A</text>
-<path d="M230 64 H300 V112 H60 V64 H120" stroke="var(--teal)"/>
-<rect x="150" y="98" width="80" height="28" rx="6" stroke="var(--teal)"/>
-<text x="190" y="117" text-anchor="middle" font-size="11">反馈网络 F</text>
-<text x="255" y="58" font-size="11" fill="var(--muted)">输出</text>
+<svg viewBox="-10.6 64.9 560 196.1" width="560" height="196.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M40 110 L128 110" stroke="currentColor"/>
+<path d="M128 110 L121 113.8 L121 106.2 Z" fill="currentColor" stroke="none"/>
+<text x="40" y="100" font-size="11" fill="var(--muted)" stroke="none">起振</text>
+<rect x="132" y="80" width="140" height="60" rx="8" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="202" y="114.5" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">放大器 A</text>
+<circle cx="100" cy="110" r="3.4" fill="currentColor" stroke="none"/>
+<path d="M100 110 L100 200" stroke="var(--teal)"/>
+<path d="M272 110 L470 110" stroke="var(--teal)"/>
+<circle cx="470" cy="110" r="3.4" fill="currentColor" stroke="none"/>
+<text x="482" y="104" font-size="12" fill="var(--teal)" stroke="none">u_o</text>
+<rect x="300" y="174" width="124" height="52" rx="8" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="362" y="204.5" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle">反馈网络 F</text>
+<path d="M470 110 L470 200 L424 200" stroke="var(--teal)"/>
+<path d="M300 200 L100 200" stroke="var(--teal)"/>
+<path d="M100 178 L100 132" stroke="var(--teal)"/>
+<path d="M100 132 L103.8 139 L96.2 139 Z" fill="var(--teal)" stroke="none"/>
+<text x="250" y="248" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">反馈与原输入同相相加</text>
 </svg>
 ```
 

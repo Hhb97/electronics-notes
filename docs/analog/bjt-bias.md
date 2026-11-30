@@ -37,22 +37,52 @@ answer: Q 点为 $(1.89\text{mA},8.2\text{V})$
 
 ```svg
 caption: 分压偏置共射电路
-<svg viewBox="0 0 360 190" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M40 30 H180 V60" stroke="var(--muted)"/>
-<path d="M90 60 V85 M150 60 V85" stroke="var(--accent)"/>
-<path d="M82 100 H98 M142 100 H158" stroke="var(--accent)"/>
-<text x="80" y="112" font-size="11" fill="var(--muted)">Rb1</text>
-<text x="140" y="112" font-size="11" fill="var(--muted)">Rb2</text>
-<path d="M120 105 H180" stroke="var(--accent)"/>
-<path d="M180 50 V90" stroke="var(--teal)"/>
-<path d="M180 90 L150 110 M180 90 L210 110" stroke="var(--teal)"/>
-<path d="M150 110 V160 M210 110 V160" stroke="var(--teal)"/>
-<path d="M210 45 V70 M210 70 L235 90 M210 70 L185 90" stroke="var(--muted)"/>
-<path d="M235 90 V160" stroke="var(--muted)"/>
-<path d="M235 45 H300" stroke="var(--muted)"/>
-<text x="150" y="178" text-anchor="middle" font-size="11" fill="var(--muted)">Re</text>
-<text x="235" y="178" text-anchor="middle" font-size="11" fill="var(--muted)">Rc</text>
-<text x="120" y="24" font-size="11" fill="var(--muted)">Vcc</text>
+<svg viewBox="59.6 -13.6 560 326.6" width="560" height="326.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M120 40 L430 40" stroke="var(--muted)"/>
+<text x="124" y="31" font-size="12" fill="var(--muted)" stroke="none">+Vcc</text>
+<path d="M180 40 L180 88" stroke="var(--accent)"/>
+<rect x="172" y="88" width="16" height="44" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="192" y="116" font-size="12" fill="var(--accent)" stroke="none">Rb1</text>
+<path d="M180 132 L180 160" stroke="var(--accent)"/>
+<circle cx="180" cy="160" r="3.4" fill="currentColor" stroke="none"/>
+<rect x="172" y="196" width="16" height="44" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="192" y="224" font-size="12" fill="var(--accent)" stroke="none">Rb2</text>
+<path d="M180 240 L180 250" stroke="var(--accent)"/>
+<path d="M180 250 L180 259" stroke="var(--muted)"/>
+<path d="M167 259 L193 259" stroke="var(--muted)"/>
+<path d="M172 265 L188 265" stroke="var(--muted)"/>
+<path d="M177 271 L183 271" stroke="var(--muted)"/>
+<path d="M180 160 L255 160" stroke="var(--accent)"/>
+<circle cx="287" cy="160" r="32" stroke="var(--accent)" fill="none"/>
+<path d="M255 160 L281 160" stroke="var(--accent)"/>
+<path d="M281 142 L281 178" stroke="var(--accent)" stroke-width="3.6"/>
+<path d="M281 151 L302 129" stroke="var(--accent)"/>
+<path d="M281 169 L302 191" stroke="var(--accent)"/>
+<path d="M302 191 L302 191" stroke="var(--accent)"/>
+<path d="M302 191 L302 191 L302 191 Z" fill="var(--accent)" stroke="none"/>
+<path d="M297 183.5 L288.8 179.4 L296.1 174.5 Z" fill="var(--accent)" stroke="none"/>
+<text x="244" y="146" font-size="12" fill="var(--accent)" stroke="none" text-anchor="end">VT1</text>
+<path d="M302 129 L302 132" stroke="var(--teal)"/>
+<rect x="294" y="88" width="16" height="44" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="316" y="116" font-size="12" fill="var(--teal)" stroke="none">Rc</text>
+<path d="M302 88 L302 40" stroke="var(--teal)"/>
+<circle cx="302" cy="40" r="3.4" fill="currentColor" stroke="none"/>
+<circle cx="302" cy="132" r="3.4" fill="currentColor" stroke="none"/>
+<path d="M302 132 L420 132" stroke="var(--teal)"/>
+<path d="M436.5 120 L436.5 144" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M445.5 120 L445.5 144" stroke="var(--teal)" stroke-width="2.2"/>
+<text x="441" y="108" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle">C2</text>
+<path d="M450 132 L560 132" stroke="var(--teal)"/>
+<text x="566" y="137" font-size="12" fill="var(--teal)" stroke="none">vo</text>
+<path d="M302 191 L302 206" stroke="var(--teal)"/>
+<rect x="294" y="206" width="16" height="44" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="316" y="234" font-size="12" fill="var(--teal)" stroke="none">Re</text>
+<path d="M302 250 L302 258" stroke="var(--teal)"/>
+<path d="M302 258 L302 267" stroke="var(--muted)"/>
+<path d="M289 267 L315 267" stroke="var(--muted)"/>
+<path d="M294 273 L310 273" stroke="var(--muted)"/>
+<path d="M299 279 L305 279" stroke="var(--muted)"/>
+<text x="120" y="300" font-size="12" fill="var(--muted)" stroke="none">Rb1、Rb2 固定基极电位，Re 稳住工作点</text>
 </svg>
 ```
 

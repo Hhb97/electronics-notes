@@ -15,16 +15,25 @@ tags: [时序分析, 亚稳态, 进阶]
 
 ```svg
 caption: 建立时间与保持时间示意
-<svg viewBox="0 0 360 170" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-<path d="M40 60 H320" stroke="var(--muted)"/>
-<path d="M180 40 V80" stroke="var(--accent)"/>
-<text x="180" y="32" text-anchor="middle" font-size="11" fill="var(--accent)">时钟沿</text>
-<path d="M120 100 H250" stroke="var(--teal)"/>
-<path d="M120 95 V105 M250 95 V105" stroke="var(--teal)"/>
-<path d="M120 120 H165" stroke="var(--muted)" stroke-dasharray="4 3"/>
-<path d="M195 120 H250" stroke="var(--muted)" stroke-dasharray="4 3"/>
-<text x="142" y="140" font-size="11" fill="var(--muted)">建立时间</text>
-<text x="205" y="140" font-size="11" fill="var(--muted)">保持时间</text>
+<svg viewBox="35 15.1 560 283.9" width="560" height="283.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="240" y="52" width="60" height="140" fill="var(--accent-soft)" stroke="none"/>
+<rect x="300" y="52" width="50" height="140" fill="var(--teal-soft)" stroke="none"/>
+<text x="70" y="102" font-size="12" fill="var(--muted)" stroke="none">CLK</text>
+<text x="70" y="176" font-size="12" fill="var(--muted)" stroke="none">D</text>
+<path d="M120 100 L300 100 L300 56 L560 56" stroke="currentColor" stroke-width="2"/>
+<path d="M300 56 L300 236" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<path d="M120 172 L188 172 L234 132 L560 132" stroke="var(--teal)" stroke-width="2"/>
+<text x="300" y="40" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle">时钟沿</text>
+<text x="184" y="116" font-size="11" fill="var(--muted)" stroke="none" text-anchor="end">数据变化</text>
+<path d="M186 120 L196 130" stroke="var(--muted)"/>
+<path d="M196 130 L190.5 128.4 L194.4 124.5 Z" fill="var(--muted)" stroke="none"/>
+<path d="M240 240 L300 240" stroke="var(--accent)"/>
+<path d="M300 240 L294 243.3 L294 236.7 Z" fill="var(--accent)" stroke="none"/>
+<path d="M300 240 L350 240" stroke="var(--teal)"/>
+<path d="M350 240 L344 243.3 L344 236.7 Z" fill="var(--teal)" stroke="none"/>
+<text x="268" y="232" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle">t_su</text>
+<text x="327" y="232" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle">t_h</text>
+<text x="120" y="286" font-size="12" fill="var(--muted)" stroke="none">t_su 建立时间，t_h 保持时间：这段时间里数据必须已经稳定</text>
 </svg>
 ```
 

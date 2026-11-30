@@ -15,22 +15,36 @@ tags: [滤波器, 有源电路, 电路图]
 
 ```svg
 caption: 一阶有源低通滤波器
-<svg viewBox="0 0 340 170" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M20 70 H70" stroke="currentColor"/>
-<rect x="70" y="60" width="26" height="20" stroke="var(--teal)"/>
-<text x="72" y="52" font-size="11" fill="var(--teal)">R</text>
-<path d="M96 70 H120" stroke="var(--teal)"/>
-<path d="M120 70 V110" stroke="var(--teal)"/>
-<path d="M108 110 H132" stroke="var(--teal)"/>
-<text x="136" y="115" font-size="11" fill="var(--teal)">C</text>
-<path d="M110 30 L110 140 L240 85 Z" stroke="var(--accent)" fill="var(--accent-soft)"/>
-<text x="85" y="60" font-size="12">−</text>
-<text x="85" y="125" font-size="12">+</text>
-<path d="M110 110 H240" stroke="var(--muted)"/>
-<path d="M240 85 H300" stroke="var(--accent)"/>
-<path d="M175 85 V40 H240 V85" stroke="var(--muted)"/>
-<text x="20" y="60" font-size="11">vi</text>
-<text x="268" y="75" font-size="11" fill="var(--accent)">vo</text>
+<svg viewBox="-31.6 30.6 560 214.4" width="560" height="214.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M24 120 L56 120" stroke="currentColor"/>
+<path d="M56 120 L49 123.8 L49 116.2 Z" fill="currentColor" stroke="none"/>
+<text x="24" y="110" font-size="12" fill="var(--muted)" stroke="none">vi</text>
+<rect x="60" y="112" width="40" height="16" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="80" y="106" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">R</text>
+<path d="M100 120 L130 120" stroke="var(--accent)"/>
+<circle cx="130" cy="120" r="3.4" fill="currentColor" stroke="none"/>
+<path d="M130 120 L130 148" stroke="var(--teal)"/>
+<path d="M118 151.5 L142 151.5" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M118 160.5 L142 160.5" stroke="var(--teal)" stroke-width="2.2"/>
+<text x="146" y="162" font-size="12" fill="var(--teal)" stroke="none">C</text>
+<path d="M130 165 L130 186" stroke="var(--teal)"/>
+<path d="M130 186 L130 195" stroke="var(--muted)"/>
+<path d="M117 195 L143 195" stroke="var(--muted)"/>
+<path d="M122 201 L138 201" stroke="var(--muted)"/>
+<path d="M127 207 L133 207" stroke="var(--muted)"/>
+<path d="M200 62 L200 158 L292 110 Z" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="212" y="91" font-size="15" fill="var(--accent)" stroke="none">−</text>
+<text x="212" y="139" font-size="15" fill="var(--accent)" stroke="none">+</text>
+<path d="M130 120 L170 120 L170 134 L200 134" stroke="var(--teal)"/>
+<path d="M200 86 L170 86" stroke="var(--accent)"/>
+<path d="M292 110 L302 110" stroke="var(--accent)"/>
+<circle cx="302" cy="110" r="3.4" fill="currentColor" stroke="none"/>
+<path d="M302 110 L302 44" stroke="var(--accent)"/>
+<path d="M302 44 L170 44" stroke="var(--accent)"/>
+<path d="M170 44 L170 86" stroke="var(--accent)"/>
+<path d="M302 110 L470 110" stroke="var(--teal)"/>
+<text x="476" y="104" font-size="12" fill="var(--teal)" stroke="none">vo</text>
+<text x="300" y="232" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">R、C 决定截止频率，运放隔离负载</text>
 </svg>
 ```
 

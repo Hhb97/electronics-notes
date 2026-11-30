@@ -36,17 +36,25 @@ answer: 形成 N 型半导体，多子是电子
 
 ```svg
 caption: PN 结与耗尽层示意
-<svg viewBox="0 0 360 170" fill="none" stroke="currentColor" stroke-width="2">
-<rect x="30" y="45" width="140" height="80" fill="var(--accent-soft)" stroke="var(--accent)"/>
-<rect x="190" y="45" width="140" height="80" fill="var(--teal-soft)" stroke="var(--teal)"/>
-<text x="100" y="35" text-anchor="middle" font-size="12">P 型</text>
-<text x="260" y="35" text-anchor="middle" font-size="12">N 型</text>
-<rect x="158" y="45" width="44" height="80" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>
-<text x="180" y="145" text-anchor="middle" font-size="11" fill="var(--muted)">耗尽层</text>
-<path d="M175 70 H185" stroke="var(--accent)"/>
-<path d="M175 95 H185" stroke="var(--teal)"/>
-<text x="60" y="90" font-size="12" fill="var(--accent)">空穴 →</text>
-<text x="240" y="90" font-size="12" fill="var(--teal)">← 电子</text>
+<svg viewBox="30 34 560 225" width="560" height="225" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="50" y="70" width="200" height="100" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<rect x="370" y="70" width="200" height="100" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="150" y="58" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">P 型（多子：空穴）</text>
+<text x="470" y="58" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle">N 型（多子：电子）</text>
+<rect x="250" y="70" width="120" height="100" fill="none" stroke="var(--muted)" stroke-dasharray="5 4"/>
+<text x="310" y="190" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">耗尽层</text>
+<text x="310" y="208" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">内建电场阻止进一步扩散</text>
+<path d="M70 120 L200 120" stroke="var(--accent)"/>
+<path d="M200 120 L193 123.8 L193 116.2 Z" fill="var(--accent)" stroke="none"/>
+<text x="70" y="110" font-size="12" fill="var(--accent)" stroke="none">空穴 →</text>
+<path d="M540 120 L410 120" stroke="var(--teal)"/>
+<path d="M410 120 L417 116.2 L417 123.8 Z" fill="var(--teal)" stroke="none"/>
+<text x="474" y="110" font-size="12" fill="var(--teal)" stroke="none">← 电子</text>
+<circle cx="276" cy="96" r="4" fill="var(--accent)" stroke="none"/>
+<text x="276" y="88" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle">+</text>
+<circle cx="344" cy="146" r="4" fill="var(--teal)" stroke="none"/>
+<text x="344" y="162" font-size="11" fill="var(--teal)" stroke="none" text-anchor="middle">−</text>
+<text x="310" y="246" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">正偏导通，反偏截止</text>
 </svg>
 ```
 

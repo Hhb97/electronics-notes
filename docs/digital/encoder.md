@@ -35,19 +35,44 @@ answer: 输出 $Y_2Y_1Y_0=101$
 
 ```svg
 caption: 3-8 译码器的输入输出关系
-<svg viewBox="0 0 360 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-<rect x="120" y="40" width="120" height="80" rx="10" stroke="var(--accent)"/>
-<text x="180" y="88" text-anchor="middle" font-size="13" fill="var(--accent)">3-8 译码器</text>
-<path d="M40 55 H120 M40 80 H120 M40 105 H120" stroke="var(--teal)"/>
-<text x="85" y="48" font-size="11" fill="var(--teal)">A2</text>
-<text x="85" y="73" font-size="11" fill="var(--teal)">A1</text>
-<text x="85" y="98" font-size="11" fill="var(--teal)">A0</text>
-<path d="M240 55 H320 M240 70 H320 M240 85 H320 M240 100 H320 M240 115 H320" stroke="var(--muted)"/>
-<text x="326" y="59" font-size="10" fill="var(--muted)">Y0</text>
-<text x="326" y="74" font-size="10" fill="var(--muted)">Y1</text>
-<text x="326" y="89" font-size="10" fill="var(--muted)">Y2</text>
-<text x="326" y="104" font-size="10" fill="var(--muted)">…</text>
-<text x="326" y="119" font-size="10" fill="var(--muted)">Y7</text>
+<svg viewBox="61.8 41.3 560 225.7" width="560" height="225.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="255" y="70" width="150" height="156" rx="6" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="330" y="140" font-size="15" fill="var(--accent)" stroke="none" text-anchor="middle">3-8</text>
+<text x="330" y="160" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">译码器</text>
+<path d="M150 104 L251 104" stroke="var(--teal)"/>
+<path d="M251 104 L244 107.8 L244 100.2 Z" fill="var(--teal)" stroke="none"/>
+<text x="196" y="96" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">A2</text>
+<path d="M150 128 L251 128" stroke="var(--teal)"/>
+<path d="M251 128 L244 131.8 L244 124.2 Z" fill="var(--teal)" stroke="none"/>
+<text x="196" y="120" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">A1</text>
+<path d="M150 152 L251 152" stroke="var(--teal)"/>
+<path d="M251 152 L244 155.8 L244 148.2 Z" fill="var(--teal)" stroke="none"/>
+<text x="196" y="144" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">A0</text>
+<path d="M409 88 L520 88" stroke="var(--muted)"/>
+<path d="M520 88 L514 91.3 L514 84.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="528" y="92" font-size="11" fill="var(--muted)" stroke="none">Y0</text>
+<path d="M409 106 L520 106" stroke="var(--muted)"/>
+<path d="M520 106 L514 109.3 L514 102.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="528" y="110" font-size="11" fill="var(--muted)" stroke="none">Y1</text>
+<path d="M409 124 L520 124" stroke="var(--muted)"/>
+<path d="M520 124 L514 127.3 L514 120.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="528" y="128" font-size="11" fill="var(--muted)" stroke="none">Y2</text>
+<path d="M409 142 L520 142" stroke="var(--muted)"/>
+<path d="M520 142 L514 145.3 L514 138.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="528" y="146" font-size="11" fill="var(--muted)" stroke="none">Y3</text>
+<path d="M409 160 L520 160" stroke="var(--muted)"/>
+<path d="M520 160 L514 163.3 L514 156.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="528" y="164" font-size="11" fill="var(--muted)" stroke="none">Y4</text>
+<path d="M409 178 L520 178" stroke="var(--muted)"/>
+<path d="M520 178 L514 181.3 L514 174.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="528" y="182" font-size="11" fill="var(--muted)" stroke="none">Y5</text>
+<path d="M409 196 L520 196" stroke="var(--muted)"/>
+<path d="M520 196 L514 199.3 L514 192.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="528" y="200" font-size="11" fill="var(--muted)" stroke="none">Y6</text>
+<path d="M409 214 L520 214" stroke="var(--muted)"/>
+<path d="M520 214 L514 217.3 L514 210.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="528" y="218" font-size="11" fill="var(--muted)" stroke="none">Y7</text>
+<text x="330" y="254" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">三位地址选中八条输出线中的一条</text>
 </svg>
 ```
 

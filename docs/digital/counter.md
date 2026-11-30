@@ -15,20 +15,36 @@ tags: [计数器, 时序逻辑, 电路图]
 
 ```svg
 caption: 四级异步二进制计数器示意
-<svg viewBox="0 0 360 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M30 30 H330" stroke="var(--muted)"/>
-<text x="35" y="22" font-size="11" fill="var(--muted)">CLK</text>
-<rect x="50" y="55" width="60" height="34" rx="6" stroke="var(--accent)"/>
-<text x="80" y="77" text-anchor="middle" font-size="11">FF0</text>
-<rect x="140" y="75" width="60" height="34" rx="6" stroke="var(--teal)"/>
-<text x="170" y="97" text-anchor="middle" font-size="11">FF1</text>
-<rect x="230" y="95" width="60" height="34" rx="6" stroke="var(--accent)"/>
-<text x="260" y="117" text-anchor="middle" font-size="11">FF2</text>
-<path d="M80 30 V55 M170 30 V75 M260 30 V95" stroke="var(--muted)"/>
-<path d="M110 72 H140 M200 92 H230" stroke="var(--teal)"/>
-<text x="80" y="108" text-anchor="middle" font-size="10">Q0</text>
-<text x="170" y="128" text-anchor="middle" font-size="10">Q1</text>
-<text x="260" y="148" text-anchor="middle" font-size="10">Q2</text>
+<svg viewBox="17.2 129 583.6 152" width="583.6" height="152" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M40 210 L96 210" stroke="currentColor"/>
+<path d="M96 210 L89 213.8 L89 206.2 Z" fill="currentColor" stroke="none"/>
+<text x="40" y="200" font-size="12" fill="var(--muted)" stroke="none">CLK</text>
+<rect x="96" y="150" width="74" height="84" rx="4" stroke="var(--accent)" fill="var(--surface)"/>
+<path d="M96 202.1 L108 210.5" stroke="var(--accent)"/>
+<path d="M108 210.5 L96 218.9" stroke="var(--accent)"/>
+<text x="137" y="197" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">FF0</text>
+<rect x="226" y="150" width="74" height="84" rx="4" stroke="var(--teal)" fill="var(--surface)"/>
+<path d="M226 202.1 L238 210.5" stroke="var(--teal)"/>
+<path d="M238 210.5 L226 218.9" stroke="var(--teal)"/>
+<text x="267" y="197" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle">FF1</text>
+<rect x="356" y="150" width="74" height="84" rx="4" stroke="var(--accent)" fill="var(--surface)"/>
+<path d="M356 202.1 L368 210.5" stroke="var(--accent)"/>
+<path d="M368 210.5 L356 218.9" stroke="var(--accent)"/>
+<text x="397" y="197" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">FF2</text>
+<rect x="486" y="150" width="74" height="84" rx="4" stroke="var(--teal)" fill="var(--surface)"/>
+<path d="M486 202.1 L498 210.5" stroke="var(--teal)"/>
+<path d="M498 210.5 L486 218.9" stroke="var(--teal)"/>
+<text x="527" y="197" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle">FF3</text>
+<path d="M96 210.5 L96 210" stroke="currentColor"/>
+<path d="M170 170 L190 170 L190 210.5 L226 210.5" stroke="var(--teal)"/>
+<text x="180" y="162" font-size="12" fill="var(--teal)" stroke="none">Q0</text>
+<path d="M300 170 L320 170 L320 210.5 L356 210.5" stroke="var(--teal)"/>
+<text x="310" y="162" font-size="12" fill="var(--teal)" stroke="none">Q1</text>
+<path d="M430 170 L450 170 L450 210.5 L486 210.5" stroke="var(--teal)"/>
+<text x="440" y="162" font-size="12" fill="var(--teal)" stroke="none">Q2</text>
+<path d="M560 170 L590 170" stroke="var(--teal)"/>
+<text x="570" y="162" font-size="12" fill="var(--teal)" stroke="none">Q3</text>
+<text x="320" y="268" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">每级二分频，四级共 16 个状态</text>
 </svg>
 ```
 

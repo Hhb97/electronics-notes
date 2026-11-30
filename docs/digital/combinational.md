@@ -15,18 +15,22 @@ tags: [组合逻辑, 分析设计, 电路图]
 
 ```svg
 caption: 组合逻辑分析的四步流程
-<svg viewBox="0 0 360 140" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<rect x="12" y="45" width="70" height="40" rx="8" stroke="var(--accent)"/>
-<text x="47" y="70" text-anchor="middle" font-size="11">逻辑图</text>
-<path d="M82 65 H102"/>
-<rect x="102" y="45" width="70" height="40" rx="8" stroke="var(--accent)"/>
-<text x="137" y="70" text-anchor="middle" font-size="11">写表达式</text>
-<path d="M172 65 H192"/>
-<rect x="192" y="45" width="70" height="40" rx="8" stroke="var(--teal)"/>
-<text x="227" y="70" text-anchor="middle" font-size="11">化简</text>
-<path d="M262 65 H282"/>
-<rect x="282" y="45" width="66" height="40" rx="8" stroke="var(--teal)"/>
-<text x="315" y="70" text-anchor="middle" font-size="11">真值表</text>
+<svg viewBox="4.9 46.9 656.8 128.1" width="656.8" height="128.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="20" y="62" width="132" height="58" rx="8" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="86" y="95.5" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">逻辑图</text>
+<rect x="186" y="62" width="132" height="58" rx="8" stroke="var(--accent)" fill="var(--surface)"/>
+<text x="252" y="95.5" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">写表达式</text>
+<path d="M158 91 L180 91" stroke="currentColor"/>
+<path d="M180 91 L173 94.8 L173 87.2 Z" fill="currentColor" stroke="none"/>
+<rect x="352" y="62" width="132" height="58" rx="8" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="418" y="95.5" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle">化简</text>
+<path d="M324 91 L346 91" stroke="currentColor"/>
+<path d="M346 91 L339 94.8 L339 87.2 Z" fill="currentColor" stroke="none"/>
+<rect x="518" y="62" width="132" height="58" rx="8" stroke="var(--teal)" fill="var(--surface)"/>
+<text x="584" y="95.5" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle">列真值表</text>
+<path d="M490 91 L512 91" stroke="currentColor"/>
+<path d="M512 91 L505 94.8 L505 87.2 Z" fill="currentColor" stroke="none"/>
+<text x="20" y="162" font-size="12" fill="var(--muted)" stroke="none">从连接关系推到输入与输出的对应关系</text>
 </svg>
 ```
 

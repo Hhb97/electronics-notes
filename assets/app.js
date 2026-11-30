@@ -511,6 +511,47 @@
   }
   window.addEventListener('hashchange', route);
 
+  /* ================= 电路图放大 ================= */
+  var zoomEl = null;
+  function closeZoom() {
+    if (!zoomEl) return;
+    zoomEl.classList.remove('on');
+    document.body.classList.remove('zoomed');
+    var el = zoomEl;
+    zoomEl = null;
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 170);
+  }
+  function openZoom(svg) {
+    if (!zoomEl) {
+      zoomEl = document.createElement('div');
+      zoomEl.className = 'svg-zoom';
+      zoomEl.innerHTML = '<div class="svg-zoom-box"><button type="button" class="svg-zoom-close" aria-label="关闭">×</button>' +
+        '<div class="svg-zoom-body"></div><div class="svg-zoom-hint">点击空白处或按 Esc 关闭</div></div>';
+      document.body.appendChild(zoomEl);
+      zoomEl.addEventListener('click', function (e) {
+        if (e.target.closest('.svg-zoom-close')) { closeZoom(); return; }
+        if (!e.target.closest('svg')) closeZoom();
+      });
+    }
+    var body = zoomEl.querySelector('.svg-zoom-body');
+    var clone = svg.cloneNode(true);
+    clone.removeAttribute('width');
+    clone.removeAttribute('height');
+    body.innerHTML = '';
+    body.appendChild(clone);
+    requestAnimationFrame(function () {
+      zoomEl.classList.add('on');
+      document.body.classList.add('zoomed');
+    });
+  }
+  content.addEventListener('click', function (e) {
+    var svg = e.target.closest ? e.target.closest('.diagram svg') : null;
+    if (svg) openZoom(svg);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && zoomEl) closeZoom();
+  }, true);
+
   function updateProgress() {
     var d = document.documentElement, max = d.scrollHeight - d.clientHeight;
     $('progress').style.width = (max > 0 ? Math.min(100, d.scrollTop / max * 100) : 0) + '%';

@@ -1,0 +1,856 @@
+#!/usr/bin/env python3
+"""Regenerate every inline schematic in docs/**/*.md from a small symbol library.
+
+Why this exists: the first pass drew each circuit by hand-placing paths, so
+symbols did not look like symbols, wires ran through components and labels
+collided with lines. Here every part is a function with fixed geometry, and all
+drawings share one grid (10 px), one stroke weight (1.7) and one type scale.
+
+Run `python tools/diagrams.py` to rewrite the ```svg blocks in place.
+"""
+import math
+import pathlib
+import re
+
+CUR = 'currentColor'
+ACC = 'var(--accent)'
+TEA = 'var(--teal)'
+MUT = 'var(--muted)'
+SOFT_A = 'var(--accent-soft)'
+SOFT_T = 'var(--teal-soft)'
+SURF = 'var(--surface)'
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DOCS = ROOT / 'docs'
+
+
+def n(v):
+    s = '%.1f' % v
+    return s[:-2] if s.endswith('.0') else s
+
+
+# ---------------------------------------------------------------- primitives
+
+def wire(pts, color=CUR, w=None, dash=None):
+    d = 'M' + ' L'.join('%s %s' % (n(x), n(y)) for x, y in pts)
+    a = ' stroke="%s"' % color
+    if w:
+        a += ' stroke-width="%s"' % n(w)
+    if dash:
+        a += ' stroke-dasharray="%s"' % dash
+    return '<path d="%s"%s/>' % (d, a)
+
+
+def line(x1, y1, x2, y2, color=CUR, w=None, dash=None):
+    return wire([(x1, y1), (x2, y2)], color, w, dash)
+
+
+def dot(x, y, color=CUR, r=3.4):
+    return '<circle cx="%s" cy="%s" r="%s" fill="%s" stroke="none"/>' % (n(x), n(y), n(r), color)
+
+
+def text(x, y, s, size=13, color=CUR, anchor='start', weight=None):
+    a = ' x="%s" y="%s" font-size="%s" fill="%s" stroke="none"' % (n(x), n(y), n(size), color)
+    if anchor != 'start':
+        a += ' text-anchor="%s"' % anchor
+    if weight:
+        a += ' font-weight="%s"' % weight
+    return '<text%s>%s</text>' % (a, s)
+
+
+def rect(x, y, w, h, color=CUR, rx=6, fill=SURF, dash=None, sw=None):
+    a = ' x="%s" y="%s" width="%s" height="%s"' % (n(x), n(y), n(w), n(h))
+    if rx:
+        a += ' rx="%s"' % n(rx)
+    a += ' stroke="%s" fill="%s"' % (color, fill)
+    if dash:
+        a += ' stroke-dasharray="%s"' % dash
+    if sw:
+        a += ' stroke-width="%s"' % n(sw)
+    return '<rect%s/>' % a
+
+
+def head(x, y, angle, color=CUR, size=7):
+    """Solid arrow head at (x, y) pointing along `angle` (degrees)."""
+    a = math.radians(angle)
+    p = [(0, 0), (-size, size * 0.55), (-size, -size * 0.55)]
+    pts = []
+    for dx, dy in p:
+        pts.append((x + dx * math.cos(a) - dy * math.sin(a),
+                    y + dx * math.sin(a) + dy * math.cos(a)))
+    d = 'M' + ' L'.join('%s %s' % (n(px), n(py)) for px, py in pts) + ' Z'
+    return '<path d="%s" fill="%s" stroke="none"/>' % (d, color)
+
+
+def arrow(x1, y1, x2, y2, color=CUR, w=None, dash=None, size=7):
+    ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+    return [wire([(x1, y1), (x2, y2)], color, w, dash), head(x2, y2, ang, color, size)]
+
+
+# ------------------------------------------------------------------- symbols
+
+def res_h(cx, cy, w=40, h=16, color=CUR):
+    return rect(cx - w / 2, cy - h / 2, w, h, color, rx=0)
+
+
+def res_v(cx, cy, h=40, w=16, color=CUR):
+    return rect(cx - w / 2, cy - h / 2, w, h, color, rx=0)
+
+
+def cap_h(cx, cy, plate=24, gap=9, color=CUR):
+    return [line(cx - gap / 2, cy - plate / 2, cx - gap / 2, cy + plate / 2, color, 2.2),
+            line(cx + gap / 2, cy - plate / 2, cx + gap / 2, cy + plate / 2, color, 2.2)]
+
+
+def cap_v(cx, cy, plate=24, gap=9, color=CUR):
+    return [line(cx - plate / 2, cy - gap / 2, cx + plate / 2, cy - gap / 2, color, 2.2),
+            line(cx - plate / 2, cy + gap / 2, cx + plate / 2, cy + gap / 2, color, 2.2)]
+
+
+def gnd(x, y, color=MUT):
+    return [line(x, y, x, y + 9, color),
+            line(x - 13, y + 9, x + 13, y + 9, color),
+            line(x - 8, y + 15, x + 8, y + 15, color),
+            line(x - 3, y + 21, x + 3, y + 21, color)]
+
+
+def opamp(x, y, w=92, h=92, color=ACC):
+    """Triangle with left edge at x. Returns (elements, ports dict)."""
+    els = ['<path d="M%s %s L%s %s L%s %s Z" stroke="%s" fill="%s"/>'
+           % (n(x), n(y - h / 2), n(x), n(y + h / 2), n(x + w), n(y), color, SOFT_A)]
+    m = y - h / 4
+    p = y + h / 4
+    els.append(text(x + 12, m + 5, '−', 15, color))
+    els.append(text(x + 12, p + 5, '+', 15, color))
+    return els, {'minus': (x, m), 'plus': (x, p), 'out': (x + w, y)}
+
+
+def npn(x, y, s=1.0, color=ACC, circle=True, sw=1.7):
+    els = []
+    if circle:
+        els.append('<circle cx="%s" cy="%s" r="%s" stroke="%s" fill="none"/>'
+                   % (n(x + 6 * s), n(y), n(32 * s), color))
+    els.append(line(x - 26 * s, y, x, y, color))                      # base lead
+    els.append(line(x, y - 18 * s, x, y + 18 * s, color, 3.6 * s))     # base bar
+    els.append(line(x, y - 9 * s, x + 21 * s, y - 31 * s, color))      # collector
+    els.append(line(x, y + 9 * s, x + 21 * s, y + 31 * s, color))      # emitter
+    els += arrow(x + 21 * s, y + 31 * s, x + 21 * s, y + 31 * s, color, size=0)
+    ang = math.degrees(math.atan2(31 * s, 21 * s))
+    els.append(head(x + 21 * s - 9 * s * math.cos(math.radians(ang)),
+                    y + 31 * s - 9 * s * math.sin(math.radians(ang)), ang, color, 8 * s))
+    return els, {'b': (x - 26 * s, y), 'c': (x + 21 * s, y - 31 * s), 'e': (x + 21 * s, y + 31 * s)}
+
+
+def pnp(x, y, s=1.0, color=TEA, circle=True):
+    els = []
+    if circle:
+        els.append('<circle cx="%s" cy="%s" r="%s" stroke="%s" fill="none"/>'
+                   % (n(x + 6 * s), n(y), n(32 * s), color))
+    els.append(line(x - 26 * s, y, x, y, color))
+    els.append(line(x, y - 18 * s, x, y + 18 * s, color, 3.6 * s))
+    els.append(line(x, y - 9 * s, x + 21 * s, y - 31 * s, color))
+    els.append(line(x, y + 9 * s, x + 21 * s, y + 31 * s, color))
+    ang = math.degrees(math.atan2(31 * s, 21 * s))
+    els.append(head(x + 4 * s, y + 15 * s, ang, color, 8 * s))  # arrow points into base
+    return els, {'b': (x - 26 * s, y), 'c': (x + 21 * s, y - 31 * s), 'e': (x + 21 * s, y + 31 * s)}
+
+
+def nmos(x, y, color=TEA):
+    """N-channel enhancement MOSFET, gate on the left."""
+    els = [line(x - 46, y, x - 16, y, color),                 # gate lead
+           line(x - 16, y - 32, x - 16, y + 32, color, 2.6)]  # gate plate
+    for a, b in ((-32, -12), (-6, 6), (12, 32)):
+        els.append(line(x, y + a, x, y + b, color, 3.0))      # channel segments
+    els += [line(x, y - 22, x + 30, y - 22, color),
+            line(x + 30, y - 22, x + 30, y - 54, color),      # drain
+            line(x, y + 22, x + 30, y + 22, color),
+            line(x + 30, y + 22, x + 30, y + 54, color),      # source
+            line(x, y, x + 30, y, color),
+            line(x + 30, y, x + 30, y + 22, color),           # body tied to source
+            head(x + 3, y, 180, color, 7)]
+    return els, {'g': (x - 46, y), 'd': (x + 30, y - 54), 's': (x + 30, y + 54)}
+
+
+def diode(x, y, angle=0, size=22, color=CUR):
+    h = size / 2
+    body = ('<path d="M%s %s L%s %s L%s %s Z" stroke="%s" fill="%s"/>'
+            % (n(x - h), n(y - h), n(x - h), n(y + h), n(x + h), n(y), color, SURF))
+    bar = line(x + h, y - h, x + h, y + h, color)
+    return '<g transform="rotate(%s %s %s)">%s%s</g>' % (n(angle), n(x), n(y), body, bar)
+
+
+def block(x, y, w, h, label, color=ACC, sub=None, size=13):
+    els = [rect(x, y, w, h, color, rx=8)]
+    if sub:
+        els.append(text(x + w / 2, y + h / 2 - 2, label, size, color, 'middle'))
+        els.append(text(x + w / 2, y + h / 2 + 17, sub, 11.5, MUT, 'middle'))
+    else:
+        els.append(text(x + w / 2, y + h / 2 + 4.5, label, size, color, 'middle'))
+    return els
+
+
+def ff(x, y, w=74, h=78, label='FF0', color=ACC):
+    """Edge-triggered flip-flop box: clock triangle on the left edge."""
+    els = [rect(x, y, w, h, color, rx=4),
+           line(x, y + h * 0.62, x + 12, y + h * 0.72, color),
+           line(x + 12, y + h * 0.72, x, y + h * 0.82, color),
+           text(x + w / 2 + 4, y + h / 2 + 5, label, 12.5, color, 'middle')]
+    return els, {'clk': (x, y + h * 0.72), 'in': (x, y + 20), 'q': (x + w, y + 20),
+                 'qn': (x + w, y + h - 20)}
+
+
+def and_gate(x, y, h=64, color=ACC):
+    r = h / 2
+    d = 'M%s %s H%s A%s %s 0 0 1 %s %s H%s Z' % (
+        n(x), n(y - r), n(x + 22), n(r), n(r), n(x + 22), n(y + r), n(x))
+    return ['<path d="%s" stroke="%s" fill="%s"/>' % (d, color, SURF)]
+
+
+def or_gate(x, y, h=64, color=TEA, w=58):
+    r = h / 2
+    d = ('M%s %s C%s %s %s %s %s %s C%s %s %s %s %s %s '
+         'C%s %s %s %s %s %s Z'
+         % (n(x), n(y - r), n(x + w * 0.45), n(y - r * 0.85), n(x + w * 0.80), n(y - r * 0.45), n(x + w), n(y),
+            n(x + w * 0.80), n(y + r * 0.45), n(x + w * 0.45), n(y + r * 0.85), n(x), n(y + r),
+            n(x + w * 0.30), n(y + r * 0.38), n(x + w * 0.30), n(y - r * 0.38), n(x), n(y - r)))
+    return ['<path d="%s" stroke="%s" fill="%s"/>' % (d, color, SURF)]
+
+
+def not_gate(x, y, h=64, color=CUR):
+    r = h / 2
+    els = ['<path d="M%s %s L%s %s L%s %s Z" stroke="%s" fill="%s"/>'
+           % (n(x), n(y - r), n(x), n(y + r), n(x + 40), n(y), color, SURF),
+           '<circle cx="%s" cy="%s" r="7" stroke="%s" fill="%s"/>' % (n(x + 47), n(y), color, SURF)]
+    return els
+
+
+_ARGC = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'S': 4, 'Q': 4, 'T': 2, 'A': 7, 'Z': 0}
+
+
+def _path_points(d):
+    """Points touched by a path, command aware (no arc bulges, good enough)."""
+    toks = re.findall(r'[A-Za-z]|-?\d+\.?\d*', d)
+    pts, i, cmd = [], 0, None
+    cur = (0.0, 0.0)
+    while i < len(toks):
+        t = toks[i]
+        if t.isalpha():
+            cmd = t.upper()
+            i += 1
+            if cmd == 'Z':
+                continue
+            continue
+        need = _ARGC.get(cmd, 2)
+        args = [float(v) for v in toks[i:i + need]]
+        i += need
+        if cmd in ('M', 'L', 'T'):
+            cur = (args[-2], args[-1])
+        elif cmd == 'H':
+            cur = (args[0], cur[1])
+        elif cmd == 'V':
+            cur = (cur[0], args[0])
+        elif cmd in ('C', 'S', 'Q'):
+            for k in range(0, len(args) - 1, 2):
+                pts.append((args[k], args[k + 1]))
+            cur = (args[-2], args[-1])
+        elif cmd == 'A':
+            cur = (args[-2], args[-1])
+        pts.append(cur)
+        if cmd == 'M':
+            cmd = 'L'
+    return pts
+
+
+def _bbox(els):
+    """Tight bounding box so the drawing fills the text column."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring('<g>%s</g>' % ''.join(els))
+    box = [1e9, 1e9, -1e9, -1e9]
+
+    def grow(x1, y1, x2, y2):
+        box[0] = min(box[0], x1); box[1] = min(box[1], y1)
+        box[2] = max(box[2], x2); box[3] = max(box[3], y2)
+
+    def walk(node, dx=0.0, dy=0.0):
+        tag = node.tag.split('}')[-1]
+        g = node.attrib
+        if tag == 'path':
+            for x, y in _path_points(g.get('d', '')):
+                grow(x + dx, y + dy, x + dx, y + dy)
+            w = float(g.get('stroke-width', 1.7)) / 2
+            box[0] -= w; box[1] -= w; box[2] += w; box[3] += w
+        elif tag == 'circle':
+            cx, cy = float(g['cx']) + dx, float(g['cy']) + dy
+            r = float(g.get('r', 0))
+            grow(cx - r, cy - r, cx + r, cy + r)
+        elif tag == 'rect':
+            x, y = float(g['x']) + dx, float(g['y']) + dy
+            grow(x, y, x + float(g['width']), y + float(g['height']))
+        elif tag == 'text':
+            size = float(g.get('font-size', 13))
+            s = ''.join(node.itertext())
+            wid = sum(size * (1.0 if ord(c) > 0x2000 else 0.56) for c in s)
+            x, y = float(g['x']) + dx, float(g['y']) + dy
+            anchor = g.get('text-anchor', 'start')
+            if anchor == 'middle':
+                x -= wid / 2
+            elif anchor == 'end':
+                x -= wid
+            grow(x, y - size * 0.85, x + wid, y + size * 0.25)
+        for child in node:
+            walk(child, dx, dy)
+
+    walk(root)
+    return box
+
+
+def wrap(w, h, els, pad=10, target=560):
+    """Crop to content, then pad sideways to a common width so that the type
+    scale is the same on every page."""
+    x1, y1, x2, y2 = _bbox(els)
+    cw, ch = x2 - x1, y2 - y1
+    W = max(cw + pad * 2, target)
+    H = ch + pad * 2
+    x1 -= (W - cw) / 2
+    y1 -= pad
+    body = '\n'.join(els)
+    return ('<svg viewBox="%s %s %s %s" width="%s" height="%s" fill="none" stroke="currentColor" '
+            'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">\n%s\n</svg>'
+            % (n(x1), n(y1), n(W), n(H), n(W), n(H), body))
+
+
+# ------------------------------------------------------------------ drawings
+
+def d_amp_small():
+    e = []
+    e.append(wire([(70, 80), (210, 80)]))
+    e += [dot(210, 80), line(210, 80, 210, 100), text(58, 86, 'b', 13, CUR, 'end'),
+          text(196, 214, 'e', 13, CUR, 'middle')]
+    e.append(res_v(210, 128, h=56, color=ACC))
+    e += [text(236, 134, 'rbe', 12, ACC), line(210, 156, 210, 190)]
+    e.append(wire([(160, 190), (470, 190)], MUT))
+    e += gnd(470, 190)
+    e.append(wire([(400, 110), (560, 110)], TEA))
+    e += [dot(400, 110), text(566, 116, 'c', 13, TEA), line(400, 110, 400, 134, TEA)]
+    e.append('<circle cx="400" cy="160" r="26" stroke="%s" fill="%s"/>' % (TEA, SURF))
+    e += [line(400, 186, 400, 190, TEA)]
+    e += arrow(400, 178, 400, 143, TEA, size=7)
+    e += [text(434, 146, 'βib', 12.5, TEA)]
+    e.append(text(70, 240, '输入端一个电阻，输出端一个受 i_b 控制的电流源', 12, MUT))
+    return wrap(640, 260, e)
+
+
+def d_bjt_bias():
+    e = []
+    e.append(wire([(120, 40), (430, 40)], MUT))
+    e += [text(124, 31, '+Vcc', 12, MUT)]
+    e.append(line(180, 40, 180, 88, ACC))
+    e.append(res_v(180, 110, h=44, color=ACC))
+    e += [text(192, 116, 'Rb1', 12, ACC), line(180, 132, 180, 160, ACC), dot(180, 160)]
+    e.append(res_v(180, 218, h=44, color=ACC))
+    e += [text(192, 224, 'Rb2', 12, ACC), line(180, 240, 180, 250, ACC)] + gnd(180, 250)
+    e.append(wire([(180, 160), (255, 160)], ACC))
+    tr, p = npn(281, 160, 1.0, ACC)
+    e += tr
+    e.append(text(244, 146, 'VT1', 12, ACC, 'end'))
+    e.append(line(p['c'][0], p['c'][1], p['c'][0], 132, TEA))
+    e.append(res_v(302, 110, h=44, color=TEA))
+    e += [text(316, 116, 'Rc', 12, TEA), line(302, 88, 302, 40, TEA), dot(302, 40)]
+    e += [dot(302, 132), wire([(302, 132), (420, 132)], TEA)]
+    e += cap_h(441, 132, color=TEA)
+    e += [text(441, 108, 'C2', 11.5, TEA, 'middle'), line(450, 132, 560, 132, TEA),
+          text(566, 137, 'vo', 12, TEA)]
+    e.append(line(p['e'][0], p['e'][1], p['e'][0], 206, TEA))
+    e.append(res_v(302, 228, h=44, color=TEA))
+    e += [text(316, 234, 'Re', 12, TEA), line(302, 250, 302, 258, TEA)] + gnd(302, 258)
+    e.append(text(120, 300, 'Rb1、Rb2 固定基极电位，Re 稳住工作点', 12, MUT))
+    return wrap(640, 320, e)
+
+
+def d_bjt():
+    e = []
+    tr, p = npn(300, 150, 1.55, ACC)
+    e += tr
+    e.append(wire([(150, 150), (260, 150)]))
+    e += arrow(150, 136, 236, 136, ACC, size=7)
+    e += [text(196, 126, 'IB', 12, ACC, 'middle'), text(140, 138, 'B 基极', 13, CUR, 'end')]
+    e += [line(p['c'][0], p['c'][1], p['c'][0], 70, TEA), line(p['c'][0], 70, 470, 70, TEA)]
+    e += arrow(p['c'][0], 104, p['c'][0], 76, TEA, size=7)
+    e += [text(p['c'][0] + 18, 92, 'IC', 12, TEA), text(476, 75, 'C 集电极', 13, TEA)]
+    e += [line(p['e'][0], p['e'][1], p['e'][0], 230, TEA), line(p['e'][0], 230, 470, 230, TEA)]
+    e += arrow(p['e'][0], 196, p['e'][0], 224, TEA, size=7)
+    e += [text(p['e'][0] + 18, 216, 'IE', 12, TEA), text(476, 235, 'E 发射极', 13, TEA)]
+    e.append(text(300, 278, 'IE = IB + IC，箭头朝外表示 NPN', 12, MUT, 'middle'))
+    return wrap(640, 300, e)
+
+
+def d_signal_chain():
+    e = []
+    xs = [(40, '传感器'), (190, '放大器'), (340, '滤波器'), (490, '输出')]
+    for i, (x, lab) in enumerate(xs):
+        e += block(x, 80, 120, 64, lab, ACC if i in (1, 2) else TEA)
+        if i:
+            e += arrow(x - 30, 112, x - 4, 112, CUR, size=7)
+    notes = ['弱信号 mV 级', '提高幅度', '抑制噪声', '送 ADC 采样']
+    for (x, _), note in zip(xs, notes):
+        e.append(wire([(x + 60, 144), (x + 60, 162)], MUT, dash='3 4'))
+        e.append(text(x + 60, 178, note, 11.5, MUT, 'middle'))
+    e.append(text(40, 46, '模拟信号链：每一级只负责一件事', 12.5, MUT))
+    return wrap(640, 210, e)
+
+
+def d_diode_circuit():
+    e = []
+    e.append(text(150, 46, '半波整流', 12.5, ACC, 'middle'))
+    e += ['<circle cx="78" cy="150" r="23" stroke="%s" fill="%s"/>' % (TEA, SURF),
+          text(78, 157, '~', 17, TEA, 'middle')]
+    e.append(wire([(78, 127), (78, 95), (137, 95)], TEA))
+    e.append(diode(160, 95, 0, 22, ACC))
+    e.append(wire([(183, 95), (268, 95), (268, 116)], TEA))
+    e.append(res_v(268, 147, h=54, color=TEA))
+    e += [text(284, 156, 'R 负载', 12, TEA)]
+    e.append(wire([(268, 174), (268, 215), (78, 215), (78, 173)], TEA))
+    e += [text(160, 82, 'D', 12, ACC, 'middle'), text(48, 156, 'ui', 12, MUT, 'end')]
+
+    e.append(text(480, 46, '桥式整流', 12.5, TEA, 'middle'))
+    L, T, R, B = (395, 152), (475, 92), (555, 152), (475, 212)
+    for a, b in ((L, T), (T, R), (B, L), (B, R)):
+        ux, uy = b[0] - a[0], b[1] - a[1]
+        ln = math.hypot(ux, uy)
+        ux, uy = ux / ln, uy / ln
+        e.append(line(a[0] + ux * 3, a[1] + uy * 3, a[0] + ux * (ln / 2 - 11), a[1] + uy * (ln / 2 - 11), TEA))
+        e.append(line(a[0] + ux * (ln / 2 + 11), a[1] + uy * (ln / 2 + 11), b[0] - ux * 3, b[1] - uy * 3, TEA))
+    e.append(diode(435, 122, -36.87, 22, TEA))
+    e.append(diode(515, 122, -143.13, 22, TEA))
+    e.append(diode(435, 182, -143.13, 22, TEA))
+    e.append(diode(515, 182, -36.87, 22, TEA))
+    e += [text(416, 138, 'D1', 11, MUT, 'end'), text(536, 138, 'D2', 11, MUT),
+          text(416, 200, 'D3', 11, MUT, 'end'), text(536, 200, 'D4', 11, MUT)]
+    e += [dot(*L, TEA), dot(*T, TEA), dot(*R, TEA), dot(*B, TEA)]
+    e.append(wire([(T[0], T[1]), (T[0], 66), (620, 66), (620, 118)], TEA))
+    e.append(wire([(B[0], B[1]), (B[0], 238), (620, 238), (620, 182)], TEA))
+    e.append(res_v(620, 150, h=64, color=TEA))
+    e += [text(592, 60, '+', 14, ACC), text(592, 246, '−', 14, ACC)]
+    e += ['<circle cx="%s" cy="152" r="15" stroke="%s" fill="%s"/>' % (n(L[0] - 42), TEA, SURF),
+          text(L[0] - 42, 158, '~', 14, TEA, 'middle'),
+          line(L[0] - 27, 152, L[0] - 6, 152, TEA),
+          text(L[0] - 42, 186, 'AC 输入', 11, MUT, 'middle')]
+    e += [line(R[0] + 6, 152, R[0] + 26, 152, TEA),
+          '<circle cx="%s" cy="152" r="3.4" stroke="%s" fill="%s"/>' % (n(R[0] + 29), TEA, SURF)]
+    e += [text(620, 110, 'RL', 11, MUT, 'middle')]
+    e.append(text(480, 286, '正半周 D1、D4 导通，负半周 D2、D3 导通', 12, MUT, 'middle'))
+    return wrap(640, 300, e)
+
+
+def d_feedback():
+    e = []
+    e.append('<circle cx="96" cy="110" r="19" stroke="%s" fill="%s"/>' % (CUR, SURF))
+    e += [text(84, 105, '+', 13, CUR, 'middle'), text(106, 125, '−', 13, CUR, 'middle')]
+    e += arrow(24, 110, 74, 110, CUR, size=7) + [text(24, 100, 'xi', 12, MUT)]
+    e += block(152, 80, 140, 60, '基本放大 A', ACC)
+    e += arrow(115, 110, 148, 110, CUR, size=7)
+    e += [text(146, 74, 'xi′', 11.5, MUT)]
+    e.append(wire([(292, 110), (470, 110)], TEA))
+    e += [dot(470, 110), text(482, 104, 'xo', 12, TEA)]
+    e += block(330, 168, 124, 52, '反馈网络 F', TEA)
+    e.append(wire([(470, 110), (470, 194), (458, 194)], TEA))
+    e.append(wire([(330, 194), (96, 194), (96, 129)], TEA))
+    e += arrow(96, 150, 96, 131, TEA, size=7)
+    e += [text(246, 216, 'xf  反馈信号', 11.5, TEA, 'middle')]
+    return wrap(640, 240, e)
+
+
+def d_fet():
+    e = []
+    els, p = nmos(300, 150, TEA)
+    e += els
+    e += [text(250, 156, 'G 栅极', 13, CUR, 'end'), text(342, 104, 'D 漏极', 13, TEA),
+          text(342, 208, 'S 源极', 13, TEA)]
+    e.append(text(250, 106, '绝缘层', 11, MUT, 'end'))
+    e.append(text(320, 258, '栅极加正压，感应出 N 沟道后导通', 12, MUT, 'middle'))
+    return wrap(640, 280, e)
+
+
+def d_filter():
+    e = []
+    e += arrow(24, 120, 56, 120, CUR, size=7) + [text(24, 110, 'vi', 12, MUT)]
+    e.append(res_h(80, 120, 40, 16, ACC))
+    e += [text(80, 106, 'R', 12, ACC, 'middle'), line(100, 120, 130, 120, ACC), dot(130, 120)]
+    e.append(line(130, 120, 130, 148, TEA))
+    e += cap_v(130, 156, color=TEA) + [text(146, 162, 'C', 12, TEA)]
+    e.append(line(130, 165, 130, 186, TEA)) 
+    e += gnd(130, 186)
+    els, p = opamp(200, 110, 92, 96, ACC)
+    e += els
+    e.append(wire([(130, 120), (170, 120), (170, p['plus'][1]), (200, p['plus'][1])], TEA))
+    e += [line(p['minus'][0], p['minus'][1], 170, p['minus'][1], ACC)]
+    e.append(wire([(p['out'][0], 110), (p['out'][0] + 10, 110)], ACC))
+    e += [dot(p['out'][0] + 10, 110), line(p['out'][0] + 10, 110, p['out'][0] + 10, 44, ACC),
+          line(p['out'][0] + 10, 44, 170, 44, ACC), line(170, 44, 170, p['minus'][1], ACC)]
+    e.append(wire([(p['out'][0] + 10, 110), (470, 110)], TEA))
+    e += [text(476, 104, 'vo', 12, TEA)]
+    e.append(text(300, 232, 'R、C 决定截止频率，运放隔离负载', 12, MUT, 'middle'))
+    return wrap(640, 260, e)
+
+
+def d_opamp_circuit():
+    e = []
+    e += arrow(20, 110, 52, 110, CUR, size=7) + [text(20, 100, 'vi', 12, MUT)]
+    e.append(res_h(80, 110, 40, 16, MUT))
+    e += [text(80, 96, 'R1', 12, MUT, 'middle'), line(100, 110, 136, 110, MUT), dot(136, 110)]
+    e.append(wire([(136, 110), (168, 110), (168, 86), (200, 86)], MUT))
+    e += [text(124, 100, 'A', 12, MUT, 'end')]
+    els, p = opamp(200, 110, 92, 96, ACC)
+    e += els
+    e.append(wire([(168, 134), (168, 160)], MUT))
+    e += gnd(168, 158)
+    e.append(wire([(136, 110), (136, 62), (196, 62)], TEA))
+    e.append(res_h(216, 62, 40, 16, TEA))
+    e += [text(216, 46, 'Rf', 12, TEA, 'middle')]
+    e.append(wire([(236, 62), (302, 62), (302, 110)], TEA))
+    e.append(wire([(p['out'][0], 110), (430, 110)], TEA))
+    e += [dot(302, 110), text(436, 104, 'vo', 12, TEA)]
+    return wrap(640, 236, e)
+
+
+def d_opamp():
+    e = []
+    els, p = opamp(250, 120, 100, 104, ACC)
+    e += els
+    e += [line(140, p['minus'][1], 250, p['minus'][1], CUR),
+          line(140, p['plus'][1], 250, p['plus'][1], CUR),
+          text(134, p['minus'][1] + 5, 'u₋', 12, MUT, 'end'),
+          text(134, p['plus'][1] + 5, 'u₊', 12, MUT, 'end')]
+    e.append(wire([(p['out'][0], 120), (470, 120)], TEA))
+    e += [text(476, 114, 'uo', 12, TEA), text(310, 126, 'A → ∞', 12, ACC, 'middle')]
+    e.append(text(320, 220, '虚短：u₊ = u₋　虚断：i₊ = i₋ = 0', 12, MUT, 'middle'))
+    return wrap(640, 240, e)
+
+
+def d_oscillator():
+    e = []
+    e += arrow(40, 110, 128, 110, CUR, size=7) + [text(40, 100, '起振', 11, MUT)]
+    e += block(132, 80, 140, 60, '放大器 A', ACC)
+    e += [dot(100, 110), line(100, 110, 100, 200, TEA)]
+    e.append(wire([(272, 110), (470, 110)], TEA))
+    e += [dot(470, 110), text(482, 104, 'u_o', 12, TEA)]
+    e += block(300, 174, 124, 52, '反馈网络 F', TEA)
+    e.append(wire([(470, 110), (470, 200), (424, 200)], TEA))
+    e.append(wire([(300, 200), (100, 200)], TEA))
+    e += arrow(100, 178, 100, 132, TEA, size=7)
+    e += [text(250, 248, '反馈与原输入同相相加', 12, TEA, 'middle')]
+    return wrap(640, 268, e)
+
+
+def d_power():
+    e = []
+    e.append(wire([(100, 50), (500, 50)], MUT))
+    e += [text(104, 41, '+Vcc', 12, MUT)]
+    e.append(wire([(100, 258), (500, 258)], MUT))
+    e += [text(104, 282, '−Vcc', 12, MUT)]
+    t1, p1 = npn(300, 104, 1.0, ACC)
+    e += t1
+    e.append(line(p1['c'][0], p1['c'][1], p1['c'][0], 50, ACC))
+    e.append(dot(p1['c'][0], 50, ACC))
+    t2, p2 = pnp(300, 196, 1.0, TEA)
+    e += t2
+    e.append(line(p2['c'][0], p2['c'][1], p2['c'][0], 258, TEA))
+    e.append(dot(p2['c'][0], 258, TEA))
+    e.append(wire([(p1['e'][0], p1['e'][1]), (p1['e'][0], 150)], ACC))
+    e.append(wire([(p2['e'][0], p2['e'][1]), (p2['e'][0], 150)], TEA))
+    e += [dot(p1['e'][0], 150, ACC)]
+    e.append(wire([(p1['b'][0], p1['b'][1]), (250, 104), (250, 196), (p2['b'][0], p2['b'][1])], ACC))
+    e += arrow(150, 150, 246, 150, CUR, size=7) + [text(150, 140, 'vi', 12, MUT)]
+    e += [dot(250, 150, ACC), text(352, 96, 'VT1 (NPN)', 12, ACC), text(352, 218, 'VT2 (PNP)', 12, TEA)]
+    e.append(wire([(p1['e'][0], 150), (470, 150)], TEA))
+    e += [text(476, 144, 'vo', 12, TEA)]
+    e.append(text(320, 300, 'NPN 管正半周，PNP 管负半周', 12, MUT, 'middle'))
+    return wrap(640, 316, e)
+
+
+def d_semiconductor():
+    e = []
+    e.append(rect(50, 70, 200, 100, ACC, rx=0, fill=SOFT_A))
+    e.append(rect(370, 70, 200, 100, TEA, rx=0, fill=SOFT_T))
+    e += [text(150, 58, 'P 型（多子：空穴）', 12.5, ACC, 'middle'),
+          text(470, 58, 'N 型（多子：电子）', 12.5, TEA, 'middle')]
+    e.append('<rect x="250" y="70" width="120" height="100" fill="none" stroke="%s" stroke-dasharray="5 4"/>' % MUT)
+    e += [text(310, 190, '耗尽层', 11.5, MUT, 'middle'),
+          text(310, 208, '内建电场阻止进一步扩散', 11, MUT, 'middle')]
+    e += arrow(70, 120, 200, 120, ACC, size=7) + [text(70, 110, '空穴 →', 12, ACC)]
+    e += arrow(540, 120, 410, 120, TEA, size=7) + [text(474, 110, '← 电子', 12, TEA)]
+    e += ['<circle cx="276" cy="96" r="4" fill="%s" stroke="none"/>' % ACC,
+          text(276, 88, '+', 11, ACC, 'middle'),
+          '<circle cx="344" cy="146" r="4" fill="%s" stroke="none"/>' % TEA,
+          text(344, 162, '−', 11, TEA, 'middle')]
+    e.append(text(310, 246, '正偏导通，反偏截止', 12, MUT, 'middle'))
+    return wrap(640, 264, e)
+
+
+def d_adder():
+    e = []
+    e += [rect(250, 70, 140, 120, ACC, rx=6), text(320, 124, 'FA', 20, ACC, 'middle'),
+          text(320, 146, '全加器', 11.5, MUT, 'middle')]
+    ins = [(100, 'A'), (128, 'B'), (156, 'C_i')]
+    for y, lab in ins:
+        e += arrow(140, y, 246, y, TEA, size=7)
+        e += [text(200, y - 8, lab.replace('_', ''), 12, TEA, 'middle')]
+    e += arrow(394, 100, 500, 100, MUT, size=7) + [text(430, 92, 'S 本位和', 12, MUT, 'middle')]
+    e += arrow(394, 156, 500, 156, MUT, size=7) + [text(430, 148, 'C_o 进位', 12, MUT, 'middle')]
+    e.append(text(320, 226, 'S = A ⊕ B ⊕ Ci', 13, ACC, 'middle'))
+    e.append(text(320, 250, 'Co = AB + (A ⊕ B)·Ci', 13, TEA, 'middle'))
+    return wrap(640, 270, e)
+
+
+def d_signals():
+    e = []
+    e.append(text(80, 40, '模拟信号：连续取值', 12.5, TEA))
+    e.append(line(80, 110, 600, 110, MUT, dash='4 4'))
+    pts = []
+    for i in range(0, 161):
+        x = 80 + i * 3.25
+        y = 70 - 30 * math.sin(i / 160 * 2.2 * math.pi)
+        pts.append((x, y))
+    e.append(wire(pts, TEA, 2.2))
+    e += [text(70, 74, 'u', 11.5, MUT, 'end'), text(604, 114, 't', 11.5, MUT)]
+    e.append(text(80, 170, '数字信号：只有高、低两个电平', 12.5, ACC))
+    e.append(line(80, 250, 600, 250, MUT, dash='4 4'))
+    e.append(line(80, 250, 80, 195, MUT, dash='4 4'))
+    seq = [(80, 250), (140, 250), (140, 195), (230, 195), (230, 250), (320, 250),
+           (320, 195), (400, 195), (400, 250), (470, 250), (470, 195), (560, 195), (560, 250)]
+    e.append(wire([(80, 250), (80, 250)], ACC))
+    e.append('<path d="M%s" stroke="%s" stroke-width="2.2" fill="none"/>'
+             % (' L'.join('%s %s' % (n(x), n(y)) for x, y in seq), ACC))
+    e += [text(70, 202, '1', 11.5, MUT, 'end'), text(70, 256, '0', 11.5, MUT, 'end'),
+          text(604, 254, 't', 11.5, MUT)]
+    e.append(text(80, 282, '只关心电平高低，不关心中间值', 12, MUT))
+    return wrap(640, 296, e)
+
+
+def d_steps(labels, colors):
+    e = []
+    w, gap, x0 = 132, 34, 20
+    for i, (lab, col) in enumerate(zip(labels, colors)):
+        x = x0 + i * (w + gap)
+        e += block(x, 62, w, 58, lab, col)
+        if i:
+            e += arrow(x - gap + 6, 91, x - 6, 91, CUR, size=7)
+    return e
+
+
+def d_combinational():
+    e = d_steps(['逻辑图', '写表达式', '化简', '列真值表'], [ACC, ACC, TEA, TEA])
+    e.append(text(20, 162, '从连接关系推到输入与输出的对应关系', 12, MUT))
+    return wrap(640, 180, e)
+
+
+def d_sequential():
+    e = d_steps(['驱动方程', '状态方程', '状态表', '状态图'], [ACC, ACC, TEA, TEA])
+    e.append(text(20, 162, '把触发器输入写成现态的函数', 12, MUT))
+    return wrap(640, 180, e)
+
+
+def d_counter():
+    e = []
+    e += arrow(40, 210, 96, 210, CUR, size=7) + [text(40, 200, 'CLK', 12, MUT)]
+    boxes = []
+    for i in range(4):
+        x = 96 + i * 130
+        els, p = ff(x, 150, 74, 84, 'FF%d' % i, ACC if i % 2 == 0 else TEA)
+        e += els
+        boxes.append((x, p))
+    e.append(wire([(boxes[0][1]['clk'][0], boxes[0][1]['clk'][1]), (96, 210)]))
+    # CLK goes to the first flip-flop only; each Q drives the next clock
+    for i in range(3):
+        qx, qy = boxes[i][1]['q']
+        nx, nclk = boxes[i + 1][1]['clk']
+        e.append(wire([(qx, qy), (qx + 20, qy), (qx + 20, nclk), (nx, nclk)], TEA))
+        e += [text(qx + 10, qy - 8, 'Q%d' % i, 12, TEA)]
+    qx, qy = boxes[3][1]['q']
+    e.append(wire([(qx, qy), (qx + 30, qy)], TEA))
+    e += [text(qx + 10, qy - 8, 'Q3', 12, TEA)]
+    e.append(text(320, 268, '每级二分频，四级共 16 个状态', 12, MUT, 'middle'))
+    return wrap(640, 286, e)
+
+
+def d_decoder():
+    e = []
+    e += [rect(255, 70, 150, 156, ACC, rx=6),
+          text(330, 140, '3-8', 15, ACC, 'middle'),
+          text(330, 160, '译码器', 12, ACC, 'middle')]
+    for i, y in enumerate((104, 128, 152)):
+        e += arrow(150, y, 251, y, TEA, size=7)
+        e += [text(196, y - 8, 'A%d' % (2 - i), 12, TEA, 'middle')]
+    for i in range(8):
+        y = 88 + i * 18
+        e += arrow(409, y, 520, y, MUT, size=6)
+        e += [text(528, y + 4, 'Y%d' % i, 11, MUT)]
+    e.append(text(330, 254, '三位地址选中八条输出线中的一条', 12, MUT, 'middle'))
+    return wrap(640, 270, e)
+
+
+def d_latch():
+    e = []
+    e += [rect(255, 84, 140, 96, ACC, rx=6),
+          text(325, 126, 'SR', 15, ACC, 'middle'),
+          text(325, 146, '锁存器', 11.5, MUT, 'middle')]
+    e += arrow(140, 110, 251, 110, TEA, size=7) + [text(196, 102, 'S', 12, TEA, 'middle')]
+    e += arrow(140, 154, 251, 154, TEA, size=7) + [text(196, 146, 'R', 12, TEA, 'middle')]
+    e += arrow(325, 232, 325, 184, MUT, size=7) + [text(340, 214, 'EN', 12, MUT)]
+    e += arrow(409, 110, 510, 110, MUT, size=7) + [text(440, 102, 'Q', 12, MUT, 'middle')]
+    e += arrow(409, 154, 510, 154, MUT, size=7) + [text(440, 146, 'Q̅', 12, MUT, 'middle')]
+    e.append(text(320, 262, 'EN = 1 时按 S、R 置位或复位；EN = 0 时保持原状态', 11.5, MUT, 'middle'))
+    return wrap(640, 280, e)
+
+
+def d_gates():
+    e = []
+    # --- AND
+    e += [text(73, 46, '与门  Y = A·B', 12, ACC, 'middle'),
+          line(14, 94, 46, 94, ACC), line(14, 126, 46, 126, ACC),
+          text(10, 88, 'A', 11.5, MUT), text(10, 140, 'B', 11.5, MUT)]
+    e += and_gate(46, 110, 64, ACC)
+    e += arrow(104, 110, 148, 110, ACC, size=6)
+    # --- OR
+    e += [text(300, 46, '或门  Y = A + B', 12, TEA, 'middle'),
+          line(236, 94, 272, 94, TEA), line(236, 126, 272, 126, TEA),
+          text(232, 88, 'A', 11.5, MUT), text(232, 140, 'B', 11.5, MUT)]
+    e += or_gate(268, 110, 64, TEA, w=68)
+    e += arrow(340, 110, 382, 110, TEA, size=6)
+    # --- NOT
+    e += [text(517, 46, '非门  Y = A̅', 12, CUR, 'middle'),
+          line(458, 110, 490, 110, CUR), text(454, 100, 'A', 11.5, MUT)]
+    e += not_gate(490, 110, 64, CUR)
+    e += arrow(545, 110, 578, 110, CUR, size=6)
+    e.append(text(294, 200, '同一逻辑功能可以用不同门实现', 12, MUT, 'middle'))
+    return wrap(640, 216, e)
+
+
+def d_memory():
+    e = []
+    e += [rect(255, 72, 140, 124, ACC, rx=6),
+          text(325, 128, '存储阵列', 12.5, ACC, 'middle'),
+          text(325, 150, '2ⁿ × m', 12, MUT, 'middle')]
+    for i, y in enumerate((96, 120, 144)):
+        e += arrow(120, y, 251, y, TEA, size=7)
+    e += [text(120, 82, '地址线 n 根', 11.5, TEA)]
+    for i, y in enumerate((96, 120, 144)):
+        e += arrow(409, y, 530, y, MUT, size=7)
+    e += arrow(325, 236, 325, 200, MUT, size=7) + [text(338, 226, '读写控制', 11.5, MUT)]
+    e.append(text(545, 82, '数据线 m 根', 11.5, MUT))
+    e.append(text(325, 262, 'n 根地址线给出 2ⁿ 个单元，每个单元 m 位宽', 11.5, MUT, 'middle'))
+    return wrap(640, 276, e)
+
+
+def d_pld():
+    e = []
+    e += [rect(200, 66, 120, 120, ACC, rx=6), text(260, 132, '与阵列', 12.5, ACC, 'middle')]
+    e += [rect(380, 66, 120, 120, TEA, rx=6), text(440, 132, '或阵列', 12.5, TEA, 'middle')]
+    for i, y in enumerate((92, 112, 132)):
+        e += arrow(110, y, 196, y, TEA, size=7)
+    e += [text(110, 78, '输入', 11.5, TEA)]
+    for i, y in enumerate((92, 124)):
+        e += arrow(320, y, 376, y, ACC, size=7)
+    e += arrow(500, 124, 560, 124, MUT, size=7) + [text(566, 129, '输出', 11.5, MUT)]
+    e.append(text(320, 224, '与阵列出乘积项，或阵列求和', 12, MUT, 'middle'))
+    return wrap(640, 240, e)
+
+
+def d_register():
+    e = []
+    for i in range(4):
+        x = 70 + i * 132
+        els, p = ff(x, 92, 84, 86, 'D FF', ACC)
+        e += els
+        e += arrow(x - 44, 112, x - 4, 112, TEA, size=6)
+        e += [text(x - 44, 100, 'D%d' % i, 11.5, TEA)]
+        e += arrow(x + 88, 112, x + 122, 112, MUT, size=6)
+        e += [text(x + 92, 98, 'Q%d' % i, 12.5, MUT)]
+    e.append(wire([(60, 210), (540, 210)], TEA, dash='4 4'))
+    for i in range(4):
+        x = 70 + i * 132
+        e.append(wire([(x + 6, 210), (x + 6, 154)], TEA))
+    e += [text(60, 236, '同一时钟沿更新四位数据', 12, TEA)]
+    return wrap(640, 256, e)
+
+
+def d_timing():
+    e = []
+    # shaded windows first so the waveforms stay on top
+    e.append('<rect x="240" y="52" width="60" height="140" fill="%s" stroke="none"/>' % SOFT_A)
+    e.append('<rect x="300" y="52" width="50" height="140" fill="%s" stroke="none"/>' % SOFT_T)
+    # clock: low then high, rising edge at x = 300
+    e += [text(70, 102, 'CLK', 12, MUT), text(70, 176, 'D', 12, MUT)]
+    e.append(wire([(120, 100), (300, 100), (300, 56), (560, 56)], CUR, 2.0))
+    e.append(line(300, 56, 300, 236, MUT, dash='4 4'))
+    # data: stable, one rising transition that finishes before the setup window
+    e.append(wire([(120, 172), (188, 172), (234, 132), (560, 132)], TEA, 2.0))
+    e += [text(300, 40, '时钟沿', 11.5, ACC, 'middle')]
+    e.append(text(184, 116, '数据变化', 11, MUT, 'end'))
+    e += arrow(186, 120, 196, 130, MUT, size=5)
+    e += arrow(240, 240, 300, 240, ACC, size=6)
+    e += arrow(300, 240, 350, 240, TEA, size=6)
+    e += [text(268, 232, 't_su', 11.5, ACC, 'middle'),
+          text(327, 232, 't_h', 11.5, TEA, 'middle')]
+    e.append(text(120, 286, 't_su 建立时间，t_h 保持时间：这段时间里数据必须已经稳定', 12, MUT))
+    return wrap(640, 320, e)
+
+
+DIAGRAMS = {
+    'analog/amp-small.md': [d_amp_small],
+    'analog/bjt-bias.md': [d_bjt_bias],
+    'analog/bjt.md': [d_bjt],
+    'analog/bridge.md': [d_signal_chain],
+    'analog/diode-circuit.md': [d_diode_circuit],
+    'analog/feedback.md': [d_feedback],
+    'analog/fet.md': [d_fet],
+    'analog/filter.md': [d_filter],
+    'analog/opamp-circuit.md': [d_opamp_circuit],
+    'analog/opamp.md': [d_opamp],
+    'analog/oscillator.md': [d_oscillator],
+    'analog/power.md': [d_power],
+    'analog/semiconductor.md': [d_semiconductor],
+    'digital/adder.md': [d_adder],
+    'digital/bridge.md': [d_signals],
+    'digital/combinational.md': [d_combinational],
+    'digital/counter.md': [d_counter],
+    'digital/encoder.md': [d_decoder],
+    'digital/latch.md': [d_latch],
+    'digital/logic-gate.md': [d_gates],
+    'digital/memory.md': [d_memory],
+    'digital/pld.md': [d_pld],
+    'digital/register.md': [d_register],
+    'digital/sequential.md': [d_sequential],
+    'digital/timing.md': [d_timing],
+}
+
+
+def rewrite(check_only=False):
+    changed = 0
+    for rel, builders in DIAGRAMS.items():
+        path = DOCS / rel
+        text_ = path.read_text(encoding='utf-8')
+        blocks = list(re.finditer(r'```svg\n([\s\S]*?)```', text_))
+        if len(blocks) != len(builders):
+            raise SystemExit('%s: %d blocks, expected %d' % (rel, len(blocks), len(builders)))
+        out, pos = [], 0
+        for m, build in zip(blocks, builders):
+            cap = ''
+            head = m.group(1).strip().splitlines()
+            if head and head[0].startswith('caption:'):
+                cap = head[0]
+            out.append(text_[pos:m.start()])
+            body = (cap + '\n' if cap else '') + build()
+            out.append('```svg\n' + body.rstrip() + '\n```')
+            pos = m.end()
+        out.append(text_[pos:])
+        new = ''.join(out)
+        if new != text_:
+            changed += 1
+            if not check_only:
+                path.write_text(new, encoding='utf-8')
+    print('diagrams rewritten: %d' % changed)
+
+
+if __name__ == '__main__':
+    rewrite()
