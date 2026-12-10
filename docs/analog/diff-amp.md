@@ -106,6 +106,43 @@ answer: 双端输出比单端大一倍，代价是要用两个集电极取差，
 
 ## 三、共模抑制比与电流源
 
+```svg
+caption: 差模被放大，共模被抵消
+<svg viewBox="17.8 23.8 633.6 251.2" width="633.6" height="251.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="84" font-size="12" fill="var(--muted)" stroke="none">差模输入</text>
+<path d="M130 62 L133 57.9 L136 54.1 L139 50.8 L142 48.3 L145 46.6 L148 46 L151 46.4 L154 47.8 L157 50.2 L160 53.3 L163 57.1 L166 61.1 L169 65.2 L172 69.1 L175 72.5 L178 75.2 L181 77.1 L184 77.9 L187 77.8 L190 76.6 L193 74.4 L196 71.4 L199 67.8 L202 63.8 L205 59.7 L208 55.8 L211 52.2 L214 49.3 L217 47.3 L220 46.2 L223 46.1 L226 47.1 L229 49.1 L232 51.9 L235 55.4 L238 59.3" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="122" y="66" font-size="11" fill="var(--accent)" stroke="none" text-anchor="end">v1</text>
+<path d="M130 98 L133 102.1 L136 105.9 L139 109.2 L142 111.7 L145 113.4 L148 114 L151 113.6 L154 112.2 L157 109.8 L160 106.7 L163 102.9 L166 98.9 L169 94.8 L172 90.9 L175 87.5 L178 84.8 L181 82.9 L184 82.1 L187 82.2 L190 83.4 L193 85.6 L196 88.6 L199 92.2 L202 96.2 L205 100.3 L208 104.2 L211 107.8 L214 110.7 L217 112.7 L220 113.8 L223 113.9 L226 112.9 L229 110.9 L232 108.1 L235 104.6 L238 100.7" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="122" y="102" font-size="11" fill="var(--teal)" stroke="none" text-anchor="end">v2</text>
+<path d="M250 80 L286 80" stroke="var(--muted)"/>
+<path d="M286 80 L280 83.3 L280 76.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="290" y="58" width="110" height="44" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="345" y="84" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">差分对</text>
+<path d="M402 80 L438 80" stroke="var(--muted)"/>
+<path d="M438 80 L432 83.3 L432 76.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M445 80 L448 73 L451 66.4 L454 60.5 L457 55.7 L460 52.3 L463 50.4 L466 50.1 L469 51.5 L472 54.4 L475 58.8 L478 64.3 L481 70.7 L484 77.6 L487 84.7 L490 91.5 L493 97.6 L496 102.8 L499 106.7 L502 109.2 L505 110 L508 109.2 L511 106.7 L514 102.8 L517 97.6 L520 91.5 L523 84.7 L526 77.6 L529 70.7 L532 64.3 L535 58.8 L538 54.4 L541 51.5 L544 50.1 L547 50.4 L550 52.3 L553 55.7 L556 60.5 L559 66.4 L562 73 L565 80" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="575" y="84" font-size="11.5" fill="var(--accent)" stroke="none">按 Ad 放大</text>
+<text x="40" y="204" font-size="12" fill="var(--muted)" stroke="none">共模输入</text>
+<path d="M130 182 L133 177.9 L136 174.1 L139 170.8 L142 168.3 L145 166.6 L148 166 L151 166.4 L154 167.8 L157 170.2 L160 173.3 L163 177.1 L166 181.1 L169 185.2 L172 189.1 L175 192.5 L178 195.2 L181 197.1 L184 197.9 L187 197.8 L190 196.6 L193 194.4 L196 191.4 L199 187.8 L202 183.8 L205 179.7 L208 175.8 L211 172.2 L214 169.3 L217 167.3 L220 166.2 L223 166.1 L226 167.1 L229 169.1 L232 171.9 L235 175.4 L238 179.3" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="122" y="186" font-size="11" fill="var(--accent)" stroke="none" text-anchor="end">v1</text>
+<path d="M130 218 L133 213.9 L136 210.1 L139 206.8 L142 204.3 L145 202.6 L148 202 L151 202.4 L154 203.8 L157 206.2 L160 209.3 L163 213.1 L166 217.1 L169 221.2 L172 225.1 L175 228.5 L178 231.2 L181 233.1 L184 233.9 L187 233.8 L190 232.6 L193 230.4 L196 227.4 L199 223.8 L202 219.8 L205 215.7 L208 211.8 L211 208.2 L214 205.3 L217 203.3 L220 202.2 L223 202.1 L226 203.1 L229 205.1 L232 207.9 L235 211.4 L238 215.3" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="122" y="222" font-size="11" fill="var(--teal)" stroke="none" text-anchor="end">v2</text>
+<path d="M250 200 L286 200" stroke="var(--muted)"/>
+<path d="M286 200 L280 203.3 L280 196.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="290" y="178" width="110" height="44" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="345" y="204" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle">差分对</text>
+<path d="M402 200 L438 200" stroke="var(--muted)"/>
+<path d="M438 200 L432 203.3 L432 196.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M445 200 L448 199.3 L451 198.6 L454 198.1 L457 197.6 L460 197.2 L463 197 L466 197 L469 197.1 L472 197.4 L475 197.9 L478 198.4 L481 199.1 L484 199.8 L487 200.5 L490 201.1 L493 201.8 L496 202.3 L499 202.7 L502 202.9 L505 203 L508 202.9 L511 202.7 L514 202.3 L517 201.8 L520 201.1 L523 200.5 L526 199.8 L529 199.1 L532 198.4 L535 197.9 L538 197.4 L541 197.1 L544 197 L547 197 L550 197.2 L553 197.6 L556 198.1 L559 198.6 L562 199.3 L565 200" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="575" y="204" font-size="11.5" fill="var(--teal)" stroke="none">几乎被抵消</text>
+<text x="330" y="262" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">CMRR = Ad / Ac：尾电流源越接近理想恒流，Ac 越小、CMRR 越高</text>
+</svg>
+```
+
+差分对真正的本事不是「放大」，而是**只放大两个输入的差**。两端同相同幅的干扰（电源纹波、地噪声、空间耦合进来的工频）属于共模，理想情况下在输出端相互抵消；只有反相的差模信号被放大。
+
+抵消得干不干净，取决于尾电流源有多恒定。共模输入变化时，若尾电流能保持不变，两管电流就无法同向改变，共模增益 $A_c$ 趋近于 0——这就是为什么差分对的尾巴上要挂一个电流源而不是一只普通电阻。
+
 共模增益近似为 $-R_C/(2R_{EE})$。要压低它，就把 $R_{EE}$ 做大；而「大电阻 + 大压降」在集成电路里只能用恒流源实现。
 
 ```defs

@@ -701,6 +701,165 @@ def d_rectify_wave():
     return wrap(640, 334, e)
 
 
+def _sine(x0, y0, w, amp, color=CUR, cycles=1.5, phase=0.0, step=3, sw=1.8):
+    pts = [(x0 + i, y0 - amp * math.sin(2 * math.pi * cycles * i / w + phase))
+           for i in range(0, w + 1, step)]
+    return wire(pts, color, sw)
+
+
+def d_opamp_limits():
+    """第二张图：开环增益随频率滚降，闭环增益越高可用带宽越窄。"""
+    e = []
+    e += arrow(90, 230, 500, 230, MUT, size=6)
+    e += arrow(90, 230, 90, 45, MUT, size=6)
+    e += [text(506, 235, 'f', 12, MUT), text(98, 47, '|A|', 12, MUT)]
+    # 开环：低频平坦，之后每十倍频降 20 dB
+    e.append(wire([(90, 60), (140, 60), (470, 228)], ACC, 2.2))
+    e.append(text(378, 140, '开环增益', 11, ACC))
+    for y, label, fx in ((110, 'Av = 100', 238), (160, 'Av = 20', 336), (210, 'Av = 1', 435)):
+        e.append(line(90, y, fx, y, TEA, 2.0))
+        e.append(line(fx, y, fx, 230, MUT, dash='3 3'))
+        e.append(text(100, y - 6, label, 11, TEA))
+    e += [text(238, 248, 'f1', 11, MUT, 'middle'),
+          text(336, 248, 'f2', 11, MUT, 'middle'),
+          text(435, 248, 'f3', 11, MUT, 'middle')]
+    e.append(text(295, 272, '闭环增益每降 10 倍，带宽就宽 10 倍——两者的乘积是常数', 12, MUT, 'middle'))
+    return wrap(640, 284, e)
+
+
+def d_integrator_wave():
+    """第二张图：同一个方波，经积分器变三角波，经微分器变尖脉冲。"""
+    e = []
+    for y0, left in ((70, '方波输入'), (170, '积分输出'), (266, '微分输出')):
+        e.append(line(124, y0, 500, y0, MUT, dash='4 4'))
+        e.append(text(40, y0 + 4, left, 12, MUT))
+    e.append(wire([(130, 40), (220, 40), (220, 100), (310, 100), (310, 40),
+                   (400, 40), (400, 100), (490, 100)], MUT, 2.0))
+    e.append(wire([(130, 140), (220, 200), (310, 140), (400, 200), (490, 140)], ACC, 2.2))
+    e.append(wire([(130, 266), (218, 266), (220, 236), (222, 266), (308, 266), (310, 296),
+                   (312, 266), (398, 266), (400, 236), (402, 266), (488, 266),
+                   (490, 296), (492, 266)], TEA, 2.2))
+    e += [text(508, 74, '跳变', 11.5, MUT),
+          text(508, 174, '三角波', 11.5, ACC),
+          text(508, 270, '尖脉冲', 11.5, TEA)]
+    e.append(text(310, 326, '积分把跳变磨平，微分把跳变放大——所以微分器对噪声特别敏感',
+                  12, MUT, 'middle'))
+    return wrap(640, 338, e)
+
+
+def d_feedback_topologies():
+    """第二张图：四种组态按「采样什么」和「怎么比较」两个维度排开。"""
+    e = []
+    e += [text(275, 54, '串联比较', 12, MUT, 'middle'),
+          text(585, 54, '并联比较', 12, MUT, 'middle'),
+          text(40, 114, '电压采样', 12, MUT),
+          text(40, 214, '电流采样', 12, MUT)]
+    cells = [
+        (130, 70, '电压串联', '稳定输出电压', '输入电阻 ↑，输出电阻 ↓', ACC),
+        (440, 70, '电压并联', '稳定输出电压', '输入电阻 ↓，输出电阻 ↓', ACC),
+        (130, 170, '电流串联', '稳定输出电流', '输入电阻 ↑，输出电阻 ↑', TEA),
+        (440, 170, '电流并联', '稳定输出电流', '输入电阻 ↓，输出电阻 ↑', TEA),
+    ]
+    for x, y, title, l1, l2, color in cells:
+        e.append(rect(x, y, 290, 80, color, fill=SOFT_A if color == ACC else SOFT_T))
+        e.append(text(x + 145, y + 26, title, 13, color, 'middle', weight='600'))
+        e.append(text(x + 145, y + 48, l1, 11.5, MUT, 'middle'))
+        e.append(text(x + 145, y + 68, l2, 11.5, MUT, 'middle'))
+    e.append(text(430, 276, '采样方式决定稳住什么，比较方式决定输入电阻往哪边变',
+                  12, MUT, 'middle'))
+    return wrap(760, 288, e)
+
+
+def d_filter_responses():
+    """第二张图：低通与高通的幅频特性放在同一张对数坐标上。"""
+    e = []
+    e += arrow(90, 210, 500, 210, MUT, size=6)
+    e += arrow(90, 210, 90, 48, MUT, size=6)
+    e += [text(506, 215, 'f（对数）', 12, MUT), text(98, 50, '|H|', 12, MUT)]
+    e += [line(90, 80, 480, 80, MUT, dash='4 4'), text(486, 76, '0 dB', 11, MUT)]
+    e += [line(90, 96, 480, 96, MUT, dash='4 4'), text(86, 100, '−3 dB', 11, MUT, 'end')]
+    e.append(wire([(90, 80), (200, 80), (228, 86), (240, 96), (268, 114),
+                   (330, 146), (395, 174), (470, 200)], ACC, 2.2))
+    e.append(wire([(110, 200), (180, 174), (248, 146), (288, 114), (300, 96),
+                   (312, 86), (340, 80), (470, 80)], TEA, 2.2))
+    e += [line(240, 96, 240, 210, MUT, dash='3 3'), text(240, 228, 'fc 低通', 11, ACC, 'middle'),
+          line(300, 96, 300, 210, MUT, dash='3 3'), text(300, 246, 'fc 高通', 11, TEA, 'middle')]
+    e += [text(126, 72, '低通', 12, ACC), text(432, 72, '高通', 12, TEA),
+          text(392, 150, '−20 dB/十倍频', 11, MUT)]
+    e.append(text(290, 272, '带通就是把两条曲线串起来，只留中间重叠的那一段', 12, MUT, 'middle'))
+    return wrap(640, 284, e)
+
+
+def d_cascade_bw():
+    """第二张图：级数越多增益越高，−3 dB 频率却越往左挪。"""
+    e = []
+    e += arrow(90, 220, 490, 220, MUT, size=6)
+    e += arrow(90, 220, 90, 45, MUT, size=6)
+    e += [text(496, 225, 'f', 12, MUT), text(98, 40, '增益', 12, MUT)]
+    stages = [
+        ([(90, 170), (320, 170), (348, 176), (360, 186), (392, 204), (430, 218)], 170, 360, '1 级'),
+        ([(90, 120), (250, 120), (278, 126), (290, 136), (330, 166), (380, 198), (420, 218)], 120, 290, '2 级'),
+        ([(90, 70), (210, 70), (238, 76), (250, 86), (295, 128), (345, 172), (395, 210)], 70, 250, '3 级'),
+    ]
+    for pts, lvl, fx, label in stages:
+        e.append(wire(pts, ACC, 2.0))
+        e.append(text(100, lvl - 6, label, 11, ACC))
+        e.append(line(fx, lvl + 16, fx, 220, MUT, dash='3 3'))
+    e += [text(360, 238, 'fH1', 11, MUT, 'middle'),
+          text(290, 238, 'fH2', 11, MUT, 'middle'),
+          text(250, 254, 'fH3', 11, MUT, 'middle')]
+    e.append(text(280, 282, '增益按次方往上涨，带宽却一路缩窄——这就是「增益越高越难做宽」',
+                  12, MUT, 'middle'))
+    return wrap(640, 294, e)
+
+
+def d_diff_cm_dm():
+    """第二张图：同一个差分对，差模被放大、共模被抵消。"""
+    e = []
+    rows = [(80, '差模输入', math.pi, 30, ACC, '按 Ad 放大'),
+            (200, '共模输入', 0.0, 3, TEA, '几乎被抵消')]
+    for y0, left, phase2, out_amp, color, note in rows:
+        e.append(text(40, y0 + 4, left, 12, MUT))
+        e.append(_sine(130, y0 - 18, 110, 16, ACC, phase=0.0))
+        e.append(text(122, y0 - 14, 'v1', 11, ACC, 'end'))
+        e.append(_sine(130, y0 + 18, 110, 16, TEA, phase=phase2))
+        e.append(text(122, y0 + 22, 'v2', 11, TEA, 'end'))
+        e += arrow(250, y0, 286, y0, MUT, size=6)
+        e.append(rect(290, y0 - 22, 110, 44, color, fill=SOFT_A if color == ACC else SOFT_T))
+        e.append(text(345, y0 + 4, '差分对', 12.5, color, 'middle'))
+        e += arrow(402, y0, 438, y0, MUT, size=6)
+        e.append(_sine(445, y0, 120, out_amp, color))
+        e.append(text(575, y0 + 4, note, 11.5, color))
+    e.append(text(330, 262, 'CMRR = Ad / Ac：尾电流源越接近理想恒流，Ac 越小、CMRR 越高',
+                  12, MUT, 'middle'))
+    return wrap(760, 274, e)
+
+
+def d_osc_startup():
+    """第二张图：从噪声起振到稳幅，环路增益从大于 1 回落到 1。"""
+    e = []
+    e += arrow(90, 230, 500, 230, MUT, size=6)
+    e += arrow(90, 230, 90, 48, MUT, size=6)
+    e += [text(506, 235, 't', 12, MUT), text(98, 50, 'vo', 12, MUT)]
+    base, top = 140, 72.0
+    osc, up, dn = [], [], []
+    for i in range(0, 401, 2):
+        x = 95 + i
+        env = top * (1 - math.exp(-i / 105.0))
+        osc.append((x, base - env * math.sin(2 * math.pi * i / 26.0)))
+        up.append((x, base - env))
+        dn.append((x, base + env))
+    e.append(wire(up, MUT, 1.3, dash='4 4'))
+    e.append(wire(dn, MUT, 1.3, dash='4 4'))
+    e.append(wire(osc, ACC, 1.8))
+    e.append(line(300, 56, 300, 224, MUT, dash='4 4'))
+    e += [text(195, 66, '起振：|AF| 略大于 1', 11.5, ACC, 'middle'),
+          text(408, 66, '稳幅：非线性让 |AF| 回到 1', 11.5, TEA, 'middle')]
+    e.append(text(295, 264, '没有稳幅环节就会一直长到削顶——波形失真，频率也跟着漂',
+                  12, MUT, 'middle'))
+    return wrap(640, 276, e)
+
+
 def d_adder():
     e = []
     e += [rect(250, 70, 140, 120, ACC, rx=6), text(320, 124, 'FA', 20, ACC, 'middle'),
@@ -1220,12 +1379,12 @@ DIAGRAMS = {
     'analog/bjt.md': [d_bjt, d_bjt_output],
     'analog/bridge.md': [d_signal_chain],
     'analog/diode-circuit.md': [d_diode_circuit, d_rectify_wave],
-    'analog/feedback.md': [d_feedback],
+    'analog/feedback.md': [d_feedback, d_feedback_topologies],
     'analog/fet.md': [d_fet, d_fet_regions],
-    'analog/filter.md': [d_filter],
-    'analog/opamp-circuit.md': [d_opamp_circuit],
-    'analog/opamp.md': [d_opamp],
-    'analog/oscillator.md': [d_oscillator],
+    'analog/filter.md': [d_filter, d_filter_responses],
+    'analog/opamp-circuit.md': [d_opamp_circuit, d_integrator_wave],
+    'analog/opamp.md': [d_opamp, d_opamp_limits],
+    'analog/oscillator.md': [d_oscillator, d_osc_startup],
     'analog/power.md': [d_power],
     'analog/semiconductor.md': [d_semiconductor, d_diode_iv],
     'digital/adder.md': [d_adder],
@@ -1238,8 +1397,8 @@ DIAGRAMS = {
     'digital/memory.md': [d_memory],
     'digital/pld.md': [d_pld],
     'digital/register.md': [d_register],
-    'analog/diff-amp.md': [d_diff_amp],
-    'analog/freq-response.md': [d_bode],
+    'analog/diff-amp.md': [d_diff_amp, d_diff_cm_dm],
+    'analog/freq-response.md': [d_bode, d_cascade_bw],
     'analog/timer.md': [d_timer555],
     'analog/regulator.md': [d_regulator],
     'digital/gate-internal.md': [d_cmos],

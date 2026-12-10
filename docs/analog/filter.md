@@ -103,6 +103,36 @@ label: 低通的幅频特性
 > [!CAUTION] 别把 $f_c$ 当成完全阻断的分界
 > 在截止频率处增益是 0.707，不是 0。滤波器是逐渐衰减的。
 
+```svg
+caption: 低通与高通的幅频特性
+<svg viewBox="26.4 24.2 560 260.8" width="560" height="260.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M90 210 L500 210" stroke="var(--muted)"/>
+<path d="M500 210 L494 213.3 L494 206.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M90 210 L90 48" stroke="var(--muted)"/>
+<path d="M90 48 L93.3 54 L86.7 54 Z" fill="var(--muted)" stroke="none"/>
+<text x="506" y="215" font-size="12" fill="var(--muted)" stroke="none">f（对数）</text>
+<text x="98" y="50" font-size="12" fill="var(--muted)" stroke="none">|H|</text>
+<path d="M90 80 L480 80" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="486" y="76" font-size="11" fill="var(--muted)" stroke="none">0 dB</text>
+<path d="M90 96 L480 96" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="86" y="100" font-size="11" fill="var(--muted)" stroke="none" text-anchor="end">−3 dB</text>
+<path d="M90 80 L200 80 L228 86 L240 96 L268 114 L330 146 L395 174 L470 200" stroke="var(--accent)" stroke-width="2.2"/>
+<path d="M110 200 L180 174 L248 146 L288 114 L300 96 L312 86 L340 80 L470 80" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M240 96 L240 210" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<text x="240" y="228" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle">fc 低通</text>
+<path d="M300 96 L300 210" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<text x="300" y="246" font-size="11" fill="var(--teal)" stroke="none" text-anchor="middle">fc 高通</text>
+<text x="126" y="72" font-size="12" fill="var(--accent)" stroke="none">低通</text>
+<text x="432" y="72" font-size="12" fill="var(--teal)" stroke="none">高通</text>
+<text x="392" y="150" font-size="11" fill="var(--muted)" stroke="none">−20 dB/十倍频</text>
+<text x="290" y="272" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">带通就是把两条曲线串起来，只留中间重叠的那一段</text>
+</svg>
+```
+
+图上有两件事值得注意。一是**拐点不是断点**：在 $f_c$ 处曲线只下降了 3 dB（增益 0.707），真正的衰减是后面那段每十倍频 20 dB 的斜坡慢慢完成的。想要陡一点，只能提高阶数。
+
+二是**带通就是两条曲线的重叠部分**：用一个高通挡住低频、一个低通挡住高频，中间留下的那段就是通带。两个截止频率离得越近，通带越窄、品质因数越高。
+
 ## 四、二阶有源滤波怎么定参数
 
 一阶滤波的阻带衰减只有 20 dB/十倍频，要更陡就得用二阶。二阶的难点在于不只看截止频率，还要看 $Q$ 值决定通带形状。

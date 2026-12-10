@@ -103,6 +103,39 @@ answer: 该电路在 5 V 峰值下实际只能工作到约 16 kHz，再高波形
 > [!CAUTION] 别只看 GBW
 > 小信号看 GBW，大信号看压摆率。输出幅度一大，压摆率往往先到极限，这也是「仿真对了、实物波形变三角」的常见原因。
 
+增益带宽积这条约束画出来是这样的：
+
+```svg
+caption: 闭环增益越高，可用带宽越窄
+<svg viewBox="19.3 20.1 560 264.9" width="560" height="264.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M90 230 L500 230" stroke="var(--muted)"/>
+<path d="M500 230 L494 233.3 L494 226.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M90 230 L90 45" stroke="var(--muted)"/>
+<path d="M90 45 L93.3 51 L86.7 51 Z" fill="var(--muted)" stroke="none"/>
+<text x="506" y="235" font-size="12" fill="var(--muted)" stroke="none">f</text>
+<text x="98" y="47" font-size="12" fill="var(--muted)" stroke="none">|A|</text>
+<path d="M90 60 L140 60 L470 228" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="378" y="140" font-size="11" fill="var(--accent)" stroke="none">开环增益</text>
+<path d="M90 110 L238 110" stroke="var(--teal)" stroke-width="2"/>
+<path d="M238 110 L238 230" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<text x="100" y="104" font-size="11" fill="var(--teal)" stroke="none">Av = 100</text>
+<path d="M90 160 L336 160" stroke="var(--teal)" stroke-width="2"/>
+<path d="M336 160 L336 230" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<text x="100" y="154" font-size="11" fill="var(--teal)" stroke="none">Av = 20</text>
+<path d="M90 210 L435 210" stroke="var(--teal)" stroke-width="2"/>
+<path d="M435 210 L435 230" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<text x="100" y="204" font-size="11" fill="var(--teal)" stroke="none">Av = 1</text>
+<text x="238" y="248" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">f1</text>
+<text x="336" y="248" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">f2</text>
+<text x="435" y="248" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">f3</text>
+<text x="295" y="272" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">闭环增益每降 10 倍，带宽就宽 10 倍——两者的乘积是常数</text>
+</svg>
+```
+
+那条斜线就是运放的开环增益，每十倍频降 20 dB。闭环增益定在哪个高度，带宽就止步于那条水平线与斜线的交点——**两者的乘积始终是同一个常数**，这就是 $GBW$。
+
+所以「这只运放有 1 MHz 带宽」从来不是说你的电路能做到 1 MHz。闭环放大 20 倍时只剩 50 kHz，放大 100 倍时只剩 10 kHz。
+
 ## 四、自测清单
 
 - [ ] 能说出失调电压、偏置电流、压摆率、增益带宽积各自影响哪类指标

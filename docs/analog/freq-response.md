@@ -78,7 +78,7 @@ answer: 增益降一半时带宽不到 200 kHz，$GBW\approx20\ \text{MHz}$；�
 ```math
 label: n 级相同放大器级联
 \frac{1}{f_H}\approx\sqrt{\frac{1}{f_{H1}^2}+\frac{1}{f_{H2}^2}+\cdots},\qquad
-n\ \text{级相同时}\ f_H\approx\frac{f_{H1}}{\sqrt{2^{1/n}-1}}
+n\ \text{级相同时}\ f_H\approx f_{H1}\sqrt{2^{1/n}-1}
 ```
 
 ```example
@@ -88,6 +88,35 @@ step: $n=3$ 时系数 $\sqrt{2^{1/3}-1}=\sqrt{0.26}\approx0.51$
 step: $f_H\approx200\times0.51\approx102\ \text{kHz}$
 answer: 三级总增益是单级的三次方，带宽却只剩一半；这就是「增益越高越难做宽」的定量说法
 ```
+
+```svg
+caption: 级数越多，增益越高而带宽越窄
+<svg viewBox="14.3 14.2 560 280.8" width="560" height="280.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M90 220 L490 220" stroke="var(--muted)"/>
+<path d="M490 220 L484 223.3 L484 216.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M90 220 L90 45" stroke="var(--muted)"/>
+<path d="M90 45 L93.3 51 L86.7 51 Z" fill="var(--muted)" stroke="none"/>
+<text x="496" y="225" font-size="12" fill="var(--muted)" stroke="none">f</text>
+<text x="98" y="40" font-size="12" fill="var(--muted)" stroke="none">增益</text>
+<path d="M90 170 L320 170 L348 176 L360 186 L392 204 L430 218" stroke="var(--accent)" stroke-width="2"/>
+<text x="100" y="164" font-size="11" fill="var(--accent)" stroke="none">1 级</text>
+<path d="M360 186 L360 220" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M90 120 L250 120 L278 126 L290 136 L330 166 L380 198 L420 218" stroke="var(--accent)" stroke-width="2"/>
+<text x="100" y="114" font-size="11" fill="var(--accent)" stroke="none">2 级</text>
+<path d="M290 136 L290 220" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M90 70 L210 70 L238 76 L250 86 L295 128 L345 172 L395 210" stroke="var(--accent)" stroke-width="2"/>
+<text x="100" y="64" font-size="11" fill="var(--accent)" stroke="none">3 级</text>
+<path d="M250 86 L250 220" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<text x="360" y="238" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">fH1</text>
+<text x="290" y="238" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">fH2</text>
+<text x="250" y="254" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">fH3</text>
+<text x="280" y="282" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">增益按次方往上涨，带宽却一路缩窄——这就是「增益越高越难做宽」</text>
+</svg>
+```
+
+系数 $\sqrt{2^{1/n}-1}$ 永远小于 1，所以级联只会让 $f_H$ **往左挪**，绝不会变宽。原因不难理解：每一级在自己的 $f_{H1}$ 处都已经掉了 3 dB，三级叠起来就是 9 dB，想让总衰减回到 3 dB，只能把考察频率往更低处挪。
+
+这也是增益带宽积在多级电路上的体现——想要又高又宽，只能换更快的器件，或者改用带负反馈的宽带结构。
 
 ## 四、相位裕度与补偿
 

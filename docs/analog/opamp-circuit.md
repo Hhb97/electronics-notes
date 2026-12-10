@@ -84,6 +84,31 @@ answer: $v_o=-(2+1)=-3$V
 
 ## 三、积分与微分
 
+积分和微分对同一个方波的反应正好相反，看波形比看公式直观：
+
+```svg
+caption: 方波经积分变三角，经微分变尖脉冲
+<svg viewBox="8.8 26.8 560 312.2" width="560" height="312.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M124 70 L500 70" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="40" y="74" font-size="12" fill="var(--muted)" stroke="none">方波输入</text>
+<path d="M124 170 L500 170" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="40" y="174" font-size="12" fill="var(--muted)" stroke="none">积分输出</text>
+<path d="M124 266 L500 266" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="40" y="270" font-size="12" fill="var(--muted)" stroke="none">微分输出</text>
+<path d="M130 40 L220 40 L220 100 L310 100 L310 40 L400 40 L400 100 L490 100" stroke="var(--muted)" stroke-width="2"/>
+<path d="M130 140 L220 200 L310 140 L400 200 L490 140" stroke="var(--accent)" stroke-width="2.2"/>
+<path d="M130 266 L218 266 L220 236 L222 266 L308 266 L310 296 L312 266 L398 266 L400 236 L402 266 L488 266 L490 296 L492 266" stroke="var(--teal)" stroke-width="2.2"/>
+<text x="508" y="74" font-size="11.5" fill="var(--muted)" stroke="none">跳变</text>
+<text x="508" y="174" font-size="11.5" fill="var(--accent)" stroke="none">三角波</text>
+<text x="508" y="270" font-size="11.5" fill="var(--teal)" stroke="none">尖脉冲</text>
+<text x="310" y="326" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">积分把跳变磨平，微分把跳变放大——所以微分器对噪声特别敏感</text>
+</svg>
+```
+
+**积分器把跳变磨平**：输入恒定时输出以恒定斜率爬升，方波于是变成三角波。**微分器把跳变放大**：输入不变时输出为零，只在跳变瞬间冲出一个尖峰。
+
+由此也能看出微分器的工程麻烦：噪声都是高频小跳变，微分器会把它们一并放大成尖刺。实用的微分电路必须串一只小电阻或并一只小电容限制高频增益，否则输出全是毛刺。
+
 ```defs
 定义 | 积分电路 | 反馈元件为电容，输出是输入的积分
 定义 | 微分电路 | 输入元件为电容，输出是输入的微分

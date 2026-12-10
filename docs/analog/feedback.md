@@ -77,6 +77,40 @@ answer: 闭环增益约 100，接近 $1/F$，几乎不受开环增益影响
 | 电流串联 | 增大 | 增大 | 互导增益 |
 | 电流并联 | 减小 | 增大 | 电流增益 |
 
+```svg
+caption: 四种组态：采样方式 × 比较方式
+<svg viewBox="30 33.8 710 255.2" width="710" height="255.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="275" y="54" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">串联比较</text>
+<text x="585" y="54" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">并联比较</text>
+<text x="40" y="114" font-size="12" fill="var(--muted)" stroke="none">电压采样</text>
+<text x="40" y="214" font-size="12" fill="var(--muted)" stroke="none">电流采样</text>
+<rect x="130" y="70" width="290" height="80" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="275" y="96" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">电压串联</text>
+<text x="275" y="118" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">稳定输出电压</text>
+<text x="275" y="138" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">输入电阻 ↑，输出电阻 ↓</text>
+<rect x="440" y="70" width="290" height="80" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="585" y="96" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">电压并联</text>
+<text x="585" y="118" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">稳定输出电压</text>
+<text x="585" y="138" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">输入电阻 ↓，输出电阻 ↓</text>
+<rect x="130" y="170" width="290" height="80" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="275" y="196" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">电流串联</text>
+<text x="275" y="218" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">稳定输出电流</text>
+<text x="275" y="238" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">输入电阻 ↑，输出电阻 ↑</text>
+<rect x="440" y="170" width="290" height="80" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="585" y="196" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">电流并联</text>
+<text x="585" y="218" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">稳定输出电流</text>
+<text x="585" y="238" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">输入电阻 ↓，输出电阻 ↑</text>
+<text x="430" y="276" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">采样方式决定稳住什么，比较方式决定输入电阻往哪边变</text>
+</svg>
+```
+
+四种组态不用硬背，它们是两个独立选择的组合：
+
+- **采样什么，就稳住什么**。采样输出电压 → 稳压（输出电阻减小）；采样输出电流 → 稳流（输出电阻增大）。
+- **怎么比较，就改变输入电阻**。串联比较 → 输入电阻增大；并联比较 → 输入电阻减小。
+
+判断时也按这两步走：先把输出短路，反馈消失的是电压采样、仍在的是电流采样；再看反馈信号和输入信号是接在**不同节点**（串联）还是**同一节点**（并联）。
+
 ## 三、负反馈的收益
 
 ```defs
