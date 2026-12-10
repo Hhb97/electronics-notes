@@ -78,6 +78,32 @@ step: $Q^{n+1}=1\cdot\overline0+\overline1\cdot0=1$
 answer: 输出翻转到 1
 ```
 
+锁存器和触发器的差别，看同一组波形最清楚：
+
+```svg
+caption: 电平触发与边沿触发的区别
+<svg viewBox="24.1 34.3 568.9 382.6" width="568.9" height="382.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="80" font-size="12" fill="var(--muted)" stroke="none">CLK</text>
+<text x="40" y="160" font-size="12" fill="var(--muted)" stroke="none">D</text>
+<text x="40" y="240" font-size="12" fill="var(--muted)" stroke="none">Q 锁存器</text>
+<text x="40" y="320" font-size="12" fill="var(--muted)" stroke="none">Q 触发器</text>
+<path d="M130 96 L180 96 L180 56 L260 56 L260 96 L340 96 L340 56 L420 56 L420 96 L500 96" stroke="var(--muted)" stroke-width="2"/>
+<path d="M130 176 L160 176 L160 136 L290 136 L290 176 L360 176 L360 136 L470 136 L470 176 L500 176" stroke="currentColor" stroke-width="2"/>
+<path d="M130 256 L180 256 L180 216 L340 216 L340 256 L360 256 L360 216 L500 216" stroke="var(--accent)" stroke-width="2.2"/>
+<path d="M130 336 L180 336 L180 296 L340 296 L340 336 L500 336" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M180 46 L180 346" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<path d="M340 46 L340 346" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<text x="506" y="240" font-size="11" fill="var(--accent)" stroke="none">高电平期间透明</text>
+<text x="506" y="320" font-size="11" fill="var(--teal)" stroke="none">只在上升沿采样</text>
+<text x="300" y="382" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">锁存器在 CLK 高电平期间一直跟着 D 变，触发器只认那一个瞬间</text>
+<text x="300" y="404" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">所以同步设计几乎只用边沿触发：采样时刻唯一，时序才算得准</text>
+</svg>
+```
+
+**锁存器在 CLK 高电平期间是「透明」的**：这段时间里 D 怎么变，Q 就怎么跟，直到 CLK 拉低才把最后的值锁住。**触发器只认时钟沿那一个瞬间**，沿之前之后 D 怎么折腾都与输出无关。
+
+这正是同步设计几乎只用边沿触发的原因：采样时刻唯一，建立/保持时间才有明确的参照点，时序分析才算得准。锁存器的透明窗口会让「数据什么时候被采走」变得不确定，也容易把组合逻辑的毛刺直接放进来。
+
 ## 三、时序参数
 
 ```defs

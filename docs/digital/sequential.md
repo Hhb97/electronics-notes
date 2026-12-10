@@ -87,6 +87,37 @@ answer: 这是一个两位二进制加法计数器
 
 ## 四、状态化简与状态编码
 
+```svg
+caption: 三种状态编码的取舍
+<svg viewBox="30 46 700 221" width="700" height="221" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="40" y="56" width="220" height="170" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="150" y="82" font-size="13.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">二进制编码</text>
+<text x="150" y="112" font-size="11" fill="currentColor" stroke="none" text-anchor="middle">000 → 001 → 010 → 011</text>
+<text x="150" y="144" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">触发器最少（log₂N）</text>
+<text x="150" y="170" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">相邻可能同时变多位</text>
+<text x="150" y="196" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">译码逻辑最复杂</text>
+<rect x="270" y="56" width="220" height="170" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="380" y="82" font-size="13.5" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">格雷码</text>
+<text x="380" y="112" font-size="11" fill="currentColor" stroke="none" text-anchor="middle">000 → 001 → 011 → 010</text>
+<text x="380" y="144" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">触发器一样少</text>
+<text x="380" y="170" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">相邻只变 1 位</text>
+<text x="380" y="196" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">不易产生竞争冒险</text>
+<rect x="500" y="56" width="220" height="170" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="610" y="82" font-size="13.5" fill="var(--muted)" stroke="none" text-anchor="middle" font-weight="600">独热码</text>
+<text x="610" y="112" font-size="11" fill="currentColor" stroke="none" text-anchor="middle">0001 → 0010 → 0100</text>
+<text x="610" y="144" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">触发器 = 状态数</text>
+<text x="610" y="170" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">每次变 2 位</text>
+<text x="610" y="196" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">译码最简，可直接当输出</text>
+<text x="380" y="254" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">本质是拿触发器数量换译码逻辑——FPGA 里触发器便宜，所以常选独热码</text>
+</svg>
+```
+
+编码方式不影响功能，只影响代价，而且这个代价是**此消彼长**的：二进制编码触发器用得最少（$\lceil\log_2 N\rceil$ 个），但相邻状态可能同时翻转多位，译码逻辑复杂、还容易出冒险；独热码一个状态占一个触发器，但译码几乎不用逻辑，状态位常常可以直接拿来当输出。
+
+格雷码介于两者之间，它的价值在于**相邻状态只变 1 位**，所以在计数器和跨时钟域的场合特别有用——采样采到中间态时，最多只会差一个数。
+
+选哪种看资源哪边紧张：早年触发器贵，所以默认二进制；FPGA 里触发器相对便宜而布线和逻辑级数更要命，所以综合工具常常默认独热。
+
 状态图画出来往往有多余状态。化简能减少触发器数量，编码方式又会影响组合逻辑的复杂度——这两步直接决定电路是「能跑」还是「好用」。
 
 ```defs

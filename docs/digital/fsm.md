@@ -67,6 +67,32 @@ step: S3 上再来一个 1 就命中，输出一个脉冲
 answer: 四个状态足够；如果允许重叠检测，命中后回到 S1 而不是 S0，因为末尾那个 1 可能是下一次的开头
 ```
 
+Moore 和 Mealy 的差别，放到同一条时间轴上看就是一拍：
+
+```svg
+caption: 同一个输入，两种输出时序
+<svg viewBox="24.9 35.1 579 347.7" width="579" height="347.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="80" font-size="12" fill="var(--muted)" stroke="none">CLK</text>
+<text x="40" y="150" font-size="12" fill="var(--muted)" stroke="none">输入 x</text>
+<text x="40" y="220" font-size="12" fill="var(--muted)" stroke="none">Mealy 输出</text>
+<text x="40" y="290" font-size="12" fill="var(--muted)" stroke="none">Moore 输出</text>
+<path d="M140 56 L180 56 L180 90 L220 90 L220 56 L260 56 L260 90 L300 90 L300 56 L340 56 L340 90 L380 90 L380 56 L420 56 L420 90 L460 90 L460 56 L500 56" stroke="var(--muted)" stroke-width="2"/>
+<path d="M140 160 L220 160 L220 126 L300 126 L300 160 L500 160" stroke="currentColor" stroke-width="2"/>
+<path d="M140 230 L206 230 L206 196 L212 196 L212 230 L220 230 L220 196 L300 196 L300 230 L500 230" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M140 300 L300 300 L300 266 L380 266 L380 300 L500 300" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="209" y="188" font-size="10.5" fill="var(--teal)" stroke="none" text-anchor="middle">毛刺</text>
+<path d="M300 46 L300 312" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<text x="506" y="214" font-size="11" fill="var(--teal)" stroke="none">快一拍，但怕毛刺</text>
+<text x="506" y="284" font-size="11" fill="var(--accent)" stroke="none">晚一拍，天然干净</text>
+<text x="300" y="348" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">同一个输入，Mealy 当拍就给结果，Moore 要等到下一个时钟沿</text>
+<text x="300" y="370" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">Mealy 的输出是组合逻辑，输入上的毛刺会直接传出去；再打一拍就变成 Moore</text>
+</svg>
+```
+
+**Mealy 的输出是组合逻辑**，输入一到、状态对得上，输出当拍就跳；**Moore 的输出只看现态**，要等时钟沿把状态更新了才体现出来。
+
+快一拍不总是好事。Mealy 的输出直接挂在输入上，输入端的毛刺会原样传到输出；Moore 的输出来自寄存器，天然是干净的。工程上常用的折中是**把 Mealy 输出再打一拍**，等价于变成 Moore——拿一拍延迟换一个干净的输出。
+
 ## 二、状态表与编码
 
 把状态图的每条箭头抄成表格，这一步不能跳。表格画全了，方程就是机械翻译。

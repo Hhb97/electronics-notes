@@ -113,6 +113,34 @@ step: $f_{\max}=1/20\ \text{ns}=50\ \text{MHz}$
 answer: 若把组合逻辑切成两段各 6 ns，则 $T_{clk}\ge14\ \text{ns}$，频率提到约 71 MHz
 ```
 
+```svg
+caption: 一个时钟周期的时间预算
+<svg viewBox="95 33.8 560 231.1" width="560" height="231.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="130" y="90" width="70" height="40" rx="4" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="165" y="115" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle">Tcq</text>
+<rect x="200" y="90" width="230" height="40" rx="4" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="315" y="115" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle">T 组合逻辑</text>
+<rect x="430" y="90" width="60" height="40" rx="4" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="460" y="115" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle">Tsetup</text>
+<rect x="490" y="90" width="50" height="40" rx="4" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="515" y="115" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">Tskew</text>
+<rect x="540" y="90" width="80" height="40" rx="4" fill="none" stroke="var(--muted)" stroke-dasharray="5 4"/>
+<text x="580" y="115" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">余量</text>
+<path d="M130 66 L620 66" stroke="var(--muted)"/>
+<path d="M130 60 L130 72" stroke="var(--muted)"/>
+<path d="M620 60 L620 72" stroke="var(--muted)"/>
+<text x="375" y="54" font-size="12" fill="currentColor" stroke="none" text-anchor="middle">Tclk = 1 / fmax</text>
+<text x="375" y="172" font-size="14" fill="var(--accent)" stroke="none" text-anchor="middle">Tclk ≥ Tcq + T组合 + Tsetup + Tskew</text>
+<text x="375" y="204" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">想提速只有三条路：缩短组合路径（打拍或简化逻辑）、换更快的器件、压低 skew</text>
+<text x="375" y="228" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">余量变成负数就是建立时间违例——后果不是变慢，是直接采到错的数据</text>
+<text x="375" y="252" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle">保持时间违例则与频率无关，降频也救不了，只能去改路径延迟</text>
+</svg>
+```
+
+把一个时钟周期摊开看，它要装下四段固定开销：触发器把数据送出来的 $t_{cq}$、组合逻辑的传播延迟、下一级触发器要求的 $t_{su}$，再加上时钟到达两级的偏差 $t_{skew}$。剩下的才是余量。
+
+这张图也直接给出了提速的三条路：**缩短组合路径**（切成两段打一拍，或者简化逻辑）、**换更快的器件**（减小 $t_{cq}$ 和 $t_{su}$）、**压低 skew**（时钟树布局）。其中第一条效果最明显，也是流水线存在的理由。
+
 > [!CAUTION] 保持时间违例不能靠降频解决
 > 建立时间违例降频就消失，保持时间违例在更低的频率下更严重。看到「降频后反而出错」，先怀疑保持时间。
 

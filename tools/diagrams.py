@@ -1247,6 +1247,164 @@ def d_quantize():
     return wrap(640, 382, e)
 
 
+def _square(x0, x1, period, hi, lo, duty=0.5, first_hi=True):
+    """从 x0 到 x1 的方波点列，first_hi 决定起始电平。"""
+    pts, x, up = [], x0, first_hi
+    pts.append((x, hi if up else lo))
+    while x < x1:
+        seg = period * (duty if up else 1 - duty)
+        nx = min(x + seg, x1)
+        pts.append((nx, hi if up else lo))
+        if nx >= x1:
+            break
+        up = not up
+        pts.append((nx, hi if up else lo))
+        x = nx
+    return pts
+
+
+def d_latch_vs_ff():
+    """电平触发与边沿触发：同样的 D 和 CLK，输出完全不同。"""
+    e = []
+    for y, lab in ((80, 'CLK'), (160, 'D'), (240, 'Q 锁存器'), (320, 'Q 触发器')):
+        e.append(text(40, y, lab, 12, MUT))
+    e.append(wire([(130, 96), (180, 96), (180, 56), (260, 56), (260, 96), (340, 96),
+                   (340, 56), (420, 56), (420, 96), (500, 96)], MUT, 2.0))
+    e.append(wire([(130, 176), (160, 176), (160, 136), (290, 136), (290, 176), (360, 176),
+                   (360, 136), (470, 136), (470, 176), (500, 176)], CUR, 2.0))
+    e.append(wire([(130, 256), (180, 256), (180, 216), (340, 216), (340, 256), (360, 256),
+                   (360, 216), (500, 216)], ACC, 2.2))
+    e.append(wire([(130, 336), (180, 336), (180, 296), (340, 296), (340, 336), (500, 336)],
+                  TEA, 2.2))
+    for x in (180, 340):
+        e.append(line(x, 46, x, 346, MUT, dash='3 4'))
+    e += [text(506, 240, '高电平期间透明', 11, ACC), text(506, 320, '只在上升沿采样', 11, TEA)]
+    e.append(text(300, 382, '锁存器在 CLK 高电平期间一直跟着 D 变，触发器只认那一个瞬间',
+                  12, MUT, 'middle'))
+    e.append(text(300, 404, '所以同步设计几乎只用边沿触发：采样时刻唯一，时序才算得准',
+                  11.5, MUT, 'middle'))
+    return wrap(640, 416, e)
+
+
+def d_state_encoding():
+    """三种状态编码：用触发器数量换译码复杂度。"""
+    e = []
+    cols = [
+        (40, '二进制编码', ACC, SOFT_A, '000 → 001 → 010 → 011',
+         '触发器最少（log₂N）', '相邻可能同时变多位', '译码逻辑最复杂'),
+        (270, '格雷码', TEA, SOFT_T, '000 → 001 → 011 → 010',
+         '触发器一样少', '相邻只变 1 位', '不易产生竞争冒险'),
+        (500, '独热码', MUT, SURF, '0001 → 0010 → 0100',
+         '触发器 = 状态数', '每次变 2 位', '译码最简，可直接当输出'),
+    ]
+    for x, title, color, fill, codes, l1, l2, l3 in cols:
+        e.append(rect(x, 56, 220, 170, color, fill=fill))
+        e.append(text(x + 110, 82, title, 13.5, color, 'middle', weight='600'))
+        e.append(text(x + 110, 112, codes, 11, CUR, 'middle'))
+        for i, s in enumerate((l1, l2, l3)):
+            e.append(text(x + 110, 144 + i * 26, s, 11.5, MUT, 'middle'))
+    e.append(text(380, 254, '本质是拿触发器数量换译码逻辑——FPGA 里触发器便宜，所以常选独热码',
+                  12, MUT, 'middle'))
+    return wrap(760, 266, e)
+
+
+def d_shift_register():
+    """移位寄存器：每来一个时钟，整排数据右移一位。"""
+    e = []
+    e.append(text(44, 84, '串行输入', 12, ACC))
+    e += arrow(116, 80, 168, 80, ACC, size=6)
+    centers = []
+    for i in range(4):
+        x = 170 + i * 110
+        centers.append(x + 45)
+        e.append(rect(x, 56, 90, 46, ACC, fill=SOFT_A))
+        e.append(text(x + 45, 85, 'Q%d' % i, 13, ACC, 'middle'))
+        if i < 3:
+            e += arrow(x + 90, 80, x + 110, 80, MUT, size=6)
+    e += arrow(590, 80, 636, 80, TEA, size=6)
+    e.append(text(642, 84, '串行输出', 12, TEA))
+    rows = [('初始', '0000'), ('CLK 1', '1000'), ('CLK 2', '0100'),
+            ('CLK 3', '1010'), ('CLK 4', '1101')]
+    e.append(text(60, 140, '输入 1、0、1、1', 11.5, MUT))
+    for r, (lab, bits) in enumerate(rows):
+        y = 168 + r * 24
+        e.append(text(60, y, lab, 11.5, MUT))
+        for c, b in enumerate(bits):
+            e.append(text(centers[c], y, b, 12.5, ACC if b == '1' else MUT, 'middle'))
+    e.append(text(360, 310, '每来一个时钟，整排右移一位，新数据从左边挤进来', 12, MUT, 'middle'))
+    e.append(text(360, 332, '连续四拍之后，串行来的 1011 就并排躺在四个 Q 上——串并转换就是这么做的',
+                  11.5, MUT, 'middle'))
+    return wrap(760, 344, e)
+
+
+def d_async_counter_glitch():
+    """异步计数器的进位涟漪：跳变途中会经过错误状态。"""
+    e = []
+    for y, lab in ((80, 'CLK'), (150, 'Q0'), (220, 'Q1'), (290, 'Q2')):
+        e.append(text(40, y, lab, 12, MUT))
+    e.append(wire(_square(140, 500, 80, 56, 90, first_hi=True), MUT, 2.0))
+    e.append(wire([(140, 160), (188, 160), (188, 126), (268, 126), (268, 160), (348, 160),
+                   (348, 126), (428, 126), (428, 160), (500, 160)], ACC, 2.0))
+    e.append(wire([(140, 230), (276, 230), (276, 196), (436, 196), (436, 230), (500, 230)],
+                  ACC, 2.0))
+    e.append(wire([(140, 300), (444, 300), (444, 266), (500, 266)], ACC, 2.0))
+    e.append('<rect x="424" y="46" width="28" height="268" rx="4" fill="none" '
+             'stroke="%s" stroke-dasharray="4 4"/>' % TEA)
+    e.append(text(438, 334, '011 → 010 → 000 → 100', 11, TEA, 'middle'))
+    e.append(text(300, 364, '异步计数器每一级都等上一级翻转，延迟逐级累加', 12, MUT, 'middle'))
+    e.append(text(300, 386, '所以跳变途中会短暂经过错误状态——直接译码这些输出就会出毛刺',
+                  11.5, MUT, 'middle'))
+    e.append(text(300, 408, '同步计数器所有触发器共用一个时钟、同时翻转，没有这个问题',
+                  11.5, ACC, 'middle'))
+    return wrap(640, 420, e)
+
+
+def d_timing_budget():
+    """一个时钟周期的时间预算：余量为负就是建立时间违例。"""
+    e = []
+    segs = [(130, 70, 'Tcq', ACC, SOFT_A), (200, 230, 'T 组合逻辑', TEA, SOFT_T),
+            (430, 60, 'Tsetup', ACC, SOFT_A), (490, 50, 'Tskew', MUT, SURF)]
+    for x, w, lab, color, fill in segs:
+        e.append(rect(x, 90, w, 40, color, rx=4, fill=fill))
+        e.append(text(x + w / 2, 115, lab, 11.5, color, 'middle'))
+    e.append('<rect x="540" y="90" width="80" height="40" rx="4" fill="none" '
+             'stroke="%s" stroke-dasharray="5 4"/>' % MUT)
+    e.append(text(580, 115, '余量', 11.5, MUT, 'middle'))
+    e += [line(130, 66, 620, 66, MUT), line(130, 60, 130, 72, MUT), line(620, 60, 620, 72, MUT),
+          text(375, 54, 'Tclk = 1 / fmax', 12, CUR, 'middle')]
+    e.append(text(375, 172, 'Tclk ≥ Tcq + T组合 + Tsetup + Tskew', 14, ACC, 'middle'))
+    e.append(text(375, 204, '想提速只有三条路：缩短组合路径（打拍或简化逻辑）、换更快的器件、压低 skew',
+                  12, MUT, 'middle'))
+    e.append(text(375, 228, '余量变成负数就是建立时间违例——后果不是变慢，是直接采到错的数据',
+                  11.5, MUT, 'middle'))
+    e.append(text(375, 252, '保持时间违例则与频率无关，降频也救不了，只能去改路径延迟',
+                  11.5, TEA, 'middle'))
+    return wrap(700, 264, e)
+
+
+def d_mealy_vs_moore():
+    """同一个输入，Mealy 当拍出结果，Moore 要等下一个时钟沿。"""
+    e = []
+    for y, lab in ((80, 'CLK'), (150, '输入 x'), (220, 'Mealy 输出'), (290, 'Moore 输出')):
+        e.append(text(40, y, lab, 12, MUT))
+    e.append(wire(_square(140, 500, 80, 56, 90, first_hi=True), MUT, 2.0))
+    e.append(wire([(140, 160), (220, 160), (220, 126), (300, 126), (300, 160), (500, 160)],
+                  CUR, 2.0))
+    e.append(wire([(140, 230), (206, 230), (206, 196), (212, 196), (212, 230), (220, 230),
+                   (220, 196), (300, 196), (300, 230), (500, 230)], TEA, 2.2))
+    e.append(wire([(140, 300), (300, 300), (300, 266), (380, 266), (380, 300), (500, 300)],
+                  ACC, 2.2))
+    e.append(text(209, 188, '毛刺', 10.5, TEA, 'middle'))
+    e.append(line(300, 46, 300, 312, MUT, dash='3 4'))
+    e += [text(506, 214, '快一拍，但怕毛刺', 11, TEA),
+          text(506, 284, '晚一拍，天然干净', 11, ACC)]
+    e.append(text(300, 348, '同一个输入，Mealy 当拍就给结果，Moore 要等到下一个时钟沿',
+                  12, MUT, 'middle'))
+    e.append(text(300, 370, 'Mealy 的输出是组合逻辑，输入上的毛刺会直接传出去；再打一拍就变成 Moore',
+                  11.5, MUT, 'middle'))
+    return wrap(640, 382, e)
+
+
 def d_adder():
     e = []
     e += [rect(250, 70, 140, 120, ACC, rx=6), text(320, 124, 'FA', 20, ACC, 'middle'),
@@ -1777,26 +1935,26 @@ DIAGRAMS = {
     'digital/adder.md': [d_adder, d_carry_delay],
     'digital/bridge.md': [d_signals, d_quantize],
     'digital/combinational.md': [d_combinational, d_hazard_wave],
-    'digital/counter.md': [d_counter],
+    'digital/counter.md': [d_counter, d_async_counter_glitch],
     'digital/encoder.md': [d_decoder, d_mux],
-    'digital/latch.md': [d_latch],
+    'digital/latch.md': [d_latch, d_latch_vs_ff],
     'digital/logic-gate.md': [d_gates, d_nand_universal],
     'digital/memory.md': [d_memory],
     'digital/pld.md': [d_pld],
-    'digital/register.md': [d_register],
+    'digital/register.md': [d_register, d_shift_register],
     'analog/diff-amp.md': [d_diff_amp, d_diff_cm_dm],
     'analog/freq-response.md': [d_bode, d_cascade_bw],
     'analog/timer.md': [d_timer555, d_555_astable],
     'analog/regulator.md': [d_regulator, d_buck_wave],
     'digital/gate-internal.md': [d_cmos, d_logic_levels],
-    'digital/fsm.md': [d_fsm],
+    'digital/fsm.md': [d_fsm, d_mealy_vs_moore],
     'digital/system.md': [d_system],
     'mixed/adc-dac.md': [d_adc],
     'mixed/build.md': [d_build],
     'mixed/lab.md': [d_lab],
     'mixed/debug.md': [d_debug],
-    'digital/sequential.md': [d_sequential],
-    'digital/timing.md': [d_timing],
+    'digital/sequential.md': [d_sequential, d_state_encoding],
+    'digital/timing.md': [d_timing, d_timing_budget],
     'digital/number.md': [d_number_bases, d_twos_complement_ring],
 }
 

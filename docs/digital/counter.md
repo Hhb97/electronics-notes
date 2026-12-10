@@ -67,6 +67,33 @@ step: 序列 000→001→010→011→100→101→110→111→000
 answer: 模 8 计数器，最高位 Q2 是八分频输出
 ```
 
+不过「异步」两个字是有代价的：
+
+```svg
+caption: 进位涟漪：跳变途中会经过错误状态
+<svg viewBox="-7 36 560 384.9" width="560" height="384.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="80" font-size="12" fill="var(--muted)" stroke="none">CLK</text>
+<text x="40" y="150" font-size="12" fill="var(--muted)" stroke="none">Q0</text>
+<text x="40" y="220" font-size="12" fill="var(--muted)" stroke="none">Q1</text>
+<text x="40" y="290" font-size="12" fill="var(--muted)" stroke="none">Q2</text>
+<path d="M140 56 L180 56 L180 90 L220 90 L220 56 L260 56 L260 90 L300 90 L300 56 L340 56 L340 90 L380 90 L380 56 L420 56 L420 90 L460 90 L460 56 L500 56" stroke="var(--muted)" stroke-width="2"/>
+<path d="M140 160 L188 160 L188 126 L268 126 L268 160 L348 160 L348 126 L428 126 L428 160 L500 160" stroke="var(--accent)" stroke-width="2"/>
+<path d="M140 230 L276 230 L276 196 L436 196 L436 230 L500 230" stroke="var(--accent)" stroke-width="2"/>
+<path d="M140 300 L444 300 L444 266 L500 266" stroke="var(--accent)" stroke-width="2"/>
+<rect x="424" y="46" width="28" height="268" rx="4" fill="none" stroke="var(--teal)" stroke-dasharray="4 4"/>
+<text x="438" y="334" font-size="11" fill="var(--teal)" stroke="none" text-anchor="middle">011 → 010 → 000 → 100</text>
+<text x="300" y="364" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">异步计数器每一级都等上一级翻转，延迟逐级累加</text>
+<text x="300" y="386" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">所以跳变途中会短暂经过错误状态——直接译码这些输出就会出毛刺</text>
+<text x="300" y="408" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle">同步计数器所有触发器共用一个时钟、同时翻转，没有这个问题</text>
+</svg>
+```
+
+异步计数器里每一级的时钟都来自上一级的输出，所以翻转是**一级一级传下去**的，延迟逐级累加。图里 011 → 100 这一步，Q0、Q1、Q2 并不是同时变的，中间会短暂出现 010 和 000 两个根本不属于计数序列的状态。
+
+稳定之后结果是对的，所以单纯看计数没问题；但如果拿这些输出去**译码**（比如驱动数码管或产生控制信号），那些瞬态就会变成实实在在的毛刺。这也是异步计数器级数不能太多的原因——累计延迟超过一个时钟周期，计数就彻底乱了。
+
+同步计数器把时钟接到所有触发器上，一次全部翻转，代价是要额外的组合逻辑算每一级的使能。
+
 ## 二、十进制计数器
 
 ```defs

@@ -85,6 +85,64 @@ answer: 寄存器内容变为 1011 并保持到下一次写入
 
 ## 二、移位寄存器
 
+```svg
+caption: 数据一拍走一位
+<svg viewBox="25.5 39.2 674.5 305.7" width="674.5" height="305.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="44" y="84" font-size="12" fill="var(--accent)" stroke="none">串行输入</text>
+<path d="M116 80 L168 80" stroke="var(--accent)"/>
+<path d="M168 80 L162 83.3 L162 76.7 Z" fill="var(--accent)" stroke="none"/>
+<rect x="170" y="56" width="90" height="46" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="215" y="85" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">Q0</text>
+<path d="M260 80 L280 80" stroke="var(--muted)"/>
+<path d="M280 80 L274 83.3 L274 76.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="280" y="56" width="90" height="46" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="325" y="85" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">Q1</text>
+<path d="M370 80 L390 80" stroke="var(--muted)"/>
+<path d="M390 80 L384 83.3 L384 76.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="390" y="56" width="90" height="46" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="435" y="85" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">Q2</text>
+<path d="M480 80 L500 80" stroke="var(--muted)"/>
+<path d="M500 80 L494 83.3 L494 76.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="500" y="56" width="90" height="46" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="545" y="85" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">Q3</text>
+<path d="M590 80 L636 80" stroke="var(--teal)"/>
+<path d="M636 80 L630 83.3 L630 76.7 Z" fill="var(--teal)" stroke="none"/>
+<text x="642" y="84" font-size="12" fill="var(--teal)" stroke="none">串行输出</text>
+<text x="60" y="140" font-size="11.5" fill="var(--muted)" stroke="none">输入 1、0、1、1</text>
+<text x="60" y="168" font-size="11.5" fill="var(--muted)" stroke="none">初始</text>
+<text x="215" y="168" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="325" y="168" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="435" y="168" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="545" y="168" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="60" y="192" font-size="11.5" fill="var(--muted)" stroke="none">CLK 1</text>
+<text x="215" y="192" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">1</text>
+<text x="325" y="192" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="435" y="192" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="545" y="192" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="60" y="216" font-size="11.5" fill="var(--muted)" stroke="none">CLK 2</text>
+<text x="215" y="216" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="325" y="216" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">1</text>
+<text x="435" y="216" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="545" y="216" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="60" y="240" font-size="11.5" fill="var(--muted)" stroke="none">CLK 3</text>
+<text x="215" y="240" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">1</text>
+<text x="325" y="240" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="435" y="240" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">1</text>
+<text x="545" y="240" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="60" y="264" font-size="11.5" fill="var(--muted)" stroke="none">CLK 4</text>
+<text x="215" y="264" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">1</text>
+<text x="325" y="264" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">1</text>
+<text x="435" y="264" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<text x="545" y="264" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">1</text>
+<text x="360" y="310" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">每来一个时钟，整排右移一位，新数据从左边挤进来</text>
+<text x="360" y="332" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">连续四拍之后，串行来的 1011 就并排躺在四个 Q 上——串并转换就是这么做的</text>
+</svg>
+```
+
+移位寄存器的全部内容就是这一句：**每来一个时钟，整排数据右移一位，新数据从左边挤进来**。图里串行送进 1、0、1、1，四拍之后这四位就并排躺在 Q0~Q3 上了。
+
+串并转换就是这么实现的：串行口一位一位收，收满 n 拍后一次性并行取走。反过来并串转换则是先并行置数，再一拍一拍移出去。UART、SPI 这些串行接口的收发移位寄存器，做的都是这件事。
+
 ```defs
 定义 | 移位寄存器 | 每个时钟把数据从左向右（或反向）移动一位
 方法 | 串入并出 | 串行输入一位，经过 n 个时钟后并行读出 n 位
