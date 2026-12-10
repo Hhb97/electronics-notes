@@ -140,6 +140,44 @@ answer: TO-220 不加散热片约 60 ℃/W 已到临界，必须加小散热片�
 > [!CAUTION] 别按「最大输出」选管
 > 管耗峰值出现在输出幅度约为最大值的 63% 处，而不是满输出时。按满输出算管耗会低估，散热片就会选小。
 
+散热这一段其实和电阻分压完全同构：
+
+```svg
+caption: 从结到环境的三段热阻
+<svg viewBox="40.9 33.2 704.2 159.6" width="704.2" height="159.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M58 73 L106 73" stroke="var(--accent)"/>
+<path d="M106 73 L100 76.3 L100 69.7 Z" fill="var(--accent)" stroke="none"/>
+<text x="56" y="60" font-size="11" fill="var(--accent)" stroke="none">管耗 PT</text>
+<rect x="110" y="50" width="90" height="46" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="155" y="78" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">结 Tj</text>
+<rect x="280" y="50" width="90" height="46" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="325" y="78" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">壳 Tc</text>
+<rect x="450" y="50" width="110" height="46" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="505" y="78" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle">散热片 Ts</text>
+<rect x="640" y="50" width="90" height="46" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="685" y="78" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">环境 Ta</text>
+<path d="M200 73 L214 73" stroke="var(--muted)"/>
+<rect x="214" y="64" width="52" height="18" stroke="var(--muted)" fill="var(--surface)"/>
+<path d="M266 73 L280 73" stroke="var(--muted)"/>
+<text x="240" y="56" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">Rjc</text>
+<path d="M370 73 L384 73" stroke="var(--muted)"/>
+<rect x="384" y="64" width="52" height="18" stroke="var(--muted)" fill="var(--surface)"/>
+<path d="M436 73 L450 73" stroke="var(--muted)"/>
+<text x="410" y="56" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">Rcs</text>
+<path d="M560 73 L574 73" stroke="var(--muted)"/>
+<rect x="574" y="64" width="52" height="18" stroke="var(--muted)" fill="var(--surface)"/>
+<path d="M626 73 L640 73" stroke="var(--muted)"/>
+<text x="600" y="56" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">Rsa</text>
+<text x="395" y="130" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">Tj = Ta + PT × (Rjc + Rcs + Rsa)</text>
+<text x="395" y="156" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">三段热阻串联：哪一段最大，就卡在哪一段</text>
+<text x="395" y="180" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">TO-220 裸管约 60 ℃/W，加上散热片能降到个位数</text>
+</svg>
+```
+
+把管耗当电流、温差当电压，三段热阻就是三个串联电阻。结温 $T_j=T_a+P_T(R_{\theta jc}+R_{\theta cs}+R_{\theta sa})$，哪一段热阻最大，温度就卡在哪一段。
+
+其中 $R_{\theta jc}$ 由封装决定、改不了，$R_{\theta cs}$ 靠导热硅脂和压紧力改善，真正能大幅调整的是 $R_{\theta sa}$——TO-220 裸管约 60 ℃/W，加一片散热片就能降到个位数。这也是为什么算完管耗后第一件事是选散热片，而不是换更大的管子。
+
 ## 五、自测清单
 
 - [ ] 能写出乙类功放的 $P_{om}$ 与单管最大管耗公式

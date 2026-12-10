@@ -860,6 +860,160 @@ def d_osc_startup():
     return wrap(640, 276, e)
 
 
+def d_thermal_chain():
+    """第二张图：结到环境的三段热阻串联，和电阻分压完全同构。"""
+    e = []
+    e += arrow(58, 73, 106, 73, ACC, size=6)
+    e.append(text(56, 60, '管耗 PT', 11, ACC))
+    chain = [(110, 90, '结 Tj', ACC, SOFT_A), (280, 90, '壳 Tc', ACC, SOFT_A),
+             (450, 110, '散热片 Ts', TEA, SOFT_T), (640, 90, '环境 Ta', MUT, SURF)]
+    for x, w, label, color, fill in chain:
+        e.append(rect(x, 50, w, 46, color, fill=fill))
+        e.append(text(x + w / 2, 78, label, 12.5, color, 'middle'))
+    for cx, label in ((240, 'Rjc'), (410, 'Rcs'), (600, 'Rsa')):
+        e += [line(cx - 40, 73, cx - 26, 73, MUT), res_h(cx, 73, 52, 18, MUT),
+              line(cx + 26, 73, cx + 40, 73, MUT), text(cx, 56, label, 11, MUT, 'middle')]
+    e.append(text(395, 130, 'Tj = Ta + PT × (Rjc + Rcs + Rsa)', 13, ACC, 'middle'))
+    e += [text(395, 156, '三段热阻串联：哪一段最大，就卡在哪一段', 12, MUT, 'middle'),
+          text(395, 180, 'TO-220 裸管约 60 ℃/W，加上散热片能降到个位数', 11.5, MUT, 'middle')]
+    return wrap(760, 192, e)
+
+
+def d_buck_wave():
+    """第二张图：Buck 的三条波形，占空比怎么变成输出电压。"""
+    e = []
+    for y0, left in ((66, '开关节点'), (170, '电感电流'), (258, '输出电压')):
+        e.append(text(40, y0 + 4, left, 12, MUT))
+    e.append(wire([(140, 36), (200, 36), (200, 96), (290, 96), (290, 36), (350, 36),
+                   (350, 96), (440, 96), (440, 36), (500, 36), (500, 96), (515, 96)], MUT, 2.0))
+    e += [text(170, 26, 'Ton', 11, ACC, 'middle'), text(245, 26, 'Toff', 11, MUT, 'middle'),
+          text(524, 70, '0 或 Vin', 11, MUT)]
+    e.append(line(136, 169, 515, 169, MUT, dash='4 4'))
+    e.append(wire([(140, 186), (200, 152), (290, 186), (350, 152), (440, 186),
+                   (500, 152), (515, 158)], ACC, 2.2))
+    e.append(text(524, 173, '平均值 = Io', 11, ACC))
+    e.append(line(136, 258, 515, 258, MUT, dash='4 4'))
+    e.append(wire([(140, 261), (200, 255), (290, 261), (350, 255), (440, 261),
+                   (500, 255), (515, 257)], TEA, 2.2))
+    e.append(text(524, 262, 'Vo = D × Vin', 11, TEA))
+    e.append(text(300, 310, '调占空比就是调输出电压；开关只停在「全通」和「全断」两态，所以效率高',
+                  12, MUT, 'middle'))
+    return wrap(700, 322, e)
+
+
+def d_555_astable():
+    """第二张图：电容在 1/3 与 2/3 Vcc 之间来回，输出跟着翻转。"""
+    e = []
+    e.append(text(40, 90, '电容电压', 12, MUT))
+    e.append(text(40, 220, '输出', 12, MUT))
+    e += [line(130, 52, 505, 52, MUT, dash='4 4'), text(511, 56, '2/3 Vcc', 11, ACC),
+          line(130, 108, 505, 108, MUT, dash='4 4'), text(511, 112, '1/3 Vcc', 11, TEA)]
+    segs = [(130, 220, 108, 52), (220, 270, 52, 108), (270, 360, 108, 52),
+            (360, 410, 52, 108), (410, 500, 108, 52)]
+    pts = []
+    for xa, xb, ya, yb in segs:
+        for i in range(0, int(xb - xa) + 1, 3):
+            t = i / float(xb - xa)
+            pts.append((xa + i, yb + (ya - yb) * math.exp(-2.6 * t)))
+    e.append(wire(pts, ACC, 2.2))
+    e.append(wire([(130, 190), (220, 190), (220, 240), (270, 240), (270, 190), (360, 190),
+                   (360, 240), (410, 240), (410, 190), (500, 190)], TEA, 2.2))
+    e += [text(506, 194, '高电平', 11, TEA), text(506, 244, '低电平', 11, MUT)]
+    e.append(text(300, 290, '充电要经过 R1+R2，放电只经过 R2——所以占空比天生大于 50%',
+                  12, MUT, 'middle'))
+    return wrap(640, 302, e)
+
+
+def d_bjt_loadline():
+    """第二张图：直流负载线上 Q 点的三种位置，对应三种波形结局。"""
+    e = []
+    e += arrow(100, 232, 470, 232, MUT, size=6)
+    e += arrow(100, 232, 100, 48, MUT, size=6)
+    e += [text(476, 237, 'VCE', 12, MUT), text(108, 50, 'IC', 12, MUT)]
+    e.append(wire([(120, 60), (430, 230)], ACC, 2.2))
+    e.append(text(136, 54, '直流负载线', 11, ACC))
+    marks = [(182, 94, 'Q 偏高', TEA), (275, 145, 'Q 居中', ACC), (368, 196, 'Q 偏低', MUT)]
+    for x, y, label, color in marks:
+        e.append(dot(x, y, color, 4.2))
+        e.append(text(x + 10, y - 8, label, 11, color))
+    panels = [(100, '饱和失真：削底', TEA, 'lo'),
+              (250, '不失真，摆幅最大', ACC, None),
+              (400, '截止失真：削顶', MUT, 'hi')]
+    for x0, label, color, clip in panels:
+        pts = []
+        for i in range(0, 121, 3):
+            y = 294 - 26 * math.sin(2 * math.pi * i / 120.0)
+            if clip == 'lo':
+                y = min(y, 308)
+            elif clip == 'hi':
+                y = max(y, 280)
+            pts.append((x0 + i, y))
+        e.append(wire(pts, color, 2.0))
+        e.append(text(x0 + 60, 336, label, 11, color, 'middle'))
+    e.append(text(300, 364, '负载线的斜率由 Rc 决定，Q 点落在线上哪里由偏置决定——两回事',
+                  12, MUT, 'middle'))
+    return wrap(640, 376, e)
+
+
+def d_three_configs():
+    """第二张图：三种组态的区别只是哪个极当公共端。"""
+    e = []
+    layout = [
+        (40, '共射', ('输入', ACC), ('输出', TEA), ('公共', MUT), '电压增益大，输出反相'),
+        (270, '共集', ('输入', ACC), ('公共', MUT), ('输出', TEA), '增益≈1，做缓冲级'),
+        (500, '共基', ('公共', MUT), ('输出', TEA), ('输入', ACC), '高频特性好，Ri 小'),
+    ]
+    for x, title, base_t, coll_t, emit_t, note in layout:
+        e.append(rect(x, 56, 220, 170, ACC if title == '共射' else TEA,
+                      fill=SOFT_A if title == '共射' else SOFT_T))
+        e.append(text(x + 110, 80, title, 13.5, CUR, 'middle', weight='600'))
+        sym, port = npn(x + 80, 134, 0.85, CUR, circle=False)
+        e += sym
+        bx, by = port['b']
+        cx, cy = port['c']
+        ex, ey = port['e']
+        e.append(line(bx - 22, by, bx, by, base_t[1]))
+        e.append(text(bx - 26, by + 4, base_t[0], 11, base_t[1], 'end'))
+        e.append(line(cx, cy, cx + 30, cy - 12, coll_t[1]))
+        e.append(text(cx + 34, cy - 8, coll_t[0], 11, coll_t[1]))
+        e.append(line(ex, ey, ex + 30, ey + 12, emit_t[1]))
+        e.append(text(ex + 34, ey + 16, emit_t[0], 11, emit_t[1]))
+        e.append(text(x + 110, 212, note, 11, MUT, 'middle'))
+    e.append(text(380, 252, '「共什么」说的就是哪个极是公共端，输入输出各占剩下两个',
+                  12, MUT, 'middle'))
+    return wrap(760, 264, e)
+
+
+def d_three_passes():
+    """第二张图：同一张原理图算三遍，差别只在电容当什么。"""
+    e = []
+    panels = [
+        (40, '直流通路', 'open', ACC, SOFT_A, '电容开路、电感短路', '求 IC、VCE', 'f = 0'),
+        (280, '交流通路', 'short', TEA, SOFT_T, '电容短路、电源接地', '求 Av、Ri、Ro', '中频'),
+        (520, '瞬态过程', 'keep', MUT, SURF, '电容电感都保留', '看波形怎么变', '极低或极高 f'),
+    ]
+    for x, title, kind, color, fill, l1, l2, l3 in panels:
+        e.append(rect(x, 56, 220, 168, color, fill=fill))
+        e.append(text(x + 110, 80, title, 13.5, color, 'middle', weight='600'))
+        e.append(line(x + 42, 118, x + 64, 118, MUT))
+        e += cap_h(x + 70, 118, color=MUT)
+        e.append(line(x + 76, 118, x + 88, 118, MUT))
+        e += arrow(x + 92, 118, x + 124, 118, MUT, size=6)
+        if kind == 'open':
+            e += [line(x + 134, 118, x + 152, 118, color), line(x + 172, 118, x + 190, 118, color)]
+        elif kind == 'short':
+            e.append(line(x + 134, 118, x + 190, 118, color, 2.4))
+        else:
+            e.append(line(x + 134, 118, x + 156, 118, color))
+            e += cap_h(x + 162, 118, color=color)
+            e.append(line(x + 168, 118, x + 190, 118, color))
+        e += [text(x + 110, 150, l1, 11.5, MUT, 'middle'),
+              text(x + 110, 174, l2, 11.5, color, 'middle'),
+              text(x + 110, 200, l3, 11, MUT, 'middle')]
+    e.append(text(380, 250, '三张图的差别只有一句话：电容当什么', 12, MUT, 'middle'))
+    return wrap(760, 262, e)
+
+
 def d_adder():
     e = []
     e += [rect(250, 70, 140, 120, ACC, rx=6), text(320, 124, 'FA', 20, ACC, 'middle'),
@@ -1374,10 +1528,10 @@ def d_debug():
 
 
 DIAGRAMS = {
-    'analog/amp-small.md': [d_amp_small],
-    'analog/bjt-bias.md': [d_bjt_bias],
+    'analog/amp-small.md': [d_amp_small, d_three_configs],
+    'analog/bjt-bias.md': [d_bjt_loadline, d_bjt_bias],
     'analog/bjt.md': [d_bjt, d_bjt_output],
-    'analog/bridge.md': [d_signal_chain],
+    'analog/bridge.md': [d_signal_chain, d_three_passes],
     'analog/diode-circuit.md': [d_diode_circuit, d_rectify_wave],
     'analog/feedback.md': [d_feedback, d_feedback_topologies],
     'analog/fet.md': [d_fet, d_fet_regions],
@@ -1385,7 +1539,7 @@ DIAGRAMS = {
     'analog/opamp-circuit.md': [d_opamp_circuit, d_integrator_wave],
     'analog/opamp.md': [d_opamp, d_opamp_limits],
     'analog/oscillator.md': [d_oscillator, d_osc_startup],
-    'analog/power.md': [d_power],
+    'analog/power.md': [d_power, d_thermal_chain],
     'analog/semiconductor.md': [d_semiconductor, d_diode_iv],
     'digital/adder.md': [d_adder],
     'digital/bridge.md': [d_signals],
@@ -1399,8 +1553,8 @@ DIAGRAMS = {
     'digital/register.md': [d_register],
     'analog/diff-amp.md': [d_diff_amp, d_diff_cm_dm],
     'analog/freq-response.md': [d_bode, d_cascade_bw],
-    'analog/timer.md': [d_timer555],
-    'analog/regulator.md': [d_regulator],
+    'analog/timer.md': [d_timer555, d_555_astable],
+    'analog/regulator.md': [d_regulator, d_buck_wave],
     'digital/gate-internal.md': [d_cmos],
     'digital/fsm.md': [d_fsm],
     'digital/system.md': [d_system],

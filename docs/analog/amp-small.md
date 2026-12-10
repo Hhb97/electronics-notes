@@ -83,6 +83,65 @@ step: $A_v=-100\times1.5/2.6\approx-57.7$
 answer: 电压放大倍数约 -58，输出反相
 ```
 
+```svg
+caption: 三种组态：区别只在哪个极是公共端
+<svg viewBox="2.4 18.4 736.8 246.6" width="736.8" height="246.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="40" y="56" width="220" height="170" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="150" y="80" font-size="13.5" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">共射</text>
+<path d="M97.9 134 L120 134" stroke="currentColor"/>
+<path d="M120 118.7 L120 149.3" stroke="currentColor" stroke-width="3.1"/>
+<path d="M120 126.3 L137.8 107.7" stroke="currentColor"/>
+<path d="M120 141.7 L137.8 160.3" stroke="currentColor"/>
+<path d="M137.8 160.3 L137.8 160.3" stroke="currentColor"/>
+<path d="M137.8 160.3 L137.8 160.3 L137.8 160.3 Z" fill="currentColor" stroke="none"/>
+<path d="M133.6 154 L126.6 150.5 L132.8 146.3 Z" fill="currentColor" stroke="none"/>
+<path d="M75.9 134 L97.9 134" stroke="var(--accent)"/>
+<text x="71.9" y="138" font-size="11" fill="var(--accent)" stroke="none" text-anchor="end">输入</text>
+<path d="M137.8 107.7 L167.8 95.7" stroke="var(--teal)"/>
+<text x="171.8" y="99.7" font-size="11" fill="var(--teal)" stroke="none">输出</text>
+<path d="M137.8 160.3 L167.8 172.3" stroke="var(--muted)"/>
+<text x="171.8" y="176.3" font-size="11" fill="var(--muted)" stroke="none">公共</text>
+<text x="150" y="212" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">电压增益大，输出反相</text>
+<rect x="270" y="56" width="220" height="170" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="380" y="80" font-size="13.5" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">共集</text>
+<path d="M327.9 134 L350 134" stroke="currentColor"/>
+<path d="M350 118.7 L350 149.3" stroke="currentColor" stroke-width="3.1"/>
+<path d="M350 126.3 L367.9 107.7" stroke="currentColor"/>
+<path d="M350 141.7 L367.9 160.3" stroke="currentColor"/>
+<path d="M367.9 160.3 L367.9 160.3" stroke="currentColor"/>
+<path d="M367.9 160.3 L367.9 160.3 L367.9 160.3 Z" fill="currentColor" stroke="none"/>
+<path d="M363.6 154 L356.6 150.5 L362.8 146.3 Z" fill="currentColor" stroke="none"/>
+<path d="M305.9 134 L327.9 134" stroke="var(--accent)"/>
+<text x="301.9" y="138" font-size="11" fill="var(--accent)" stroke="none" text-anchor="end">输入</text>
+<path d="M367.9 107.7 L397.9 95.7" stroke="var(--muted)"/>
+<text x="401.9" y="99.7" font-size="11" fill="var(--muted)" stroke="none">公共</text>
+<path d="M367.9 160.3 L397.9 172.3" stroke="var(--teal)"/>
+<text x="401.9" y="176.3" font-size="11" fill="var(--teal)" stroke="none">输出</text>
+<text x="380" y="212" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">增益≈1，做缓冲级</text>
+<rect x="500" y="56" width="220" height="170" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="610" y="80" font-size="13.5" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">共基</text>
+<path d="M557.9 134 L580 134" stroke="currentColor"/>
+<path d="M580 118.7 L580 149.3" stroke="currentColor" stroke-width="3.1"/>
+<path d="M580 126.3 L597.9 107.7" stroke="currentColor"/>
+<path d="M580 141.7 L597.9 160.3" stroke="currentColor"/>
+<path d="M597.9 160.3 L597.9 160.3" stroke="currentColor"/>
+<path d="M597.9 160.3 L597.9 160.3 L597.9 160.3 Z" fill="currentColor" stroke="none"/>
+<path d="M593.6 154 L586.6 150.5 L592.8 146.3 Z" fill="currentColor" stroke="none"/>
+<path d="M535.9 134 L557.9 134" stroke="var(--muted)"/>
+<text x="531.9" y="138" font-size="11" fill="var(--muted)" stroke="none" text-anchor="end">公共</text>
+<path d="M597.9 107.7 L627.9 95.7" stroke="var(--teal)"/>
+<text x="631.9" y="99.7" font-size="11" fill="var(--teal)" stroke="none">输出</text>
+<path d="M597.9 160.3 L627.9 172.3" stroke="var(--accent)"/>
+<text x="631.9" y="176.3" font-size="11" fill="var(--accent)" stroke="none">输入</text>
+<text x="610" y="212" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">高频特性好，Ri 小</text>
+<text x="380" y="252" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">「共什么」说的就是哪个极是公共端，输入输出各占剩下两个</text>
+</svg>
+```
+
+组态的名字其实就是答案：**「共什么」说的是哪个极作为输入输出的公共端**，剩下两个极一个当输入、一个当输出。记住这一条，三种组态就不需要死记。
+
+它们的分工也很清楚：共射电压增益大但输出反相，是主力放大级；共集电压增益约等于 1，胜在输入电阻大、输出电阻小，用来做缓冲和输出级；共基输入电阻小、没有密勒效应，高频特性最好，常用在高频和宽带电路里。
+
 ## 三、分析步骤
 
 ```defs

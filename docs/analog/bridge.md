@@ -97,7 +97,58 @@ label: 频率决定该用哪张图
 f=0\ \Rightarrow\ \text{直流通路};\qquad f\ \text{中频}\ \Rightarrow\ \text{交流通路};\qquad f\ \text{极低或极高}\ \Rightarrow\ \text{瞬态}
 ```
 
+```svg
+caption: 三张图的差别：电容当什么
+<svg viewBox="6.4 22.4 753.1 240.6" width="753.1" height="240.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="40" y="56" width="220" height="168" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="150" y="80" font-size="13.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">直流通路</text>
+<path d="M82 118 L104 118" stroke="var(--muted)"/>
+<path d="M105.5 106 L105.5 130" stroke="var(--muted)" stroke-width="2.2"/>
+<path d="M114.5 106 L114.5 130" stroke="var(--muted)" stroke-width="2.2"/>
+<path d="M116 118 L128 118" stroke="var(--muted)"/>
+<path d="M132 118 L164 118" stroke="var(--muted)"/>
+<path d="M164 118 L158 121.3 L158 114.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M174 118 L192 118" stroke="var(--accent)"/>
+<path d="M212 118 L230 118" stroke="var(--accent)"/>
+<text x="150" y="150" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">电容开路、电感短路</text>
+<text x="150" y="174" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle">求 IC、VCE</text>
+<text x="150" y="200" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">f = 0</text>
+<rect x="280" y="56" width="220" height="168" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="390" y="80" font-size="13.5" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">交流通路</text>
+<path d="M322 118 L344 118" stroke="var(--muted)"/>
+<path d="M345.5 106 L345.5 130" stroke="var(--muted)" stroke-width="2.2"/>
+<path d="M354.5 106 L354.5 130" stroke="var(--muted)" stroke-width="2.2"/>
+<path d="M356 118 L368 118" stroke="var(--muted)"/>
+<path d="M372 118 L404 118" stroke="var(--muted)"/>
+<path d="M404 118 L398 121.3 L398 114.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M414 118 L470 118" stroke="var(--teal)" stroke-width="2.4"/>
+<text x="390" y="150" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">电容短路、电源接地</text>
+<text x="390" y="174" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle">求 Av、Ri、Ro</text>
+<text x="390" y="200" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">中频</text>
+<rect x="520" y="56" width="220" height="168" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="630" y="80" font-size="13.5" fill="var(--muted)" stroke="none" text-anchor="middle" font-weight="600">瞬态过程</text>
+<path d="M562 118 L584 118" stroke="var(--muted)"/>
+<path d="M585.5 106 L585.5 130" stroke="var(--muted)" stroke-width="2.2"/>
+<path d="M594.5 106 L594.5 130" stroke="var(--muted)" stroke-width="2.2"/>
+<path d="M596 118 L608 118" stroke="var(--muted)"/>
+<path d="M612 118 L644 118" stroke="var(--muted)"/>
+<path d="M644 118 L638 121.3 L638 114.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M654 118 L676 118" stroke="var(--muted)"/>
+<path d="M677.5 106 L677.5 130" stroke="var(--muted)" stroke-width="2.2"/>
+<path d="M686.5 106 L686.5 130" stroke="var(--muted)" stroke-width="2.2"/>
+<path d="M688 118 L710 118" stroke="var(--muted)"/>
+<text x="630" y="150" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">电容电感都保留</text>
+<text x="630" y="174" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">看波形怎么变</text>
+<text x="630" y="200" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">极低或极高 f</text>
+<text x="380" y="250" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">三张图的差别只有一句话：电容当什么</text>
+</svg>
+```
+
 > 拿到题先问自己一句：题目问的是「能不能放大」「放大多少」还是「波形怎么变」？答案直接决定画哪张图。
+
+为什么是电容说了算？因为电容的阻抗 $1/(j\omega C)$ 完全由频率决定：直流下 $\omega=0$，阻抗无穷大，相当于断开；中频下容抗远小于周围电阻，相当于一根导线；只有在频率极低或极高、容抗和电阻可比时，才必须把它作为储能元件留在方程里。
+
+所以这三张图不是三种「解法」，而是同一个电路在三个频段下的真实样子。
 
 ## 四、自测清单
 

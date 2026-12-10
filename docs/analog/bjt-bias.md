@@ -33,6 +33,41 @@ step: $V_{CEQ}=12-1.89\text{m}\times2\text{k}\approx8.2$V
 answer: Q 点为 $(1.89\text{mA},8.2\text{V})$
 ```
 
+算出来的 Q 点落在哪里，决定了这个放大器能不能用：
+
+```svg
+caption: 负载线上的三个 Q 点与三种结局
+<svg viewBox="26.4 25.7 560 351.3" width="560" height="351.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M100 232 L470 232" stroke="var(--muted)"/>
+<path d="M470 232 L464 235.3 L464 228.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M100 232 L100 48" stroke="var(--muted)"/>
+<path d="M100 48 L103.3 54 L96.7 54 Z" fill="var(--muted)" stroke="none"/>
+<text x="476" y="237" font-size="12" fill="var(--muted)" stroke="none">VCE</text>
+<text x="108" y="50" font-size="12" fill="var(--muted)" stroke="none">IC</text>
+<path d="M120 60 L430 230" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="136" y="54" font-size="11" fill="var(--accent)" stroke="none">直流负载线</text>
+<circle cx="182" cy="94" r="4.2" fill="var(--teal)" stroke="none"/>
+<text x="192" y="86" font-size="11" fill="var(--teal)" stroke="none">Q 偏高</text>
+<circle cx="275" cy="145" r="4.2" fill="var(--accent)" stroke="none"/>
+<text x="285" y="137" font-size="11" fill="var(--accent)" stroke="none">Q 居中</text>
+<circle cx="368" cy="196" r="4.2" fill="var(--muted)" stroke="none"/>
+<text x="378" y="188" font-size="11" fill="var(--muted)" stroke="none">Q 偏低</text>
+<path d="M100 294 L103 289.9 L106 286 L109 282.2 L112 278.7 L115 275.6 L118 273 L121 270.8 L124 269.3 L127 268.3 L130 268 L133 268.3 L136 269.3 L139 270.8 L142 273 L145 275.6 L148 278.7 L151 282.2 L154 286 L157 289.9 L160 294 L163 298.1 L166 302 L169 305.8 L172 308 L175 308 L178 308 L181 308 L184 308 L187 308 L190 308 L193 308 L196 308 L199 308 L202 308 L205 308 L208 308 L211 305.8 L214 302 L217 298.1 L220 294" stroke="var(--teal)" stroke-width="2"/>
+<text x="160" y="336" font-size="11" fill="var(--teal)" stroke="none" text-anchor="middle">饱和失真：削底</text>
+<path d="M250 294 L253 289.9 L256 286 L259 282.2 L262 278.7 L265 275.6 L268 273 L271 270.8 L274 269.3 L277 268.3 L280 268 L283 268.3 L286 269.3 L289 270.8 L292 273 L295 275.6 L298 278.7 L301 282.2 L304 286 L307 289.9 L310 294 L313 298.1 L316 302 L319 305.8 L322 309.3 L325 312.4 L328 315 L331 317.2 L334 318.7 L337 319.7 L340 320 L343 319.7 L346 318.7 L349 317.2 L352 315 L355 312.4 L358 309.3 L361 305.8 L364 302 L367 298.1 L370 294" stroke="var(--accent)" stroke-width="2"/>
+<text x="310" y="336" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle">不失真，摆幅最大</text>
+<path d="M400 294 L403 289.9 L406 286 L409 282.2 L412 280 L415 280 L418 280 L421 280 L424 280 L427 280 L430 280 L433 280 L436 280 L439 280 L442 280 L445 280 L448 280 L451 282.2 L454 286 L457 289.9 L460 294 L463 298.1 L466 302 L469 305.8 L472 309.3 L475 312.4 L478 315 L481 317.2 L484 318.7 L487 319.7 L490 320 L493 319.7 L496 318.7 L499 317.2 L502 315 L505 312.4 L508 309.3 L511 305.8 L514 302 L517 298.1 L520 294" stroke="var(--muted)" stroke-width="2"/>
+<text x="460" y="336" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">截止失真：削顶</text>
+<text x="300" y="364" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">负载线的斜率由 Rc 决定，Q 点落在线上哪里由偏置决定——两回事</text>
+</svg>
+```
+
+**负载线和 Q 点是两件独立的事。** 负载线的位置和斜率只由 $V_{CC}$ 与 $R_C$ 决定，偏置电路决定的是 Q 点落在这条线上的哪一点。
+
+三种落点对应三种结局：Q 点偏高时靠近饱和区，信号负半周先撞上饱和，输出**削底**；Q 点偏低时靠近截止区，正半周先撞上截止，输出**削顶**；只有 Q 点大致居中时，上下才有对称的余量，不失真输出幅度最大。
+
+这就是固定偏置的要害：它的 $I_B$ 由 $V_{CC}$ 和 $R_B$ 定死，而 $I_C=\beta I_B$ 里的 $\beta$ 随温度和个体差异大幅变化，Q 点于是跟着漂——这正是下一节分压偏置要解决的问题。
+
 ## 二、分压偏置电路
 
 ```svg

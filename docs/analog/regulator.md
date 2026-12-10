@@ -123,6 +123,32 @@ answer: 这种情况要用升降压（Buck-Boost）方案；若负载只要 3.0 
 
 ## 三、开关电源：用占空比换效率
 
+```svg
+caption: Buck 的三条波形：开关、电感电流、输出
+<svg viewBox="25.1 2.8 582.8 320.2" width="582.8" height="320.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="70" font-size="12" fill="var(--muted)" stroke="none">开关节点</text>
+<text x="40" y="174" font-size="12" fill="var(--muted)" stroke="none">电感电流</text>
+<text x="40" y="262" font-size="12" fill="var(--muted)" stroke="none">输出电压</text>
+<path d="M140 36 L200 36 L200 96 L290 96 L290 36 L350 36 L350 96 L440 96 L440 36 L500 36 L500 96 L515 96" stroke="var(--muted)" stroke-width="2"/>
+<text x="170" y="26" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle">Ton</text>
+<text x="245" y="26" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">Toff</text>
+<text x="524" y="70" font-size="11" fill="var(--muted)" stroke="none">0 或 Vin</text>
+<path d="M136 169 L515 169" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<path d="M140 186 L200 152 L290 186 L350 152 L440 186 L500 152 L515 158" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="524" y="173" font-size="11" fill="var(--accent)" stroke="none">平均值 = Io</text>
+<path d="M136 258 L515 258" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<path d="M140 261 L200 255 L290 261 L350 255 L440 261 L500 255 L515 257" stroke="var(--teal)" stroke-width="2.2"/>
+<text x="524" y="262" font-size="11" fill="var(--teal)" stroke="none">Vo = D × Vin</text>
+<text x="300" y="310" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">调占空比就是调输出电压；开关只停在「全通」和「全断」两态，所以效率高</text>
+</svg>
+```
+
+开关电源效率高的原因全在第一条波形里：**开关管只停在「全通」和「全断」两个状态**。全通时电流大但压降近乎为零，全断时压降大但电流近乎为零，两种情况下 $I \times V$ 都很小，所以损耗小。串联稳压管子长期工作在放大区，压差和电流同时不为零，差额全变成热。
+
+第二条波形是电感电流：导通时上升、关断时下降，围绕平均值 $I_o$ 做三角波。这个三角波的峰峰值就是**纹波电流**，电感越大、开关频率越高，它越小。
+
+输出电压则由占空比决定，$V_o = D \times V_{in}$。调节就是调 $D$，所以开关电源天然适合做反馈闭环。
+
 降压型（Buck）把能量先存进电感再放出，调整管只工作在饱和与截止两个状态，所以自身几乎不耗功。
 
 ```defs
