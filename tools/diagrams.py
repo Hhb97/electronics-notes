@@ -598,6 +598,109 @@ def d_semiconductor():
     return wrap(640, 264, e)
 
 
+def d_diode_iv():
+    """第二张图：伏安特性曲线，把正向导通、反向截止、反向击穿三段放在一张图里。"""
+    e = []
+    e += arrow(70, 150, 530, 150, MUT, size=6)
+    e += arrow(330, 252, 330, 42, MUT, size=6)
+    e += [text(536, 155, 'V', 12.5, MUT), text(338, 44, 'I', 12.5, MUT)]
+    # 正向：0.7 V 之前几乎不导通，之后电流指数上升
+    e.append(wire([(330, 150), (356, 149), (374, 146), (386, 138), (394, 124),
+                   (400, 104), (405, 80), (409, 56), (412, 44)], ACC, 2.2))
+    # 反向：极小的饱和电流，到击穿电压后急剧下降
+    e.append(wire([(330, 150), (262, 152), (196, 153), (136, 154), (122, 156),
+                   (116, 170), (112, 200), (110, 232)], TEA, 2.2))
+    e += [line(392, 150, 392, 128, MUT, dash='4 4'), text(398, 166, '0.7 V', 11.5, ACC)]
+    e += [line(116, 150, 116, 180, MUT, dash='4 4'), text(108, 142, '击穿电压', 11.5, TEA, 'end')]
+    e += [text(440, 100, '正向导通', 12, ACC),
+          text(222, 186, '反向截止：漏电流只有 μA 级', 11.5, MUT),
+          text(104, 248, '反向击穿', 11.5, TEA, 'middle')]
+    e.append(text(330, 278, '稳压管正是工作在击穿区；普通整流管进到这里就烧了', 12, MUT, 'middle'))
+    return wrap(640, 290, e)
+
+
+def d_bjt_output():
+    """第二张图：输出特性曲线族，直观区分饱和区、放大区与截止区。"""
+    e = []
+    e += arrow(110, 230, 500, 230, MUT, size=6)
+    e += arrow(110, 230, 110, 42, MUT, size=6)
+    e += [text(506, 235, 'VCE', 12, MUT), text(118, 44, 'IC', 12, MUT)]
+    curves = [
+        ([(110, 230), (128, 212), (140, 208), (148, 206), (240, 205), (360, 204), (470, 203)], 'IB1'),
+        ([(110, 230), (132, 188), (150, 178), (162, 176), (250, 174), (365, 172), (470, 170)], 'IB2'),
+        ([(110, 230), (136, 156), (156, 142), (172, 138), (260, 135), (370, 132), (470, 129)], 'IB3'),
+        ([(110, 230), (140, 118), (162, 98), (182, 92), (270, 88), (375, 84), (470, 80)], 'IB4'),
+    ]
+    for pts, label in curves:
+        e.append(wire(pts, ACC))
+        e.append(text(476, pts[-1][1] + 4, label, 11, ACC))
+    # IB = 0 的那条就是截止区的边界
+    e.append(wire([(110, 230), (470, 228)], MUT))
+    e.append(text(476, 220, 'IB=0', 11, MUT))
+    # 饱和区与放大区的分界：各条曲线的拐点连线
+    e.append(wire([(110, 230), (148, 207), (162, 177), (172, 139), (182, 93), (186, 72)],
+                  MUT, dash='5 4'))
+    e += [text(140, 250, '饱和区', 11.5, TEA, 'middle'),
+          text(330, 250, '放大区：IC ≈ β·IB，几乎不随 VCE 变', 11.5, ACC, 'middle'),
+          text(300, 219, '截止区', 11.5, MUT, 'middle')]
+    e.append(text(300, 276, '放大区里曲线近似水平——这就是三极管「恒流」的来源', 12, MUT, 'middle'))
+    return wrap(640, 288, e)
+
+
+def d_fet_regions():
+    """第二张图：输出特性曲线，把 MOS 的两个身份对应到两个工作区。"""
+    e = []
+    e += arrow(110, 220, 480, 220, MUT, size=6)
+    e += arrow(110, 220, 110, 42, MUT, size=6)
+    e += [text(486, 225, 'VDS', 12, MUT), text(118, 44, 'ID', 12, MUT)]
+    curves = [
+        ([(110, 220), (128, 212), (140, 208), (148, 206), (240, 205), (350, 204), (450, 203)], 'VGS 小'),
+        ([(110, 220), (136, 196), (158, 180), (176, 174), (260, 172), (360, 170), (450, 168)], 'VGS ↑'),
+        ([(110, 220), (146, 186), (178, 150), (212, 130), (300, 127), (380, 124), (450, 121)], 'VGS 大'),
+    ]
+    for pts, label in curves:
+        e.append(wire(pts, TEA))
+        e.append(text(456, pts[-1][1] + 4, label, 11, TEA))
+    # 预夹断轨迹：各条曲线的拐点连线
+    e.append(wire([(110, 220), (148, 207), (176, 175), (212, 131), (236, 94), (248, 72)],
+                  MUT, dash='5 4'))
+    e += [text(150, 250, '可变电阻区 → 当开关', 11.5, ACC, 'middle'),
+          text(360, 250, '饱和区 → 当恒流源', 11.5, TEA, 'middle')]
+    e.append(text(290, 278, '同一只 MOS，落在哪个区决定了它扮演什么角色', 12, MUT, 'middle'))
+    return wrap(640, 290, e)
+
+
+def d_rectify_wave():
+    """第二张图：整流与滤波的波形，纹波是电容放电留下的那段斜坡。"""
+    e = []
+    x0, span, period, amp = 120, 384, 192.0, 34.0
+    rows = [(70, '输入', '交流', MUT, ACC),
+            (170, '桥式整流后', '脉动直流', ACC, ACC),
+            (272, '加电容滤波', '带纹波的直流', TEA, TEA)]
+    for y0, left, right, color, _ in rows:
+        e.append(line(114, y0, x0 + span + 4, y0, MUT, dash='4 4'))
+        e.append(text(40, y0 + 4, left, 12, MUT))
+        e.append(text(x0 + span + 14, y0 + 4, right, 11.5, color))
+    # 输入正弦
+    e.append(wire([(x0 + i * 4, 70 - amp * math.sin(2 * math.pi * i * 4 / period))
+                   for i in range(span // 4 + 1)], MUT, 2.0))
+    # 全波整流：取绝对值
+    e.append(wire([(x0 + i * 4, 170 - amp * abs(math.sin(2 * math.pi * i * 4 / period)))
+                   for i in range(span // 4 + 1)], ACC, 2.2))
+    # 电容滤波：峰值保持 + 缓慢放电
+    pts, held = [], 0.0
+    for i in range(span // 4 + 1):
+        s = abs(math.sin(2 * math.pi * i * 4 / period))
+        held = max(s, held - 0.030)
+        pts.append((x0 + i * 4, 272 - amp * held))
+    e.append(wire(pts, TEA, 2.2))
+    # 纹波标注
+    e += [line(452, 272 - amp, 452, 272 - amp * 0.60, MUT, dash='3 3'),
+          text(452, 272 - amp - 10, '纹波', 11, TEA, 'middle')]
+    e.append(text(300, 322, 'C 越大、负载越轻，纹波越小——代价是开机浪涌电流越大', 12, MUT, 'middle'))
+    return wrap(640, 334, e)
+
+
 def d_adder():
     e = []
     e += [rect(250, 70, 140, 120, ACC, rx=6), text(320, 124, 'FA', 20, ACC, 'middle'),
@@ -1114,17 +1217,17 @@ def d_debug():
 DIAGRAMS = {
     'analog/amp-small.md': [d_amp_small],
     'analog/bjt-bias.md': [d_bjt_bias],
-    'analog/bjt.md': [d_bjt],
+    'analog/bjt.md': [d_bjt, d_bjt_output],
     'analog/bridge.md': [d_signal_chain],
-    'analog/diode-circuit.md': [d_diode_circuit],
+    'analog/diode-circuit.md': [d_diode_circuit, d_rectify_wave],
     'analog/feedback.md': [d_feedback],
-    'analog/fet.md': [d_fet],
+    'analog/fet.md': [d_fet, d_fet_regions],
     'analog/filter.md': [d_filter],
     'analog/opamp-circuit.md': [d_opamp_circuit],
     'analog/opamp.md': [d_opamp],
     'analog/oscillator.md': [d_oscillator],
     'analog/power.md': [d_power],
-    'analog/semiconductor.md': [d_semiconductor],
+    'analog/semiconductor.md': [d_semiconductor, d_diode_iv],
     'digital/adder.md': [d_adder],
     'digital/bridge.md': [d_signals],
     'digital/combinational.md': [d_combinational],

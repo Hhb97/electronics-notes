@@ -92,6 +92,36 @@ answer: $A_v=-1\text{mS}\times5\text{k}\Omega=-5$
 
 场效应管不只是「另一种三极管」。在实际电路里它更常以两种身份出现：开关和恒流源。这两个用法几乎覆盖了 MOS 的全部工程场景。
 
+这两个身份其实对应输出特性上的两个区：
+
+```svg
+caption: 两个工作区，对应 MOS 的两种用法
+<svg viewBox="20.7 20.4 560 270.6" width="560" height="270.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M110 220 L480 220" stroke="var(--muted)"/>
+<path d="M480 220 L474 223.3 L474 216.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M110 220 L110 42" stroke="var(--muted)"/>
+<path d="M110 42 L113.3 48 L106.7 48 Z" fill="var(--muted)" stroke="none"/>
+<text x="486" y="225" font-size="12" fill="var(--muted)" stroke="none">VDS</text>
+<text x="118" y="44" font-size="12" fill="var(--muted)" stroke="none">ID</text>
+<path d="M110 220 L128 212 L140 208 L148 206 L240 205 L350 204 L450 203" stroke="var(--teal)"/>
+<text x="456" y="207" font-size="11" fill="var(--teal)" stroke="none">VGS 小</text>
+<path d="M110 220 L136 196 L158 180 L176 174 L260 172 L360 170 L450 168" stroke="var(--teal)"/>
+<text x="456" y="172" font-size="11" fill="var(--teal)" stroke="none">VGS ↑</text>
+<path d="M110 220 L146 186 L178 150 L212 130 L300 127 L380 124 L450 121" stroke="var(--teal)"/>
+<text x="456" y="125" font-size="11" fill="var(--teal)" stroke="none">VGS 大</text>
+<path d="M110 220 L148 207 L176 175 L212 131 L236 94 L248 72" stroke="var(--muted)" stroke-dasharray="5 4"/>
+<text x="150" y="250" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle">可变电阻区 → 当开关</text>
+<text x="360" y="250" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle">饱和区 → 当恒流源</text>
+<text x="290" y="278" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">同一只 MOS，落在哪个区决定了它扮演什么角色</text>
+</svg>
+```
+
+**作开关时走左边的可变电阻区。** 栅压拉满，管子落在靠近原点的陡峭段，$V_{DS}$ 很小、等效电阻只有几十毫欧，功耗 $I_D^2R_{DS(on)}$ 也就很低。开关管的数据手册主推 $R_{DS(on)}$ 就是这个道理。
+
+**作恒流源时走右边的饱和区。** 曲线在这里近似水平，$I_D$ 几乎只由 $V_{GS}$ 决定而与 $V_{DS}$ 无关，所以能当偏置电流源或有源负载用。
+
+最怕的是落在两个区中间：开关没完全导通，$V_{DS}$ 和 $I_D$ 同时都不小，功耗瞬间上去——这就是开关管栅极驱动不足时会发烫甚至烧毁的原因。
+
 ```defs
 方法 | 作开关 | 栅压足够高时 $R_{DS(on)}$ 只有几十毫欧，等效为一根导线；栅压为 0 时等效为断开
 方法 | 作恒流源 | 栅极电压固定、源极串电阻，$I_D$ 由 $V_{GS}$ 决定而与负载无关，可做偏置电流或有源负载

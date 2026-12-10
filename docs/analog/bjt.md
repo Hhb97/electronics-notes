@@ -87,6 +87,41 @@ step: $V_{CE}$ 很小，接近饱和压降 $V_{CE(sat)}\approx0.3$V
 answer: 管子工作在饱和区
 ```
 
+```svg
+caption: 输出特性曲线族：三个区一眼可辨
+<svg viewBox="36 18.7 560 270.3" width="560" height="270.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M110 230 L500 230" stroke="var(--muted)"/>
+<path d="M500 230 L494 233.3 L494 226.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M110 230 L110 42" stroke="var(--muted)"/>
+<path d="M110 42 L113.3 48 L106.7 48 Z" fill="var(--muted)" stroke="none"/>
+<text x="506" y="235" font-size="12" fill="var(--muted)" stroke="none">VCE</text>
+<text x="118" y="44" font-size="12" fill="var(--muted)" stroke="none">IC</text>
+<path d="M110 230 L128 212 L140 208 L148 206 L240 205 L360 204 L470 203" stroke="var(--accent)"/>
+<text x="476" y="207" font-size="11" fill="var(--accent)" stroke="none">IB1</text>
+<path d="M110 230 L132 188 L150 178 L162 176 L250 174 L365 172 L470 170" stroke="var(--accent)"/>
+<text x="476" y="174" font-size="11" fill="var(--accent)" stroke="none">IB2</text>
+<path d="M110 230 L136 156 L156 142 L172 138 L260 135 L370 132 L470 129" stroke="var(--accent)"/>
+<text x="476" y="133" font-size="11" fill="var(--accent)" stroke="none">IB3</text>
+<path d="M110 230 L140 118 L162 98 L182 92 L270 88 L375 84 L470 80" stroke="var(--accent)"/>
+<text x="476" y="84" font-size="11" fill="var(--accent)" stroke="none">IB4</text>
+<path d="M110 230 L470 228" stroke="var(--muted)"/>
+<text x="476" y="220" font-size="11" fill="var(--muted)" stroke="none">IB=0</text>
+<path d="M110 230 L148 207 L162 177 L172 139 L182 93 L186 72" stroke="var(--muted)" stroke-dasharray="5 4"/>
+<text x="140" y="250" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle">饱和区</text>
+<text x="330" y="250" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle">放大区：IC ≈ β·IB，几乎不随 VCE 变</text>
+<text x="300" y="219" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">截止区</text>
+<text x="300" y="276" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">放大区里曲线近似水平——这就是三极管「恒流」的来源</text>
+</svg>
+```
+
+这张图把三个区的判据从「记条件」变成了「看位置」：
+
+- **放大区**是中间那片近似水平的区域。曲线水平意味着 $I_C$ 几乎不随 $V_{CE}$ 变，只由 $I_B$ 决定——这正是三极管能当**受控恒流源**用的原因。
+- **饱和区**是左边那条虚线以左的陡峭部分。$V_{CE}$ 已经压到很低，再加大 $I_B$ 也抬不动 $I_C$。
+- **截止区**是贴着横轴的那条线，$I_B=0$，只剩极小的穿透电流。
+
+数字电路只用最左和最下两块（饱和=导通、截止=断开），模拟放大电路则要想办法把 Q 点稳稳摁在中间那片水平区里。
+
 ## 三、三种组态
 
 ```defs

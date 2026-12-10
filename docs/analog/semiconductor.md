@@ -88,6 +88,34 @@ answer: 正向偏置，硅二极管导通后压降约 0.7V
 注意 | 反向饱和电流 | 反偏时仍有很小的电流，随温度升高明显增大
 ```
 
+把这些参数画到一条曲线上，三个工作区的关系就清楚了：
+
+```svg
+caption: 二极管伏安特性：导通、截止、击穿三段
+<svg viewBox="24.5 19.5 560 271.5" width="560" height="271.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M70 150 L530 150" stroke="var(--muted)"/>
+<path d="M530 150 L524 153.3 L524 146.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M330 252 L330 42" stroke="var(--muted)"/>
+<path d="M330 42 L333.3 48 L326.7 48 Z" fill="var(--muted)" stroke="none"/>
+<text x="536" y="155" font-size="12.5" fill="var(--muted)" stroke="none">V</text>
+<text x="338" y="44" font-size="12.5" fill="var(--muted)" stroke="none">I</text>
+<path d="M330 150 L356 149 L374 146 L386 138 L394 124 L400 104 L405 80 L409 56 L412 44" stroke="var(--accent)" stroke-width="2.2"/>
+<path d="M330 150 L262 152 L196 153 L136 154 L122 156 L116 170 L112 200 L110 232" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M392 150 L392 128" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="398" y="166" font-size="11.5" fill="var(--accent)" stroke="none">0.7 V</text>
+<path d="M116 150 L116 180" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="108" y="142" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="end">击穿电压</text>
+<text x="440" y="100" font-size="12" fill="var(--accent)" stroke="none">正向导通</text>
+<text x="222" y="186" font-size="11.5" fill="var(--muted)" stroke="none">反向截止：漏电流只有 μA 级</text>
+<text x="104" y="248" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle">反向击穿</text>
+<text x="330" y="278" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">稳压管正是工作在击穿区；普通整流管进到这里就烧了</text>
+</svg>
+```
+
+注意横轴正负两侧的尺度完全不同：正向几百毫伏就能过几十毫安，反向几十伏也只漏几微安。**所谓「单向导电」，是这个量级差异的通俗说法，而不是反向真的一点不通。**
+
+曲线最左边那段陡降是击穿。普通整流管进到这里就烧了，而稳压管恰恰被设计成长期工作在击穿区——同一段曲线，一个是故障，一个是用法。
+
 > [!CAUTION] 理想模型 vs 恒压降模型
 > 粗略分析可用理想模型（导通压降为 0）；精确一点用恒压降模型（硅管 0.7V）。考试要看题目指定哪种。
 
