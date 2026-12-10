@@ -1014,6 +1014,239 @@ def d_three_passes():
     return wrap(760, 262, e)
 
 
+def _nand(x, y, h=44, color=ACC):
+    """与非门 = 与门 + 输出端小圆圈。返回 (元素, 输出点 x)。"""
+    r = h / 2.0
+    els = and_gate(x, y, h, color)
+    out = x + 22 + r
+    els.append('<circle cx="%s" cy="%s" r="6" stroke="%s" fill="%s"/>'
+               % (n(out + 6), n(y), color, SURF))
+    return els, out + 12
+
+
+def d_number_bases():
+    """数制转换：同一个数的四种写法，以及二进制按四位分组转十六进制。"""
+    e = []
+    e.append(text(40, 76, '同一个数', 12, MUT))
+    for x, w, s, color in ((150, 150, '十进制 45', MUT), (320, 180, '二进制 101101', ACC),
+                           (520, 140, '八进制 55', MUT), (680, 160, '十六进制 2D', TEA)):
+        e.append(rect(x, 56, w, 38, color, fill=SURF))
+        e.append(text(x + w / 2, 80, s, 12.5, color, 'middle'))
+    e.append(text(40, 146, '分组法', 12, MUT))
+    bits = '00101101'
+    for i, b in enumerate(bits):
+        x = 150 + i * 38 + (32 if i >= 4 else 0)
+        e.append(rect(x, 122, 34, 40, ACC if i < 2 else CUR, fill=SOFT_A if i < 2 else SURF))
+        e.append(text(x + 17, 147, b, 13, CUR, 'middle'))
+    e.append('<rect x="146" y="118" width="156" height="48" rx="6" fill="none" '
+             'stroke="%s" stroke-dasharray="5 4"/>' % MUT)
+    e.append('<rect x="326" y="118" width="156" height="48" rx="6" fill="none" '
+             'stroke="%s" stroke-dasharray="5 4"/>' % MUT)
+    for cx, ch in ((224, '2'), (404, 'D')):
+        e += arrow(cx, 168, cx, 186, MUT, size=6)
+        e.append(text(cx, 208, ch, 16, TEA, 'middle', weight='600'))
+    e.append(text(150, 106, '左侧补零', 11, ACC))
+    e.append(text(420, 244, '整数侧从右往左四位一组，不足补零；八进制同理，只是三位一组',
+                  12, MUT, 'middle'))
+    return wrap(860, 256, e)
+
+
+def d_twos_complement_ring():
+    """4 位补码排成一个环：加法就是顺时针走，跨过接缝就是溢出。"""
+    e = []
+    cx, cy, r = 300, 160, 96
+    for i in range(16):
+        a = math.radians(-90 + i * 22.5)
+        ca, sa = math.cos(a), math.sin(a)
+        e.append(line(cx + r * ca, cy + r * sa, cx + (r + 9) * ca, cy + (r + 9) * sa, MUT))
+        val = i if i <= 7 else i - 16
+        e.append(text(cx + (r + 26) * ca, cy + (r + 26) * sa + 4,
+                      str(val), 11, ACC if val >= 0 else TEA, 'middle'))
+    e.append('<circle cx="%s" cy="%s" r="%s" stroke="%s" fill="none"/>' % (cx, cy, r, MUT))
+    e += [text(cx, 152, '4 位补码', 13, CUR, 'middle', weight='600'),
+          text(cx, 176, '−8 ~ +7', 11.5, MUT, 'middle')]
+    # +7 与 −8 之间的接缝
+    ab = math.radians(78.75)
+    cb, sb = math.cos(ab), math.sin(ab)
+    e.append(line(cx + (r - 20) * cb, cy + (r - 20) * sb,
+                  cx + (r + 20) * cb, cy + (r + 20) * sb, TEA, 3.0))
+    e.append(line(cx + (r + 20) * cb, cy + (r + 20) * sb, 348, 288, TEA))
+    e.append(text(354, 292, '+7 / −8 接缝', 11.5, TEA))
+    # 5 + 4：顺时针走四格，落到 −7
+    arc = []
+    for k in range(0, 91, 6):
+        a = math.radians(22.5 + k)
+        arc.append((cx + 70 * math.cos(a), cy + 70 * math.sin(a)))
+    e.append(wire(arc, ACC, 2.2))
+    e.append(head(arc[-1][0], arc[-1][1], 202, ACC, 8))
+    e.append(text(cx, 318, '加法就是沿圆周顺时针走：5 + 4 走了四格，落到 −7', 12, MUT, 'middle'))
+    e.append(text(cx, 342, '溢出看的是有没有跨过这条接缝，和最高位有没有进位是两回事',
+                  11.5, MUT, 'middle'))
+    return wrap(640, 354, e)
+
+
+def d_nand_universal():
+    """与非门是完备集：只用它就能搭出非、与、或。"""
+    e = []
+    # ① 非门：两个输入接在一起
+    e.append(text(40, 76, '① 非门', 12, MUT))
+    e += [line(130, 72, 170, 72, ACC), dot(170, 72, ACC),
+          line(170, 72, 180, 58, ACC), line(170, 72, 180, 86, ACC),
+          text(126, 76, 'A', 12, ACC, 'end')]
+    els, out = _nand(180, 72, 44, CUR)
+    e += els
+    e += [line(out, 72, out + 50, 72, TEA), text(out + 56, 76, '= 非 A', 12, TEA)]
+    # ② 与门：与非再取非
+    e.append(text(40, 164, '② 与门', 12, MUT))
+    e += [line(130, 148, 180, 148, ACC), line(130, 172, 180, 172, ACC),
+          text(126, 152, 'A', 12, ACC, 'end'), text(126, 176, 'B', 12, ACC, 'end')]
+    els, out1 = _nand(180, 160, 44, CUR)
+    e += els
+    e += [line(out1, 160, out1 + 20, 160, CUR), dot(out1 + 20, 160, CUR),
+          line(out1 + 20, 160, out1 + 30, 146, CUR), line(out1 + 20, 160, out1 + 30, 174, CUR)]
+    els, out2 = _nand(out1 + 30, 160, 44, CUR)
+    e += els
+    e += [line(out2, 160, out2 + 50, 160, TEA), text(out2 + 56, 164, '= A · B', 12, TEA)]
+    # ③ 或门：两个输入各自取非，再与非
+    e.append(text(40, 254, '③ 或门', 12, MUT))
+    for y, lab in ((228, 'A'), (278, 'B')):
+        e += [line(130, y, 152, y, ACC), dot(152, y, ACC),
+              line(152, y, 162, y - 10, ACC), line(152, y, 162, y + 10, ACC),
+              text(126, y + 4, lab, 12, ACC, 'end')]
+        els, o = _nand(162, y, 34, CUR)
+        e += els
+        e.append(line(o, y, 250, y, CUR))
+    els, out3 = _nand(250, 253, 60, CUR)
+    e += els
+    e += [line(out3, 253, out3 + 50, 253, TEA), text(out3 + 56, 257, '= A + B', 12, TEA)]
+    e.append(text(330, 330, '与非门是完备集：只靠它就能搭出全部逻辑，这也是 74 系列大量用它的原因',
+                  12, MUT, 'middle'))
+    return wrap(700, 342, e)
+
+
+def d_logic_levels():
+    """TTL 与 CMOS 的电平区间：中间那段缺口就是必须加上拉的原因。"""
+    e = []
+
+    def yv(v):
+        return 250 - v * 38.0
+
+    e.append(line(80, yv(5), 80, yv(0), MUT))
+    for v in range(6):
+        e += [line(76, yv(v), 80, yv(v), MUT),
+              text(72, yv(v) + 4, '%dV' % v, 10.5, MUT, 'end')]
+    cols = [(110, 'TTL 输出', (5, 2.4), (0.4, 0)),
+            (240, 'TTL 输入', (5, 2.0), (0.8, 0)),
+            (400, 'CMOS 输出', (5, 4.44), (0.5, 0)),
+            (530, 'CMOS 输入', (5, 3.5), (1.5, 0))]
+    for x, title, hi, lo in cols:
+        e.append(text(x + 45, 44, title, 11.5, MUT, 'middle'))
+        e.append(rect(x, yv(hi[0]), 90, yv(hi[1]) - yv(hi[0]), ACC, rx=4, fill=SOFT_A))
+        e.append(rect(x, yv(lo[0]), 90, yv(lo[1]) - yv(lo[0]), TEA, rx=4, fill=SOFT_T))
+    e += [line(200, yv(2.4), 648, yv(2.4), MUT, dash='3 3'),
+          line(620, yv(3.5), 648, yv(3.5), MUT, dash='3 3'),
+          line(648, yv(2.4), 648, yv(3.5), TEA, 3.0),
+          text(656, (yv(2.4) + yv(3.5)) / 2 + 4, '差这一段', 11, TEA)]
+    e.append(text(360, 282, 'TTL 输出高电平最低只有 2.4 V，CMOS 却要 3.5 V 才认作高',
+                  12, ACC, 'middle'))
+    e.append(text(360, 304, '所以 TTL 驱动 CMOS 要加上拉电阻；反过来 CMOS 驱动 TTL 没问题',
+                  12, MUT, 'middle'))
+    return wrap(760, 316, e)
+
+
+def d_hazard_wave():
+    """竞争冒险：同一信号走两条延迟不同的路径，交界处冒出毛刺。"""
+    e = []
+    e += [text(40, 80, 'A', 12, MUT), text(40, 160, '非 A', 12, MUT),
+          text(40, 240, 'F = A · 非 A', 12, MUT)]
+    e.append(wire([(130, 96), (250, 96), (250, 56), (490, 56)], ACC, 2.2))
+    e.append(wire([(130, 136), (280, 136), (280, 176), (490, 176)], TEA, 2.2))
+    e.append(wire([(130, 256), (250, 256), (250, 216), (280, 216), (280, 256), (490, 256)],
+                  MUT, 2.2))
+    e += [line(250, 196, 280, 196, TEA), text(265, 192, '门延迟', 11, TEA, 'middle'),
+          text(292, 222, '毛刺', 11, TEA)]
+    e.append(text(300, 296, '理论上 A · 非A 恒等于 0，但两条路径延迟不同，交界处会冒出一个毛刺',
+                  12, MUT, 'middle'))
+    e.append(text(300, 318, '消除办法：补冗余项、加滤波，或者改用同步时序让毛刺落在采样时刻之外',
+                  11.5, MUT, 'middle'))
+    return wrap(640, 330, e)
+
+
+def d_carry_delay():
+    """行波进位的延迟一级级累加，超前进位用更多门换恒定延迟。"""
+    e = []
+    e.append(text(40, 102, '行波进位', 12, MUT))
+    xs = [140, 290, 440, 590]
+    e += arrow(100, 98, 140, 98, MUT, size=6)
+    for i, x in enumerate(xs):
+        e.append(rect(x, 70, 110, 56, ACC, fill=SOFT_A))
+        e.append(text(x + 55, 102, 'FA%d' % i, 13, ACC, 'middle'))
+        e.append(text(x + 55, 152, '%dΔ' % (2 * (i + 1)), 12, TEA, 'middle'))
+        if i < 3:
+            e += arrow(x + 110, 98, x + 150, 98, MUT, size=6)
+    e += arrow(700, 98, 736, 98, MUT, size=6)
+    e.append(text(420, 182, '进位要一级一级往上传：4 位要 8Δ，32 位就是 64Δ', 12, MUT, 'middle'))
+    e.append(text(40, 222, '超前进位', 12, MUT))
+    e.append(rect(140, 198, 560, 46, TEA, fill=SOFT_T))
+    e.append(text(420, 226, '由 A、B 并行算出所有进位，4 位只要 3Δ', 12.5, TEA, 'middle'))
+    e.append(text(420, 276, '行波进位的延迟随位数线性增长，超前进位用更多的门换来几乎恒定的延迟',
+                  12, MUT, 'middle'))
+    return wrap(800, 288, e)
+
+
+def d_mux():
+    """4 选 1 数据选择器：选择端决定哪一路数据被接到输出。"""
+    e = []
+    e.append('<path d="M200 76 L200 224 L286 196 L286 104 Z" stroke="%s" fill="%s"/>'
+             % (ACC, SOFT_A))
+    e.append(text(243, 154, '4 选 1', 12, ACC, 'middle'))
+    for k in range(4):
+        y = 106 + k * 30
+        e.append(line(130, y, 200, y, CUR))
+        e.append(text(126, y + 4, 'D%d' % k, 11.5, CUR, 'end'))
+    e += [line(286, 150, 350, 150, TEA), text(356, 154, 'Y', 12.5, TEA)]
+    for x, lab in ((222, 'S1'), (258, 'S0')):
+        e.append(line(x, 224, x, 258, ACC))
+        e.append(text(x, 276, lab, 11, ACC, 'middle'))
+    for k in range(4):
+        e.append(text(400, 110 + k * 24, 'S1S0 = %s → Y = D%d' % (format(k, '02b'), k),
+                      11.5, MUT))
+    e.append(text(320, 318, '选择端有 n 位就能选 2ⁿ 路，它本质上是一个受控的多路开关',
+                  12, MUT, 'middle'))
+    e.append(text(320, 340, '把 D 端直接接 0 或 1，一个选择器就能实现任意 n 变量逻辑函数',
+                  11.5, MUT, 'middle'))
+    return wrap(640, 352, e)
+
+
+def d_quantize():
+    """量化误差：阶梯逼近连续波形，差值就是代价。"""
+    e = []
+    e.append(text(40, 164, '模拟信号', 12, MUT))
+    e.append(text(40, 304, '量化误差', 12, MUT))
+    levels = [90 + k * 20 for k in range(8)]
+    for ly in levels:
+        e.append(line(126, ly, 524, ly, MUT, dash='2 5'))
+    e.append(text(530, 94, '量化级', 11, MUT))
+
+    def f(x):
+        return 160 - 65 * math.sin(2 * math.pi * (x - 130) / 260.0)
+
+    e.append(wire([(x, f(x)) for x in range(130, 521, 4)], ACC, 2.0))
+    steps, errs = [], []
+    for s in range(130, 521, 30):
+        q = min(levels, key=lambda ly: abs(ly - f(s + 15)))
+        steps += [(s, q), (min(s + 30, 520), q)]
+        errs += [(s, 300 + (q - f(s + 15)) * 1.6), (min(s + 30, 520), 300 + (q - f(s + 15)) * 1.6)]
+    e.append(wire(steps, TEA, 2.2))
+    e.append(line(126, 300, 524, 300, MUT, dash='4 4'))
+    e.append(wire(errs, MUT, 1.8))
+    e.append(text(320, 348, '量化误差最大是半个刻度：位数每加 1 位，误差减半、信噪比约升 6 dB',
+                  12, MUT, 'middle'))
+    e.append(text(320, 370, '这是模数转换的第一笔代价，采样率则决定了能还原多高的频率',
+                  11.5, MUT, 'middle'))
+    return wrap(640, 382, e)
+
+
 def d_adder():
     e = []
     e += [rect(250, 70, 140, 120, ACC, rx=6), text(320, 124, 'FA', 20, ACC, 'middle'),
@@ -1541,13 +1774,13 @@ DIAGRAMS = {
     'analog/oscillator.md': [d_oscillator, d_osc_startup],
     'analog/power.md': [d_power, d_thermal_chain],
     'analog/semiconductor.md': [d_semiconductor, d_diode_iv],
-    'digital/adder.md': [d_adder],
-    'digital/bridge.md': [d_signals],
-    'digital/combinational.md': [d_combinational],
+    'digital/adder.md': [d_adder, d_carry_delay],
+    'digital/bridge.md': [d_signals, d_quantize],
+    'digital/combinational.md': [d_combinational, d_hazard_wave],
     'digital/counter.md': [d_counter],
-    'digital/encoder.md': [d_decoder],
+    'digital/encoder.md': [d_decoder, d_mux],
     'digital/latch.md': [d_latch],
-    'digital/logic-gate.md': [d_gates],
+    'digital/logic-gate.md': [d_gates, d_nand_universal],
     'digital/memory.md': [d_memory],
     'digital/pld.md': [d_pld],
     'digital/register.md': [d_register],
@@ -1555,7 +1788,7 @@ DIAGRAMS = {
     'analog/freq-response.md': [d_bode, d_cascade_bw],
     'analog/timer.md': [d_timer555, d_555_astable],
     'analog/regulator.md': [d_regulator, d_buck_wave],
-    'digital/gate-internal.md': [d_cmos],
+    'digital/gate-internal.md': [d_cmos, d_logic_levels],
     'digital/fsm.md': [d_fsm],
     'digital/system.md': [d_system],
     'mixed/adc-dac.md': [d_adc],
@@ -1564,6 +1797,7 @@ DIAGRAMS = {
     'mixed/debug.md': [d_debug],
     'digital/sequential.md': [d_sequential],
     'digital/timing.md': [d_timing],
+    'digital/number.md': [d_number_bases, d_twos_complement_ring],
 }
 
 

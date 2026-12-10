@@ -108,6 +108,36 @@ label: 4 选 1 数据选择器
 Y=\overline{A_1A_0}D_0+\overline{A_1}A_0D_1+A_1\overline{A_0}D_2+A_1A_0D_3
 ```
 
+```svg
+caption: 4 选 1 数据选择器
+<svg viewBox="34.5 59.2 560 293.7" width="560" height="293.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M200 76 L200 224 L286 196 L286 104 Z" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="243" y="154" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">4 选 1</text>
+<path d="M130 106 L200 106" stroke="currentColor"/>
+<text x="126" y="110" font-size="11.5" fill="currentColor" stroke="none" text-anchor="end">D0</text>
+<path d="M130 136 L200 136" stroke="currentColor"/>
+<text x="126" y="140" font-size="11.5" fill="currentColor" stroke="none" text-anchor="end">D1</text>
+<path d="M130 166 L200 166" stroke="currentColor"/>
+<text x="126" y="170" font-size="11.5" fill="currentColor" stroke="none" text-anchor="end">D2</text>
+<path d="M130 196 L200 196" stroke="currentColor"/>
+<text x="126" y="200" font-size="11.5" fill="currentColor" stroke="none" text-anchor="end">D3</text>
+<path d="M286 150 L350 150" stroke="var(--teal)"/>
+<text x="356" y="154" font-size="12.5" fill="var(--teal)" stroke="none">Y</text>
+<path d="M222 224 L222 258" stroke="var(--accent)"/>
+<text x="222" y="276" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle">S1</text>
+<path d="M258 224 L258 258" stroke="var(--accent)"/>
+<text x="258" y="276" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle">S0</text>
+<text x="400" y="110" font-size="11.5" fill="var(--muted)" stroke="none">S1S0 = 00 → Y = D0</text>
+<text x="400" y="134" font-size="11.5" fill="var(--muted)" stroke="none">S1S0 = 01 → Y = D1</text>
+<text x="400" y="158" font-size="11.5" fill="var(--muted)" stroke="none">S1S0 = 10 → Y = D2</text>
+<text x="400" y="182" font-size="11.5" fill="var(--muted)" stroke="none">S1S0 = 11 → Y = D3</text>
+<text x="320" y="318" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">选择端有 n 位就能选 2ⁿ 路，它本质上是一个受控的多路开关</text>
+<text x="320" y="340" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">把 D 端直接接 0 或 1，一个选择器就能实现任意 n 变量逻辑函数</text>
+</svg>
+```
+
+选择器可以看成一个**受控的多路开关**：$n$ 位地址能从 $2^n$ 路里挑一路接到输出。它和译码器正好是一对——译码器把地址展开成多根独占的输出线，选择器把多路输入收敛成一根。
+
 > [!TIP] 选择器做逻辑函数的技巧
 > 把 n 个变量接地址端，剩余一个变量接数据端（接 0、1、原变量或反变量），能省掉很多门。
 

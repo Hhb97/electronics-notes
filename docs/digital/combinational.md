@@ -84,8 +84,29 @@ answer: 化简后 $Y=A\oplus B\oplus C$
 注意 | 消除方法 | 加冗余项、加滤波电容或改用同步设计
 ```
 
+```svg
+caption: 两条路径延迟不同，交界处冒出毛刺
+<svg viewBox="-13 41.8 560 289" width="560" height="289" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="80" font-size="12" fill="var(--muted)" stroke="none">A</text>
+<text x="40" y="160" font-size="12" fill="var(--muted)" stroke="none">非 A</text>
+<text x="40" y="240" font-size="12" fill="var(--muted)" stroke="none">F = A · 非 A</text>
+<path d="M130 96 L250 96 L250 56 L490 56" stroke="var(--accent)" stroke-width="2.2"/>
+<path d="M130 136 L280 136 L280 176 L490 176" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M130 256 L250 256 L250 216 L280 216 L280 256 L490 256" stroke="var(--muted)" stroke-width="2.2"/>
+<path d="M250 196 L280 196" stroke="var(--teal)"/>
+<text x="265" y="192" font-size="11" fill="var(--teal)" stroke="none" text-anchor="middle">门延迟</text>
+<text x="292" y="222" font-size="11" fill="var(--teal)" stroke="none">毛刺</text>
+<text x="300" y="296" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">理论上 A · 非A 恒等于 0，但两条路径延迟不同，交界处会冒出一个毛刺</text>
+<text x="300" y="318" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">消除办法：补冗余项、加滤波，或者改用同步时序让毛刺落在采样时刻之外</text>
+</svg>
+```
+
+毛刺的来源就是这张图：同一个 A 走「直通」和「经过非门」两条路，后者慢了一个门延迟。在这段时间差里，A 和非 A **同时为高**，于是 $F=A\cdot\bar A$ 短暂地等于 1，尽管按真值表它应该恒为 0。
+
 > [!CAUTION] 真值表正确不代表实际电路无毛刺
 > 组合逻辑的稳态输出对，但切换瞬间可能有窄脉冲。时序电路要特别小心。
+
+要不要管它，取决于下游怎么用：接到纯组合逻辑后面通常无所谓，稳定后结果就对了；但接到触发器的时钟端或异步清零端，一个毛刺就足以让状态机跳到错误状态。这也是为什么**时钟信号绝不能由组合逻辑产生**。
 
 ## 四、卡诺图与无关项
 

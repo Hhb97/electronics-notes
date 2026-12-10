@@ -99,6 +99,63 @@ answer: $Y=A+B$，门电路数量显著减少
 
 ## 四、用与非门实现任意逻辑
 
+```svg
+caption: 只用与非门搭出非、与、或
+<svg viewBox="-2.9 21.3 560 321.7" width="560" height="321.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="76" font-size="12" fill="var(--muted)" stroke="none">① 非门</text>
+<path d="M130 72 L170 72" stroke="var(--accent)"/>
+<circle cx="170" cy="72" r="3.4" fill="var(--accent)" stroke="none"/>
+<path d="M170 72 L180 58" stroke="var(--accent)"/>
+<path d="M170 72 L180 86" stroke="var(--accent)"/>
+<text x="126" y="76" font-size="12" fill="var(--accent)" stroke="none" text-anchor="end">A</text>
+<path d="M180 50 H202 A22 22 0 0 1 202 94 H180 Z" stroke="currentColor" fill="var(--surface)"/>
+<circle cx="230" cy="72" r="6" stroke="currentColor" fill="var(--surface)"/>
+<path d="M236 72 L286 72" stroke="var(--teal)"/>
+<text x="292" y="76" font-size="12" fill="var(--teal)" stroke="none">= 非 A</text>
+<text x="40" y="164" font-size="12" fill="var(--muted)" stroke="none">② 与门</text>
+<path d="M130 148 L180 148" stroke="var(--accent)"/>
+<path d="M130 172 L180 172" stroke="var(--accent)"/>
+<text x="126" y="152" font-size="12" fill="var(--accent)" stroke="none" text-anchor="end">A</text>
+<text x="126" y="176" font-size="12" fill="var(--accent)" stroke="none" text-anchor="end">B</text>
+<path d="M180 138 H202 A22 22 0 0 1 202 182 H180 Z" stroke="currentColor" fill="var(--surface)"/>
+<circle cx="230" cy="160" r="6" stroke="currentColor" fill="var(--surface)"/>
+<path d="M236 160 L256 160" stroke="currentColor"/>
+<circle cx="256" cy="160" r="3.4" fill="currentColor" stroke="none"/>
+<path d="M256 160 L266 146" stroke="currentColor"/>
+<path d="M256 160 L266 174" stroke="currentColor"/>
+<path d="M266 138 H288 A22 22 0 0 1 288 182 H266 Z" stroke="currentColor" fill="var(--surface)"/>
+<circle cx="316" cy="160" r="6" stroke="currentColor" fill="var(--surface)"/>
+<path d="M322 160 L372 160" stroke="var(--teal)"/>
+<text x="378" y="164" font-size="12" fill="var(--teal)" stroke="none">= A · B</text>
+<text x="40" y="254" font-size="12" fill="var(--muted)" stroke="none">③ 或门</text>
+<path d="M130 228 L152 228" stroke="var(--accent)"/>
+<circle cx="152" cy="228" r="3.4" fill="var(--accent)" stroke="none"/>
+<path d="M152 228 L162 218" stroke="var(--accent)"/>
+<path d="M152 228 L162 238" stroke="var(--accent)"/>
+<text x="126" y="232" font-size="12" fill="var(--accent)" stroke="none" text-anchor="end">A</text>
+<path d="M162 211 H184 A17 17 0 0 1 184 245 H162 Z" stroke="currentColor" fill="var(--surface)"/>
+<circle cx="207" cy="228" r="6" stroke="currentColor" fill="var(--surface)"/>
+<path d="M213 228 L250 228" stroke="currentColor"/>
+<path d="M130 278 L152 278" stroke="var(--accent)"/>
+<circle cx="152" cy="278" r="3.4" fill="var(--accent)" stroke="none"/>
+<path d="M152 278 L162 268" stroke="var(--accent)"/>
+<path d="M152 278 L162 288" stroke="var(--accent)"/>
+<text x="126" y="282" font-size="12" fill="var(--accent)" stroke="none" text-anchor="end">B</text>
+<path d="M162 261 H184 A17 17 0 0 1 184 295 H162 Z" stroke="currentColor" fill="var(--surface)"/>
+<circle cx="207" cy="278" r="6" stroke="currentColor" fill="var(--surface)"/>
+<path d="M213 278 L250 278" stroke="currentColor"/>
+<path d="M250 223 H272 A30 30 0 0 1 272 283 H250 Z" stroke="currentColor" fill="var(--surface)"/>
+<circle cx="308" cy="253" r="6" stroke="currentColor" fill="var(--surface)"/>
+<path d="M314 253 L364 253" stroke="var(--teal)"/>
+<text x="370" y="257" font-size="12" fill="var(--teal)" stroke="none">= A + B</text>
+<text x="330" y="330" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">与非门是完备集：只靠它就能搭出全部逻辑，这也是 74 系列大量用它的原因</text>
+</svg>
+```
+
+三个搭法都很直接：两个输入接在一起就是**非门**；与非之后再取一次非就是**与门**；两个输入各自先取非、再做与非，按德摩根定律 $\overline{\bar A \cdot \bar B}=A+B$，得到的就是**或门**。
+
+既然非、与、或都能搭出来，任意逻辑函数自然也能——与非门因此被称为**完备集**（或「通用门」）。这不只是理论上的性质：集成电路里只做一种门，版图、工艺和测试都更省，这正是 74 系列里与非门型号最多的原因。
+
 实际芯片里与非门最便宜，所以「化简到与非形式」是标准收尾动作。方法只有一条：表达式两次取反，再用德摩根把外面的反号压到每一项上。
 
 ```defs

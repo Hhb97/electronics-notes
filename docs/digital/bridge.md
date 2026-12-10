@@ -71,6 +71,33 @@ answer: 数字电路抗干扰能力比模拟电路强
 
 ## 三、从模拟到数字要付的代价
 
+```svg
+caption: 阶梯逼近连续波形，差出来的就是量化误差
+<svg viewBox="18.1 69.4 560 313.5" width="560" height="313.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="164" font-size="12" fill="var(--muted)" stroke="none">模拟信号</text>
+<text x="40" y="304" font-size="12" fill="var(--muted)" stroke="none">量化误差</text>
+<path d="M126 90 L524 90" stroke="var(--muted)" stroke-dasharray="2 5"/>
+<path d="M126 110 L524 110" stroke="var(--muted)" stroke-dasharray="2 5"/>
+<path d="M126 130 L524 130" stroke="var(--muted)" stroke-dasharray="2 5"/>
+<path d="M126 150 L524 150" stroke="var(--muted)" stroke-dasharray="2 5"/>
+<path d="M126 170 L524 170" stroke="var(--muted)" stroke-dasharray="2 5"/>
+<path d="M126 190 L524 190" stroke="var(--muted)" stroke-dasharray="2 5"/>
+<path d="M126 210 L524 210" stroke="var(--muted)" stroke-dasharray="2 5"/>
+<path d="M126 230 L524 230" stroke="var(--muted)" stroke-dasharray="2 5"/>
+<text x="530" y="94" font-size="11" fill="var(--muted)" stroke="none">量化级</text>
+<path d="M130 160 L134 153.7 L138 147.5 L142 141.4 L146 135.5 L150 129.8 L154 124.4 L158 119.3 L162 114.6 L166 110.3 L170 106.5 L174 103.2 L178 100.4 L182 98.2 L186 96.5 L190 95.5 L194 95 L198 95.2 L202 95.9 L206 97.3 L210 99.2 L214 101.7 L218 104.8 L222 108.4 L226 112.4 L230 116.9 L234 121.8 L238 127 L242 132.6 L246 138.4 L250 144.4 L254 150.6 L258 156.9 L262 163.1 L266 169.4 L270 175.6 L274 181.6 L278 187.4 L282 193 L286 198.2 L290 203.1 L294 207.6 L298 211.6 L302 215.2 L306 218.3 L310 220.8 L314 222.7 L318 224.1 L322 224.8 L326 225 L330 224.5 L334 223.5 L338 221.8 L342 219.6 L346 216.8 L350 213.5 L354 209.7 L358 205.4 L362 200.7 L366 195.6 L370 190.2 L374 184.5 L378 178.6 L382 172.5 L386 166.3 L390 160 L394 153.7 L398 147.5 L402 141.4 L406 135.5 L410 129.8 L414 124.4 L418 119.3 L422 114.6 L426 110.3 L430 106.5 L434 103.2 L438 100.4 L442 98.2 L446 96.5 L450 95.5 L454 95 L458 95.2 L462 95.9 L466 97.3 L470 99.2 L474 101.7 L478 104.8 L482 108.4 L486 112.4 L490 116.9 L494 121.8 L498 127 L502 132.6 L506 138.4 L510 144.4 L514 150.6 L518 156.9" stroke="var(--accent)" stroke-width="2"/>
+<path d="M130 130 L160 130 L160 110 L190 110 L190 90 L220 90 L220 130 L250 130 L250 170 L280 170 L280 210 L310 210 L310 230 L340 230 L340 210 L370 210 L370 170 L400 170 L400 130 L430 130 L430 90 L460 90 L460 110 L490 110 L490 130 L520 130 L520 190 L520 190" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M126 300 L524 300" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<path d="M130 288.9 L160 288.9 L160 312.1 L190 312.1 L190 289 L220 289 L220 311.1 L250 311.1 L250 303.5 L280 303.5 L280 302.2 L310 302.2 L310 308 L340 308 L340 302.2 L370 302.2 L370 303.5 L400 303.5 L400 311.1 L430 311.1 L430 289 L460 289 L460 312.1 L490 312.1 L490 288.9 L520 288.9 L520 311.1 L520 311.1" stroke="var(--muted)" stroke-width="1.8"/>
+<text x="320" y="348" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">量化误差最大是半个刻度：位数每加 1 位，误差减半、信噪比约升 6 dB</text>
+<text x="320" y="370" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">这是模数转换的第一笔代价，采样率则决定了能还原多高的频率</text>
+</svg>
+```
+
+数字化要付两笔代价，图上各占一行。**纵向**是量化：连续的电压被归到有限个刻度上，阶梯和原曲线之间的差就是量化误差，最大为半个最小刻度。位数每加 1 位刻度加密一倍，误差减半，信噪比约提高 6 dB。
+
+**横向**是采样：两级台阶之间发生的事情完全丢失了。采样率决定能还原多高的频率，这一条由采样定理管，和位数无关——位数再高，采样率不够照样还原不出波形。
+
 把连续信号变成 0 与 1 不是免费的：幅度被切成一格一格（量化），时间被切成一段一段（采样）。这两刀决定了数字系统的精度上限。
 
 ```defs

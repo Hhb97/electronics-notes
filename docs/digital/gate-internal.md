@@ -131,6 +131,47 @@ answer: 低电平一侧只有 0.3 V 余量，所以 TTL 系统里地线上的压
 
 ## 三、不同器件之间怎么接
 
+```svg
+caption: TTL 与 CMOS 的电平区间，缺口在哪
+<svg viewBox="42.8 21 667.2 296" width="667.2" height="296" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M80 60 L80 250" stroke="var(--muted)"/>
+<path d="M76 250 L80 250" stroke="var(--muted)"/>
+<text x="72" y="254" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="end">0V</text>
+<path d="M76 212 L80 212" stroke="var(--muted)"/>
+<text x="72" y="216" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="end">1V</text>
+<path d="M76 174 L80 174" stroke="var(--muted)"/>
+<text x="72" y="178" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="end">2V</text>
+<path d="M76 136 L80 136" stroke="var(--muted)"/>
+<text x="72" y="140" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="end">3V</text>
+<path d="M76 98 L80 98" stroke="var(--muted)"/>
+<text x="72" y="102" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="end">4V</text>
+<path d="M76 60 L80 60" stroke="var(--muted)"/>
+<text x="72" y="64" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="end">5V</text>
+<text x="155" y="44" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">TTL 输出</text>
+<rect x="110" y="60" width="90" height="98.8" rx="4" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<rect x="110" y="234.8" width="90" height="15.2" rx="4" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="285" y="44" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">TTL 输入</text>
+<rect x="240" y="60" width="90" height="114" rx="4" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<rect x="240" y="219.6" width="90" height="30.4" rx="4" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="445" y="44" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">CMOS 输出</text>
+<rect x="400" y="60" width="90" height="21.3" rx="4" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<rect x="400" y="231" width="90" height="19" rx="4" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="575" y="44" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">CMOS 输入</text>
+<rect x="530" y="60" width="90" height="57" rx="4" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<rect x="530" y="193" width="90" height="57" rx="4" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<path d="M200 158.8 L648 158.8" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M620 117 L648 117" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M648 158.8 L648 117" stroke="var(--teal)" stroke-width="3"/>
+<text x="656" y="141.9" font-size="11" fill="var(--teal)" stroke="none">差这一段</text>
+<text x="360" y="282" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">TTL 输出高电平最低只有 2.4 V，CMOS 却要 3.5 V 才认作高</text>
+<text x="360" y="304" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">所以 TTL 驱动 CMOS 要加上拉电阻；反过来 CMOS 驱动 TTL 没问题</text>
+</svg>
+```
+
+把两边的输出范围和输入门限画在同一根电压轴上，问题就看得见了：**TTL 输出的高电平最低只保证 2.4 V，而 5 V CMOS 要 3.5 V 以上才认作高**。中间这段缺口意味着 TTL 直接驱动 CMOS 时，高电平可能落进 CMOS 的「不确定区」，输出随机翻转或者两只管子同时微导通而发热。
+
+解决办法就是给 TTL 输出加一只上拉电阻，把高电平拉到接近 5 V。反方向则没有问题：CMOS 输出高电平接近电源轨，远高于 TTL 的 2.0 V 门限。
+
 | 驱动 → 接收 | 能否直连 | 原因 |
 | --- | --- | --- |
 | 3.3 V CMOS → 5 V TTL | 可以 | $V_{OH}\approx3.3>2.0$，TTL 认高 |

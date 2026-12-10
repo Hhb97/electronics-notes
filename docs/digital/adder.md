@@ -80,6 +80,44 @@ step: 高位进位直接用输入表示，不必等低位算完
 answer: 速度显著快于串行进位
 ```
 
+```svg
+caption: 行波进位的延迟累加，与超前进位的对比
+<svg viewBox="21.5 53.2 726.2 235.8" width="726.2" height="235.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="102" font-size="12" fill="var(--muted)" stroke="none">行波进位</text>
+<path d="M100 98 L140 98" stroke="var(--muted)"/>
+<path d="M140 98 L134 101.3 L134 94.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="140" y="70" width="110" height="56" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="195" y="102" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">FA0</text>
+<text x="195" y="152" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">2Δ</text>
+<path d="M250 98 L290 98" stroke="var(--muted)"/>
+<path d="M290 98 L284 101.3 L284 94.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="290" y="70" width="110" height="56" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="345" y="102" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">FA1</text>
+<text x="345" y="152" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">4Δ</text>
+<path d="M400 98 L440 98" stroke="var(--muted)"/>
+<path d="M440 98 L434 101.3 L434 94.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="440" y="70" width="110" height="56" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="495" y="102" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">FA2</text>
+<text x="495" y="152" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">6Δ</text>
+<path d="M550 98 L590 98" stroke="var(--muted)"/>
+<path d="M590 98 L584 101.3 L584 94.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="590" y="70" width="110" height="56" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="645" y="102" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle">FA3</text>
+<text x="645" y="152" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">8Δ</text>
+<path d="M700 98 L736 98" stroke="var(--muted)"/>
+<path d="M736 98 L730 101.3 L730 94.7 Z" fill="var(--muted)" stroke="none"/>
+<text x="420" y="182" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">进位要一级一级往上传：4 位要 8Δ，32 位就是 64Δ</text>
+<text x="40" y="222" font-size="12" fill="var(--muted)" stroke="none">超前进位</text>
+<rect x="140" y="198" width="560" height="46" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="420" y="226" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle">由 A、B 并行算出所有进位，4 位只要 3Δ</text>
+<text x="420" y="276" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">行波进位的延迟随位数线性增长，超前进位用更多的门换来几乎恒定的延迟</text>
+</svg>
+```
+
+行波进位的问题在图上一目了然：**每一级都要等上一级的进位**，延迟一级级往上累加，4 位要 8Δ，32 位就是 64Δ。位数越多，加法器越慢，而且是线性变慢。
+
+超前进位换了个思路：既然 $C_{i+1}=G_i+P_iC_i$ 可以一路展开成只含 $A$、$B$ 和 $C_0$ 的式子，那就**并行把所有进位一次算出来**，不必排队。代价是展开后的逻辑表达式随位数迅速膨胀，门数和扇入都压不住，所以实际芯片通常分组做——组内超前、组间行波，在速度和面积之间折中。
+
 ## 三、减法与溢出
 
 ```defs
