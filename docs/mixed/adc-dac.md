@@ -159,6 +159,41 @@ answer: $-2.5\ \text{V}$；输入码每加 1，输出变化 $5/256\approx19.5\ \
 
 ## 四、三种主流 ADC
 
+```svg
+caption: 逐次逼近：一次比较定一位
+<svg viewBox="34.4 22.5 560 314.4" width="560" height="314.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<path d="M110 250 L516 250" stroke="var(--muted)"/>
+<path d="M516 250 L510 253.3 L510 246.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M110 250 L110 50" stroke="var(--muted)"/>
+<path d="M110 50 L113.3 56 L106.7 56 Z" fill="var(--muted)" stroke="none"/>
+<text x="522" y="255" font-size="11.5" fill="var(--muted)" stroke="none">比较次数</text>
+<text x="118" y="52" font-size="11.5" fill="var(--muted)" stroke="none">电压</text>
+<path d="M110 129.9 L500 129.9" stroke="var(--teal)" stroke-dasharray="4 4"/>
+<text x="506" y="133.9" font-size="11.5" fill="var(--teal)" stroke="none">Vin</text>
+<path d="M150 160 L210 160" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="180" y="272" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">1</text>
+<path d="M220 160 L220 115" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M220 115 L280 115" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="250" y="272" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<path d="M290 115 L290 137.5" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M290 137.5 L350 137.5" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="320" y="272" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">1</text>
+<path d="M360 137.5 L360 126.2" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M360 126.2 L420 126.2" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="390" y="272" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle">0</text>
+<path d="M430 126.2 L430 131.9" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M430 131.9 L490 131.9" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="460" y="272" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">1</text>
+<text x="106" y="272" font-size="11" fill="var(--muted)" stroke="none" text-anchor="end">定下的位：</text>
+<text x="310" y="302" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">每比较一次就定下一位，n 位分辨率只要 n 次——这就是逐次逼近</text>
+<text x="310" y="324" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">转换时间与位数成正比而不是指数，精度高、功耗低，是中速场合的主力</text>
+</svg>
+```
+
+逐次逼近就是在做**二分查找**：先拿满量程的一半去比，大了就把这一位记 0 并往下走，小了就记 1 并保留，每比较一次锁定一位。所以 n 位分辨率恰好需要 n 次比较，转换时间与位数成**正比**而不是指数——这正是 SAR 能在精度、速度和功耗之间取得平衡的原因。
+
+对比之下，并行（flash）ADC 一次比较就出结果但要 $2^n-1$ 个比较器，位数一高就不现实；积分型 ADC 精度极高却慢到毫秒级，只适合万用表这类场合。
+
 | 架构 | 速度 | 分辨率 | 特点 | 典型用途 |
 | --- | --- | --- | --- | --- |
 | 逐次逼近（SAR） | 中，$n$ 个时钟一位 | 8～18 位 | 功耗低、面积小、无延迟 | 通用采样、电池设备 |

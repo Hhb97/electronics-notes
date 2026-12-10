@@ -89,6 +89,42 @@ answer: 换 10× 探头并做补偿校准；同时确认示波器带宽至少是
 
 ## 四、测量误差从哪来
 
+```svg
+caption: 探头本身就是电路的一部分
+<svg viewBox="21 64.5 649 290.4" width="649" height="290.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="114" font-size="11.5" fill="var(--muted)" stroke="none">被测节点</text>
+<path d="M116 110 L145 110" stroke="currentColor"/>
+<rect x="145" y="101" width="50" height="18" stroke="currentColor" fill="var(--surface)"/>
+<text x="170" y="92" font-size="11" fill="currentColor" stroke="none" text-anchor="middle">Rs</text>
+<path d="M195 110 L300 110" stroke="currentColor"/>
+<circle cx="260" cy="110" r="3.4" fill="currentColor" stroke="none"/>
+<path d="M260 110 L260 128" stroke="var(--teal)"/>
+<path d="M248 131.5 L272 131.5" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M248 140.5 L272 140.5" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M260 145 L260 162" stroke="var(--teal)"/>
+<path d="M260 162 L260 171" stroke="var(--muted)"/>
+<path d="M247 171 L273 171" stroke="var(--muted)"/>
+<path d="M252 177 L268 177" stroke="var(--muted)"/>
+<path d="M257 183 L263 183" stroke="var(--muted)"/>
+<text x="276" y="142" font-size="11" fill="var(--teal)" stroke="none">探头 Cp</text>
+<text x="306" y="114" font-size="11.5" fill="var(--muted)" stroke="none">示波器</text>
+<rect x="60" y="200" width="280" height="92" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="200" y="228" font-size="13" fill="var(--muted)" stroke="none" text-anchor="middle" font-weight="600">×1 探头</text>
+<text x="200" y="254" font-size="11.5" fill="currentColor" stroke="none" text-anchor="middle">1 MΩ // 约 100 pF</text>
+<text x="200" y="278" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">不衰减，但带宽低、负载重</text>
+<rect x="380" y="200" width="280" height="92" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="520" y="228" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">×10 探头</text>
+<text x="520" y="254" font-size="11.5" fill="currentColor" stroke="none" text-anchor="middle">10 MΩ // 约 15 pF</text>
+<text x="520" y="278" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">衰减 10 倍，带宽高、负载轻</text>
+<text x="360" y="320" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">高阻节点、高频信号一律用 ×10——×1 的那 100 pF 足以把波形本身改掉</text>
+<text x="360" y="342" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">上手前先补偿探头：方波出现过冲或塌陷，就是补偿电容没调好</text>
+</svg>
+```
+
+最容易被忽略的误差来源是**探头自己**。探头的输入电容和被测节点并联，和源阻抗一起构成一个低通：源阻抗 10 kΩ 配上 ×1 探头的 100 pF，截止频率只有约 160 kHz，再快的信号到了屏幕上都已经被磨圆了。
+
+×10 探头把输入电容降到十几 pF，代价是幅度衰减十倍（示波器会自动折算）。所以**高阻节点和高频信号一律用 ×10**。另外每次换探头都要先做补偿：对着校准方波调到波形平直，过冲或塌陷都说明补偿电容没调好，这时候量什么都不准。
+
 | 误差来源 | 表现 | 对策 |
 | --- | --- | --- |
 | 表的内阻 | 高阻节点读数偏低 | 换高输入阻抗表，或改用示波器 |

@@ -83,6 +83,38 @@ answer: 实际布板还要考虑过孔：一个 0.3 mm 孔约 1 A，2 A 至少�
 
 ## 三、去耦与接地
 
+```svg
+caption: 去耦电容的位置决定回路面积
+<svg viewBox="22.2 38.2 711.7 258.7" width="711.7" height="258.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="40" y="56" width="330" height="180" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="205" y="82" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">电容贴着引脚</text>
+<rect x="90" y="104" width="110" height="80" rx="6" stroke="currentColor" fill="var(--surface)"/>
+<text x="145" y="148" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">IC</text>
+<path d="M200 120 L240 120 L240 128" stroke="currentColor"/>
+<path d="M228 131.5 L252 131.5" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M228 140.5 L252 140.5" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M240 145 L240 176 L200 176" stroke="currentColor"/>
+<rect x="198" y="116" width="46" height="64" rx="4" fill="none" stroke="var(--teal)" stroke-dasharray="4 4"/>
+<text x="205" y="206" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">回路面积小 → 寄生电感小</text>
+<rect x="390" y="56" width="330" height="180" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="555" y="82" font-size="12.5" fill="var(--muted)" stroke="none" text-anchor="middle" font-weight="600">电容离得远</text>
+<rect x="440" y="104" width="110" height="80" rx="6" stroke="currentColor" fill="var(--surface)"/>
+<text x="495" y="148" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">IC</text>
+<path d="M550 120 L660 120 L660 128" stroke="currentColor"/>
+<path d="M648 131.5 L672 131.5" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M648 140.5 L672 140.5" stroke="var(--teal)" stroke-width="2.2"/>
+<path d="M660 145 L660 176 L550 176" stroke="currentColor"/>
+<rect x="548" y="116" width="116" height="64" rx="4" fill="none" stroke="var(--teal)" stroke-dasharray="4 4"/>
+<text x="555" y="206" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">回路面积大 → 高频去耦失效</text>
+<text x="380" y="262" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">去耦电容的活儿是就近供应瞬态电流，决定成败的不是容值而是回路面积</text>
+<text x="380" y="284" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">引脚→电容→地这一圈越小越好，所以布线时它必须排在最高优先级</text>
+</svg>
+```
+
+去耦电容的活儿是在芯片突然要电流时**就近把电流递过去**，不必等电源远道而来。能不能递得及时，取决于「引脚 → 电容 → 地 → 回引脚」这一圈的**回路面积**：面积越大，寄生电感越大，高频下电容就等于不存在。
+
+所以 0.1 µF 贴在引脚旁，效果远好于 10 µF 放在板子另一头。布线时去耦电容要排在最高优先级，先把它摆好再走别的线。
+
 ```defs
 方法 | 就近去耦 | 每只芯片电源引脚旁 0.1 µF，距离控制在 5 mm 内，回路面积越小越好
 方法 | 大小搭配 | 0.1 µF 管高频，10 µF 管中频，两者并联覆盖更宽的频段

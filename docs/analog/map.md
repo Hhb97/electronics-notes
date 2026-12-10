@@ -11,6 +11,40 @@ tags: [题型, 方法, 复习]
 > - 放大电路一律先直流后交流，先 Q 点后增益。
 > - 运放题先看有没有负反馈，有则用虚短虚断。
 
+```svg
+caption: 模电题型决策树
+<svg viewBox="23.2 37.5 761.8 209.5" width="761.8" height="209.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="280" y="56" width="200" height="40" rx="6" stroke="currentColor" fill="var(--surface)"/>
+<text x="380" y="81" font-size="13" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">这道题问什么？</text>
+<path d="M380 96 L107 126" stroke="var(--muted)"/>
+<path d="M107 126 L112.6 122.1 L113.3 128.6 Z" fill="var(--muted)" stroke="none"/>
+<rect x="40" y="130" width="135" height="66" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="107" y="156" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">导不导通</text>
+<text x="107" y="180" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">假设断开算电位</text>
+<path d="M380 96 L257 126" stroke="var(--muted)"/>
+<path d="M257 126 L262 121.4 L263.6 127.8 Z" fill="var(--muted)" stroke="none"/>
+<rect x="190" y="130" width="135" height="66" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="257" y="156" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">Q 点 / 增益</text>
+<text x="257" y="180" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">先直流后交流</text>
+<path d="M380 96 L407 126" stroke="var(--muted)"/>
+<path d="M407 126 L400.5 123.7 L405.4 119.3 Z" fill="var(--muted)" stroke="none"/>
+<rect x="340" y="130" width="135" height="66" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="407" y="156" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">反馈类型</text>
+<text x="407" y="180" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">输出短路看反馈</text>
+<path d="M380 96 L557 126" stroke="var(--muted)"/>
+<path d="M557 126 L550.5 128.3 L551.6 121.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="490" y="130" width="135" height="66" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="557" y="156" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">运放输出</text>
+<text x="557" y="180" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">先确认有没有负反馈</text>
+<path d="M380 96 L707 126" stroke="var(--muted)"/>
+<path d="M707 126 L700.7 128.7 L701.3 122.2 Z" fill="var(--muted)" stroke="none"/>
+<rect x="640" y="130" width="135" height="66" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="707" y="156" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">功率 / 效率</text>
+<text x="707" y="180" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">先定输出摆幅</text>
+<text x="400" y="234" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">三个合理性检查：VCE 落在 0.3V 与 VCC 之间、增益在几十到几百、效率不超理论上限</text>
+</svg>
+```
+
 ## 一、器件与放大电路
 
 ```defs
@@ -73,6 +107,42 @@ answer: $v_o=(1+9)v_i=10v_i$
 | 反馈类型 | 输出短路看反馈 | 电压/电流、串联/并联 | 只看接法不看效果 |
 | 运放输出多少 | 确认负反馈 | 虚短 + 虚断 | 无负反馈也硬套虚短 |
 | 功率与效率 | 先定输出幅度 | $P_{om}=V_{CC}^2/2R_L$ | 用峰值当有效值 |
+
+```svg
+caption: 出口检查：三道合理性闸门
+<svg viewBox="8.1 54.1 861.9 176.9" width="861.9" height="176.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="30" y="76" width="110" height="52" rx="6" stroke="currentColor" fill="var(--surface)"/>
+<text x="85" y="107" font-size="12" fill="currentColor" stroke="none" text-anchor="middle">算完答案</text>
+<path d="M140 102 L168 102" stroke="var(--muted)"/>
+<path d="M168 102 L162 105.3 L162 98.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="170" y="76" width="170" height="52" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="255" y="98" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">VCE 落在范围内吗</text>
+<text x="255" y="118" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">0.3 V ~ VCC 之间</text>
+<path d="M340 102 L368 102" stroke="var(--muted)"/>
+<path d="M368 102 L362 105.3 L362 98.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M255 128 L255 154" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M255 154 L251.7 148 L258.3 148 Z" fill="var(--muted)" stroke="none"/>
+<rect x="370" y="76" width="170" height="52" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="455" y="98" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">增益的量级对吗</text>
+<text x="455" y="118" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">通常几十到几百</text>
+<path d="M540 102 L568 102" stroke="var(--muted)"/>
+<path d="M568 102 L562 105.3 L562 98.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M455 128 L455 154" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M455 154 L451.7 148 L458.3 148 Z" fill="var(--muted)" stroke="none"/>
+<rect x="570" y="76" width="170" height="52" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="655" y="98" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">效率超上限了吗</text>
+<text x="655" y="118" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">乙类推挽 ≤ 78.5%</text>
+<path d="M740 102 L768 102" stroke="var(--muted)"/>
+<path d="M768 102 L762 105.3 L762 98.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M655 128 L655 154" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M655 154 L651.7 148 L658.3 148 Z" fill="var(--muted)" stroke="none"/>
+<rect x="770" y="76" width="90" height="52" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="815" y="107" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle">可信</text>
+<rect x="170" y="156" width="570" height="34" rx="6" fill="none" stroke="var(--muted)" stroke-dasharray="5 4"/>
+<text x="455" y="178" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">任何一项不过关，就回到对应那一步重算</text>
+<text x="455" y="218" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">这三项花不了十秒，却能拦下绝大多数量级错误和符号错误</text>
+</svg>
+```
 
 > [!TIP] 检查顺序
 > 算完先做三个合理性检查：$V_{CE}$ 是否在 0.3 V 与 $V_{CC}$ 之间、增益数量级是否合理（几十到几百）、效率是否小于理论上限。三项都对，答案基本可靠。

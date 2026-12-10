@@ -125,6 +125,40 @@ answer: 这样释放沿与时钟对齐，避免「有的触发器先退出、有
 注意 | 不要直接跨域采多比特 | 各比特到达时间不同，会采到从未出现过的组合
 ```
 
+```svg
+caption: 单比特跨时钟域的两级同步器
+<svg viewBox="21.5 28.6 587.8 264.2" width="587.8" height="264.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<text x="40" y="104" font-size="12" fill="var(--muted)" stroke="none">单比特</text>
+<rect x="120" y="76" width="90" height="48" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="165" y="104" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">A 域</text>
+<path d="M210 100 L258 100" stroke="var(--muted)"/>
+<path d="M258 100 L252 103.3 L252 96.7 Z" fill="var(--muted)" stroke="none"/>
+<rect x="260" y="76" width="80" height="48" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="300" y="104" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">FF1</text>
+<rect x="380" y="76" width="80" height="48" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="420" y="104" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">FF2</text>
+<path d="M340 100 L378 100" stroke="var(--muted)"/>
+<path d="M378 100 L372 103.3 L372 96.7 Z" fill="var(--muted)" stroke="none"/>
+<path d="M460 100 L508 100" stroke="var(--teal)"/>
+<path d="M508 100 L502 103.3 L502 96.7 Z" fill="var(--teal)" stroke="none"/>
+<text x="514" y="104" font-size="11.5" fill="var(--teal)" stroke="none">B 域可安全使用</text>
+<path d="M300 124 L300 146" stroke="var(--muted)"/>
+<path d="M420 124 L420 146" stroke="var(--muted)"/>
+<path d="M300 146 L420 146" stroke="var(--muted)"/>
+<text x="360" y="164" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">clk B</text>
+<path d="M236 56 L236 184" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="236" y="48" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">时钟域边界</text>
+<text x="360" y="196" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">两级打拍，把亚稳态传下去的概率压到可忽略</text>
+<text x="360" y="234" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">但这一招只对单比特有效</text>
+<text x="360" y="258" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">多比特信号各位到达时刻不同，会采到一个从未出现过的组合</text>
+<text x="360" y="280" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">所以多比特跨域要用格雷码（每次只变一位），或者走握手 / 异步 FIFO</text>
+</svg>
+```
+
+两级触发器并不能「消除」亚稳态，它做的是**给亚稳态留出一拍的时间自行衰减**：第一级可能采到中间电平，但在下一个时钟沿到来前它大概率已经稳定，第二级再采就是干净的。概率压到多低，由时钟周期和器件的 MTBF 特性决定。
+
+关键是这招**只对单比特有效**。多比特信号的各位走不同的路径、到达时刻有差异，采样瞬间可能拼出一个从未真实出现过的组合——所以多比特跨域必须用格雷码（相邻值只变一位，最坏也只差一个数），或者干脆走握手和异步 FIFO。
+
 > [!CAUTION] 「仿真通过」不等于「时序满足」
 > 功能仿真不检查延迟，跨时钟域问题在仿真里常常完全看不出来。上板前必须跑时序分析，跨域路径要单独约束。
 

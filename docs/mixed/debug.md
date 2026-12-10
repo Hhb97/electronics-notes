@@ -89,6 +89,59 @@ answer: 补焊后 $V_B=4.3\ \text{V}$、$V_C=7.5\ \text{V}$，输出恢复；若
 注意 | 限流保护 | 首次上电一定串限流电阻或用电台电源限流，避免故障扩大
 ```
 
+```svg
+caption: 二分法：八级电路量三次
+<svg viewBox="33 43.5 742.1 279.3" width="742.1" height="279.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="60" y="80" width="70" height="44" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="95" y="108" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">1</text>
+<path d="M130 102 L150 102" stroke="var(--muted)"/>
+<path d="M150 102 L145 104.8 L145 99.2 Z" fill="var(--muted)" stroke="none"/>
+<rect x="150" y="80" width="70" height="44" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="185" y="108" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">2</text>
+<path d="M220 102 L240 102" stroke="var(--muted)"/>
+<path d="M240 102 L235 104.8 L235 99.2 Z" fill="var(--muted)" stroke="none"/>
+<rect x="240" y="80" width="70" height="44" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="275" y="108" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">3</text>
+<path d="M310 102 L330 102" stroke="var(--muted)"/>
+<path d="M330 102 L325 104.8 L325 99.2 Z" fill="var(--muted)" stroke="none"/>
+<rect x="330" y="80" width="70" height="44" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="365" y="108" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">4</text>
+<path d="M400 102 L420 102" stroke="var(--muted)"/>
+<path d="M420 102 L415 104.8 L415 99.2 Z" fill="var(--muted)" stroke="none"/>
+<rect x="420" y="80" width="70" height="44" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="455" y="108" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">5</text>
+<path d="M490 102 L510 102" stroke="var(--muted)"/>
+<path d="M510 102 L505 104.8 L505 99.2 Z" fill="var(--muted)" stroke="none"/>
+<rect x="510" y="80" width="70" height="44" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="545" y="108" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">6</text>
+<path d="M580 102 L600 102" stroke="var(--muted)"/>
+<path d="M600 102 L595 104.8 L595 99.2 Z" fill="var(--muted)" stroke="none"/>
+<rect x="600" y="80" width="70" height="44" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="635" y="108" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">7</text>
+<path d="M670 102 L690 102" stroke="var(--muted)"/>
+<path d="M690 102 L685 104.8 L685 99.2 Z" fill="var(--muted)" stroke="none"/>
+<rect x="690" y="80" width="70" height="44" rx="6" stroke="var(--muted)" fill="var(--surface)"/>
+<text x="725" y="108" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">8</text>
+<text x="70" y="68" font-size="11" fill="var(--accent)" stroke="none">输入正常</text>
+<text x="600" y="68" font-size="11" fill="var(--muted)" stroke="none">输出不对</text>
+<path d="M420 128 L420 152" stroke="var(--accent)" stroke-dasharray="3 3"/>
+<path d="M420 152 L416.7 146 L423.3 146 Z" fill="var(--accent)" stroke="none"/>
+<text x="420" y="170" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle">① 先量中点</text>
+<path d="M240 128 L240 192" stroke="var(--teal)" stroke-dasharray="3 3"/>
+<path d="M240 192 L236.7 186 L243.3 186 Z" fill="var(--teal)" stroke="none"/>
+<text x="240" y="210" font-size="11" fill="var(--teal)" stroke="none" text-anchor="middle">② 再量前半的中点</text>
+<path d="M185 128 L185 232" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<path d="M185 232 L181.7 226 L188.3 226 Z" fill="var(--muted)" stroke="none"/>
+<text x="185" y="250" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">③ 锁定到这一级</text>
+<text x="400" y="288" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">八级电路，二分三次就能定位，比从头到尾一级级量快得多</text>
+<text x="400" y="310" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">前提是每级之间都有可测的中间点——所以设计时就该留出测试点</text>
+</svg>
+```
+
+四级排查法是按**层次**分的，二分法则是在同一层里按**位置**分：信号链有八级时，从中点量起，正常就往后半段找、不正常就往前半段找，三次就能锁定到具体一级，而一级级往下量平均要四次、最坏八次。
+
+这招能用的前提是每级之间都有可测的中间点，所以设计阶段就该把测试点留出来——否则再好的方法也落不了地。
+
 ## 三、工具怎么配合
 
 ```defs

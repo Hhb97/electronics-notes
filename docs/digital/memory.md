@@ -83,6 +83,37 @@ answer: 构成 $4\times m$ 位的小容量存储器
 
 ## 三、容量扩展
 
+```svg
+caption: 位扩展与字扩展
+<svg viewBox="30 46 700 233" width="700" height="233" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img">
+<rect x="40" y="56" width="330" height="180" rx="6" stroke="var(--accent)" fill="var(--accent-soft)"/>
+<text x="205" y="82" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">位扩展：拼数据宽度</text>
+<rect x="70" y="104" width="110" height="66" rx="6" stroke="currentColor" fill="var(--surface)"/>
+<text x="125" y="132" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">1K×4</text>
+<text x="125" y="154" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">片 A</text>
+<rect x="230" y="104" width="110" height="66" rx="6" stroke="currentColor" fill="var(--surface)"/>
+<text x="285" y="132" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">1K×4</text>
+<text x="285" y="154" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">片 B</text>
+<text x="205" y="194" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">地址线并联，数据线拼接</text>
+<text x="205" y="220" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle">→ 1K × 8</text>
+<rect x="390" y="56" width="330" height="180" rx="6" stroke="var(--teal)" fill="var(--teal-soft)"/>
+<text x="555" y="82" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">字扩展：拼地址深度</text>
+<rect x="420" y="104" width="110" height="66" rx="6" stroke="currentColor" fill="var(--surface)"/>
+<text x="475" y="132" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">1K×8</text>
+<text x="475" y="154" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">CS = 0</text>
+<rect x="580" y="104" width="110" height="66" rx="6" stroke="currentColor" fill="var(--surface)"/>
+<text x="635" y="132" font-size="12.5" fill="currentColor" stroke="none" text-anchor="middle">1K×8</text>
+<text x="635" y="154" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">CS = 1</text>
+<text x="555" y="194" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">数据线并联，高位地址做片选</text>
+<text x="555" y="220" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle">→ 2K × 8</text>
+<text x="380" y="266" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">要更宽就并数据线，要更深就加片选——译码器正是用来产生片选的</text>
+</svg>
+```
+
+两种扩展解决的是两个不同方向的不够：**位扩展**让每个地址能存更多位，做法是地址线全部并联、数据线各接各的；**字扩展**让地址数量变多，做法是数据线全部并联，再拿高位地址去做片选，同一时刻只让一片响应。
+
+记法很简单：缺宽度就并数据线，缺深度就加片选。而片选信号从哪来——正是下一节的地址译码器。
+
 ```defs
 方法 | 字长扩展 | 数据线并联，地址线共用，扩展位数
 方法 | 字数扩展 | 地址线增加，用高位地址做片选

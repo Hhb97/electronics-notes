@@ -1405,6 +1405,264 @@ def d_mealy_vs_moore():
     return wrap(640, 382, e)
 
 
+def _tree(root, leaves, foot):
+    """题型决策树：一个根问题分出五条入口动作。"""
+    e = [rect(280, 56, 200, 40, CUR, fill=SURF),
+         text(380, 81, root, 13, CUR, 'middle', weight='600')]
+    for i, (title, how) in enumerate(leaves):
+        x = 40 + i * 150
+        color = ACC if i % 2 == 0 else TEA
+        e += arrow(380, 96, x + 67, 126, MUT, size=6)
+        e.append(rect(x, 130, 135, 66, color,
+                      fill=SOFT_A if color == ACC else SOFT_T))
+        e.append(text(x + 67, 156, title, 12, color, 'middle', weight='600'))
+        e.append(text(x + 67, 180, how, 11, MUT, 'middle'))
+    e.append(text(400, 234, foot, 12, MUT, 'middle'))
+    return wrap(820, 246, e)
+
+
+def d_analog_map_tree():
+    return _tree('这道题问什么？', [
+        ('导不导通', '假设断开算电位'),
+        ('Q 点 / 增益', '先直流后交流'),
+        ('反馈类型', '输出短路看反馈'),
+        ('运放输出', '先确认有没有负反馈'),
+        ('功率 / 效率', '先定输出摆幅'),
+    ], '三个合理性检查：VCE 落在 0.3V 与 VCC 之间、增益在几十到几百、效率不超理论上限')
+
+
+def d_digital_map_tree():
+    return _tree('这道题问什么？', [
+        ('化简表达式', '卡诺图 + 无关项'),
+        ('分析组合电路', '从输出往回写'),
+        ('设计组合电路', '真值表 → 卡诺图'),
+        ('分析时序电路', '驱动 → 状态方程'),
+        ('容量 / 时序', '2ⁿ×m，查 T 公式'),
+    ], '组合题的坑在「低电平有效」和漏掉输入组合，时序题的坑在漏画无效状态')
+
+
+def _gates(items, foot):
+    """出口检查：算完之后依次过三道合理性闸门。"""
+    e = [rect(30, 76, 110, 52, CUR, fill=SURF),
+         text(85, 107, '算完答案', 12, CUR, 'middle')]
+    e += arrow(140, 102, 168, 102, MUT, size=6)
+    for i, (l1, l2) in enumerate(items):
+        x = 170 + i * 200
+        color = ACC if i % 2 == 0 else TEA
+        e.append(rect(x, 76, 170, 52, color, fill=SOFT_A if color == ACC else SOFT_T))
+        e.append(text(x + 85, 98, l1, 11.5, color, 'middle', weight='600'))
+        e.append(text(x + 85, 118, l2, 11, MUT, 'middle'))
+        e += arrow(x + 170, 102, x + 198, 102, MUT, size=6)
+        e += arrow(x + 85, 128, x + 85, 154, MUT, size=6, dash='3 3')
+    e.append(rect(770, 76, 90, 52, TEA, fill=SOFT_T))
+    e.append(text(815, 107, '可信', 12, TEA, 'middle'))
+    e.append('<rect x="170" y="156" width="570" height="34" rx="6" fill="none" '
+             'stroke="%s" stroke-dasharray="5 4"/>' % MUT)
+    e.append(text(455, 178, '任何一项不过关，就回到对应那一步重算', 11.5, MUT, 'middle'))
+    e.append(text(455, 218, foot, 12, MUT, 'middle'))
+    return wrap(900, 230, e)
+
+
+def d_analog_map_checks():
+    return _gates([('VCE 落在范围内吗', '0.3 V ~ VCC 之间'),
+                   ('增益的量级对吗', '通常几十到几百'),
+                   ('效率超上限了吗', '乙类推挽 ≤ 78.5%')],
+                  '这三项花不了十秒，却能拦下绝大多数量级错误和符号错误')
+
+
+def d_digital_map_checks():
+    return _gates([('真值表写全了吗', '2ⁿ 行，一行都不能少'),
+                   ('有效电平看清了吗', '低电平有效极其常见'),
+                   ('无效状态管了吗', '代进方程看能否自启动')],
+                  '数电的错大多不在计算，而在漏情况——检查的就是「有没有漏」')
+
+
+def d_memory_expand():
+    """位扩展拼数据宽度，字扩展拼地址深度。"""
+    e = []
+    panels = [
+        (40, ACC, SOFT_A, '位扩展：拼数据宽度', '1K×4', '片 A', '片 B',
+         '地址线并联，数据线拼接', '1K × 8'),
+        (390, TEA, SOFT_T, '字扩展：拼地址深度', '1K×8', 'CS = 0', 'CS = 1',
+         '数据线并联，高位地址做片选', '2K × 8'),
+    ]
+    for x, color, fill, title, cap, t1, t2, note, res in panels:
+        e.append(rect(x, 56, 330, 180, color, fill=fill))
+        e.append(text(x + 165, 82, title, 13, color, 'middle', weight='600'))
+        for dx, tag in ((30, t1), (190, t2)):
+            e.append(rect(x + dx, 104, 110, 66, CUR, fill=SURF))
+            e.append(text(x + dx + 55, 132, cap, 12.5, CUR, 'middle'))
+            e.append(text(x + dx + 55, 154, tag, 11, MUT, 'middle'))
+        e.append(text(x + 165, 194, note, 11.5, MUT, 'middle'))
+        e.append(text(x + 165, 220, '→ ' + res, 12.5, color, 'middle'))
+    e.append(text(380, 266, '要更宽就并数据线，要更深就加片选——译码器正是用来产生片选的',
+                  12, MUT, 'middle'))
+    return wrap(760, 278, e)
+
+
+def d_fsm_three_blocks():
+    """三段式状态机：时序、次态、输出各占一个 always 块。"""
+    e = []
+    blocks = [
+        (60, '① 时序逻辑', 'always @(posedge clk)', 'cur ← next', ACC, SOFT_A),
+        (300, '② 次态逻辑', 'always @(*)', 'next = f(cur, in)', TEA, SOFT_T),
+        (540, '③ 输出逻辑', 'always @(*) 或再打一拍', 'out = g(cur)', ACC, SOFT_A),
+    ]
+    for x, t, l1, l2, color, fill in blocks:
+        e.append(rect(x, 76, 190, 84, color, fill=fill))
+        e.append(text(x + 95, 102, t, 12.5, color, 'middle', weight='600'))
+        e.append(text(x + 95, 126, l1, 10.5, MUT, 'middle'))
+        e.append(text(x + 95, 148, l2, 11, CUR, 'middle'))
+    e += arrow(250, 118, 300, 118, MUT, size=6)
+    e += arrow(490, 118, 540, 118, MUT, size=6)
+    e += [line(395, 160, 395, 192, TEA), line(395, 192, 155, 192, TEA)]
+    e += arrow(155, 192, 155, 164, TEA, size=6)
+    e.append(text(275, 208, 'next', 11, TEA, 'middle'))
+    e += [line(155, 76, 155, 48, ACC), line(155, 48, 635, 48, ACC)]
+    e += arrow(635, 48, 635, 72, ACC, size=6)
+    e.append(text(395, 40, 'cur', 11, ACC, 'middle'))
+    e += arrow(20, 118, 60, 118, MUT, size=6)
+    e.append(text(16, 112, 'clk', 11, MUT, 'end'))
+    e += arrow(730, 118, 776, 118, TEA, size=6)
+    e.append(text(782, 122, 'out', 11, TEA))
+    e.append(text(400, 244, '好处是时序和组合严格分开，综合结果可预测、时序也更好收敛',
+                  12, MUT, 'middle'))
+    e.append(text(400, 266, '最常见的错误是在时序块里塞组合逻辑，或者组合块漏了敏感信号',
+                  11.5, MUT, 'middle'))
+    return wrap(820, 278, e)
+
+
+def d_cdc_sync():
+    """跨时钟域：单比特用两级同步器，多比特不能这么干。"""
+    e = []
+    e.append(text(40, 104, '单比特', 12, MUT))
+    e.append(rect(120, 76, 90, 48, MUT, fill=SURF))
+    e.append(text(165, 104, 'A 域', 12, MUT, 'middle'))
+    e += arrow(210, 100, 258, 100, MUT, size=6)
+    for x, lab in ((260, 'FF1'), (380, 'FF2')):
+        e.append(rect(x, 76, 80, 48, ACC, fill=SOFT_A))
+        e.append(text(x + 40, 104, lab, 12, ACC, 'middle'))
+    e += arrow(340, 100, 378, 100, MUT, size=6)
+    e += arrow(460, 100, 508, 100, TEA, size=6)
+    e.append(text(514, 104, 'B 域可安全使用', 11.5, TEA))
+    e += [line(300, 124, 300, 146, MUT), line(420, 124, 420, 146, MUT),
+          line(300, 146, 420, 146, MUT), text(360, 164, 'clk B', 11, MUT, 'middle')]
+    e.append(line(236, 56, 236, 184, MUT, dash='4 4'))
+    e.append(text(236, 48, '时钟域边界', 11, MUT, 'middle'))
+    e.append(text(360, 196, '两级打拍，把亚稳态传下去的概率压到可忽略', 11.5, MUT, 'middle'))
+    e.append(text(360, 234, '但这一招只对单比特有效', 12, ACC, 'middle'))
+    e.append(text(360, 258, '多比特信号各位到达时刻不同，会采到一个从未出现过的组合',
+                  11.5, MUT, 'middle'))
+    e.append(text(360, 280, '所以多比特跨域要用格雷码（每次只变一位），或者走握手 / 异步 FIFO',
+                  11.5, MUT, 'middle'))
+    return wrap(700, 292, e)
+
+
+def d_sar_adc():
+    """逐次逼近：每比较一次定下一位，n 位只要 n 次。"""
+    e = []
+    e += arrow(110, 250, 516, 250, MUT, size=6)
+    e += arrow(110, 250, 110, 50, MUT, size=6)
+    e += [text(522, 255, '比较次数', 11.5, MUT), text(118, 52, '电压', 11.5, MUT)]
+
+    def yv(v):
+        return 250 - 180 * v
+
+    e += [line(110, yv(0.667), 500, yv(0.667), TEA, dash='4 4'),
+          text(506, yv(0.667) + 4, 'Vin', 11.5, TEA)]
+    trials = [(0.5, '1'), (0.75, '0'), (0.625, '1'), (0.6875, '0'), (0.65625, '1')]
+    prev = None
+    for i, (v, bit) in enumerate(trials):
+        x = 150 + i * 70
+        y = yv(v)
+        if prev is not None:
+            e.append(line(x, prev, x, y, MUT, dash='3 3'))
+        e.append(line(x, y, x + 60, y, ACC, 2.2))
+        e.append(text(x + 30, 272, bit, 12.5, ACC if bit == '1' else MUT, 'middle'))
+        prev = y
+    e.append(text(106, 272, '定下的位：', 11, MUT, 'end'))
+    e.append(text(310, 302, '每比较一次就定下一位，n 位分辨率只要 n 次——这就是逐次逼近',
+                  12, MUT, 'middle'))
+    e.append(text(310, 324, '转换时间与位数成正比而不是指数，精度高、功耗低，是中速场合的主力',
+                  11.5, MUT, 'middle'))
+    return wrap(640, 336, e)
+
+
+def d_decoupling():
+    """去耦电容：关键不是容值，是引脚到电容再到地的回路面积。"""
+    e = []
+    cases = [(40, ACC, SOFT_A, '电容贴着引脚', 240, '回路面积小 → 寄生电感小'),
+             (390, MUT, SURF, '电容离得远', 660, '回路面积大 → 高频去耦失效')]
+    for x, color, fill, title, cxp, note in cases:
+        e.append(rect(x, 56, 330, 180, color, fill=fill))
+        e.append(text(x + 165, 82, title, 12.5, color, 'middle', weight='600'))
+        ic = x + 50
+        e.append(rect(ic, 104, 110, 80, CUR, fill=SURF))
+        e.append(text(ic + 55, 148, 'IC', 12.5, CUR, 'middle'))
+        e.append(wire([(ic + 110, 120), (cxp, 120), (cxp, 128)], CUR))
+        e += cap_v(cxp, 136, color=TEA)
+        e.append(wire([(cxp, 145), (cxp, 176), (ic + 110, 176)], CUR))
+        e.append('<rect x="%s" y="116" width="%s" height="64" rx="4" fill="none" '
+                 'stroke="%s" stroke-dasharray="4 4"/>' % (n(ic + 108), n(cxp - ic - 104), TEA))
+        e.append(text(x + 165, 206, note, 11.5, MUT, 'middle'))
+    e.append(text(380, 262, '去耦电容的活儿是就近供应瞬态电流，决定成败的不是容值而是回路面积',
+                  12, MUT, 'middle'))
+    e.append(text(380, 284, '引脚→电容→地这一圈越小越好，所以布线时它必须排在最高优先级',
+                  11.5, MUT, 'middle'))
+    return wrap(760, 296, e)
+
+
+def d_probe_loading():
+    """探头本身就是电路的一部分：Cp 会把被测波形改掉。"""
+    e = []
+    e.append(text(40, 114, '被测节点', 11.5, MUT))
+    e.append(line(116, 110, 145, 110, CUR))
+    e.append(res_h(170, 110, 50, 18, CUR))
+    e.append(text(170, 92, 'Rs', 11, CUR, 'middle'))
+    e += [line(195, 110, 300, 110, CUR), dot(260, 110)]
+    e += [line(260, 110, 260, 128, TEA)]
+    e += cap_v(260, 136, color=TEA)
+    e += [line(260, 145, 260, 162, TEA)]
+    e += gnd(260, 162)
+    e.append(text(276, 142, '探头 Cp', 11, TEA))
+    e.append(text(306, 114, '示波器', 11.5, MUT))
+    boxes = [(60, MUT, SURF, '×1 探头', '1 MΩ // 约 100 pF', '不衰减，但带宽低、负载重'),
+             (380, ACC, SOFT_A, '×10 探头', '10 MΩ // 约 15 pF', '衰减 10 倍，带宽高、负载轻')]
+    for x, color, fill, title, imp, note in boxes:
+        e.append(rect(x, 200, 280, 92, color, fill=fill))
+        e.append(text(x + 140, 228, title, 13, color, 'middle', weight='600'))
+        e.append(text(x + 140, 254, imp, 11.5, CUR, 'middle'))
+        e.append(text(x + 140, 278, note, 11.5, MUT, 'middle'))
+    e.append(text(360, 320, '高阻节点、高频信号一律用 ×10——×1 的那 100 pF 足以把波形本身改掉',
+                  12, MUT, 'middle'))
+    e.append(text(360, 342, '上手前先补偿探头：方波出现过冲或塌陷，就是补偿电容没调好',
+                  11.5, MUT, 'middle'))
+    return wrap(700, 354, e)
+
+
+def d_bisect_debug():
+    """二分法定位：八级电路量三次就能锁定。"""
+    e = []
+    for i in range(8):
+        x = 60 + i * 90
+        e.append(rect(x, 80, 70, 44, ACC if i < 3 else MUT,
+                      fill=SOFT_A if i < 3 else SURF))
+        e.append(text(x + 35, 108, str(i + 1), 12.5, CUR, 'middle'))
+        if i < 7:
+            e += arrow(x + 70, 102, x + 90, 102, MUT, size=5)
+    e += [text(70, 68, '输入正常', 11, ACC), text(600, 68, '输出不对', 11, MUT)]
+    probes = [(420, 152, '① 先量中点', ACC), (240, 192, '② 再量前半的中点', TEA),
+              (185, 232, '③ 锁定到这一级', MUT)]
+    for x, ytip, lab, color in probes:
+        e += arrow(x, 128, x, ytip, color, size=6, dash='3 3')
+        e.append(text(x, ytip + 18, lab, 11, color, 'middle'))
+    e.append(text(400, 288, '八级电路，二分三次就能定位，比从头到尾一级级量快得多',
+                  12, MUT, 'middle'))
+    e.append(text(400, 310, '前提是每级之间都有可测的中间点——所以设计时就该留出测试点',
+                  11.5, MUT, 'middle'))
+    return wrap(800, 322, e)
+
+
 def d_adder():
     e = []
     e += [rect(250, 70, 140, 120, ACC, rx=6), text(320, 124, 'FA', 20, ACC, 'middle'),
@@ -1939,8 +2197,8 @@ DIAGRAMS = {
     'digital/encoder.md': [d_decoder, d_mux],
     'digital/latch.md': [d_latch, d_latch_vs_ff],
     'digital/logic-gate.md': [d_gates, d_nand_universal],
-    'digital/memory.md': [d_memory],
-    'digital/pld.md': [d_pld],
+    'digital/memory.md': [d_memory, d_memory_expand],
+    'digital/pld.md': [d_pld, d_fsm_three_blocks],
     'digital/register.md': [d_register, d_shift_register],
     'analog/diff-amp.md': [d_diff_amp, d_diff_cm_dm],
     'analog/freq-response.md': [d_bode, d_cascade_bw],
@@ -1948,11 +2206,13 @@ DIAGRAMS = {
     'analog/regulator.md': [d_regulator, d_buck_wave],
     'digital/gate-internal.md': [d_cmos, d_logic_levels],
     'digital/fsm.md': [d_fsm, d_mealy_vs_moore],
-    'digital/system.md': [d_system],
-    'mixed/adc-dac.md': [d_adc],
-    'mixed/build.md': [d_build],
-    'mixed/lab.md': [d_lab],
-    'mixed/debug.md': [d_debug],
+    'digital/system.md': [d_system, d_cdc_sync],
+    'mixed/adc-dac.md': [d_adc, d_sar_adc],
+    'mixed/build.md': [d_build, d_decoupling],
+    'mixed/lab.md': [d_lab, d_probe_loading],
+    'mixed/debug.md': [d_debug, d_bisect_debug],
+    'analog/map.md': [d_analog_map_tree, d_analog_map_checks],
+    'digital/map.md': [d_digital_map_tree, d_digital_map_checks],
     'digital/sequential.md': [d_sequential, d_state_encoding],
     'digital/timing.md': [d_timing, d_timing_budget],
     'digital/number.md': [d_number_bases, d_twos_complement_ring],
